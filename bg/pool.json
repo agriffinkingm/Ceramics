@@ -1,25 +1,5 @@
 [
  {
-  "id": "2026-11-25-1316-2",
-  "image": "pool-2026-11-25-1316-2.jpg",
-  "headline": "Arkeus and TEKEVER Demonstrate Integrated Shipborne ISR Capability for Amphibious Operations at REPMUS 2026",
-  "url": "https://www.suasnews.com/2026/11/arkeus-and-tekever-demonstrate-integrated-shipborne-isr-capability-for-amphibious-operations-at-repmus-2026/",
-  "outlet": "suasnews.com",
-  "t": "2026-11-25T18:16:26+00:00",
-  "vista": 8.0,
-  "hash": 828609724159
- },
- {
-  "id": "2026-11-25-1643-0",
-  "image": "pool-2026-11-25-1643-0.jpg",
-  "headline": "El Cajon cyberattack exposes 7 . 8 terabytes of data , including undercover police records",
-  "url": "https://nypost.com/2026/11/24/us-news/el-cajon-cyberattack-exposes-7-8-terabytes-of-data-including-undercover-police-records/",
-  "outlet": "nypost.com",
-  "t": "2026-11-25T21:43:30+00:00",
-  "vista": 8.0,
-  "hash": 9150996675687092252
- },
- {
   "id": "2026-11-25-1643-1",
   "image": "pool-2026-11-25-1643-1.jpg",
   "headline": "Christmas decorations found in washed up container from ship hit by drones off Bulgaria Black Sea coast",
@@ -169,5 +149,25 @@
   "outlet": "kyivpost.com",
   "t": "2026-11-28T15:49:35+00:00",
   "hash": 308294189055
+ },
+ {
+  "id": "2026-11-28-1128-0",
+  "image": "pool-2026-11-28-1128-0.jpg",
+  "headline": "The central and eastern Pacific had their most active hurricane season on record , NOAA says , as Hawaii logged a record 228 hours of storm watches or warnings",
+  "url": "https://www.ecoticias.com/en/pacific-hurricane-season-record-hawaii-228-hours-noaa/54691/",
+  "outlet": "ecoticias.com",
+  "t": "2026-11-28T16:28:42+00:00",
+  "vista": 10.0,
+  "hash": 583282381163527932
+ },
+ {
+  "id": "2026-11-28-1128-1",
+  "image": "pool-2026-11-28-1128-1.jpg",
+  "headline": "Brazil Bank Reportedly Backs Two Rival Clubs",
+  "url": "https://www.riotimesonline.com/banrisul-gremio-inter-shirt-sponsorship-2029/",
+  "outlet": "riotimesonline.com",
+  "t": "2026-11-28T16:28:43+00:00",
+  "vista": 7.0,
+  "hash": 138382639103
  }
 ]
