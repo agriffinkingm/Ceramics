@@ -1,25 +1,5 @@
 [
  {
-  "id": "2026-11-25-1643-1",
-  "image": "pool-2026-11-25-1643-1.jpg",
-  "headline": "Christmas decorations found in washed up container from ship hit by drones off Bulgaria Black Sea coast",
-  "url": "https://www.euronews.com/2026/11/25/christmas-decorations-found-in-washed-up-container-from-ship-hit-by-drones-off-bulgarias-b",
-  "outlet": "euronews.com",
-  "t": "2026-11-25T21:43:30+00:00",
-  "vista": 7.0,
-  "hash": 65535
- },
- {
-  "id": "2026-11-26-0314-0",
-  "image": "pool-2026-11-26-0314-0.jpg",
-  "headline": "Vodafone Brings Its TV Entertainment Experience to united kingdom Cities Through High - Impact Outdoor Campaign",
-  "url": "https://www.thefastmode.com/technology-solutions/51574-vodafone-brings-its-tv-entertainment-experience-to-uk-cities-through-high-impact-outdoor-campaign",
-  "outlet": "thefastmode.com",
-  "t": "2026-11-26T08:14:39+00:00",
-  "vista": 9.0,
-  "hash": 3258423827187636239
- },
- {
   "id": "2026-11-26-0314-1",
   "image": "pool-2026-11-26-0314-1.jpg",
   "headline": "Under An Hour From Glasgow Is A Historic Village Surrounded By Scenic Nature Escapes And Trails",
@@ -169,5 +149,25 @@
   "t": "2026-11-28T16:28:43+00:00",
   "vista": 7.0,
   "hash": 138382639103
+ },
+ {
+  "id": "2026-11-28-1503-0",
+  "image": "pool-2026-11-28-1503-0.jpg",
+  "headline": "National - Carroll Broadcasting Inc .",
+  "url": "https://wkjc.com/national/6c87df677c055c965125c9cffc1c6fe3",
+  "outlet": "wkjc.com",
+  "t": "2026-11-28T20:03:12+00:00",
+  "vista": 9.0,
+  "hash": 881645865091742750
+ },
+ {
+  "id": "2026-11-28-1503-1",
+  "image": "pool-2026-11-28-1503-1.jpg",
+  "headline": "Vehicle Blast in Chile Border Minefield",
+  "url": "https://www.riotimesonline.com/chile-border-minefield-vehicle-blast-hito-16/",
+  "outlet": "riotimesonline.com",
+  "t": "2026-11-28T20:03:12+00:00",
+  "vista": 8.0,
+  "hash": 9079398414189330431
  }
 ]
