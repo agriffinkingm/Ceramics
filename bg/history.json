@@ -509,5 +509,12 @@
   "url": "https://www.wdio.com/ap-top-news/ap-top-news-us-headlines-ap-top-news/heavy-rain-wind-and-flooding-hit-much-of-the-us-on-thanksgiving/",
   "outlet": "wdio.com",
   "method": "crop"
+ },
+ {
+  "id": "2026-11-29",
+  "headline": "U . S . military repelled drones at united kingdom airbase this month , FT reports",
+  "url": "https://www.cnbc.com/2026/11/28/us-military-repelled-drones-at-uk-airbase-this-month-ft-reports.html",
+  "outlet": "cnbc.com",
+  "method": "outpaint"
  }
 ]

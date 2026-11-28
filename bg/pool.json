@@ -1,34 +1,5 @@
 [
  {
-  "id": "2026-11-26-c",
-  "image": "pool-2026-11-26-c.jpg",
-  "headline": "NH developers urge reforms to federal  plague  on affordable housing - Monadnock Ledger - Transcript",
-  "url": "https://ledgertranscript.com/2026/11/25/nh-developers-urge-reforms-to-federal-plague-on-affordable-housing/",
-  "outlet": "ledgertranscript.com",
-  "t": "2026-11-25T17:35:51+00:00",
-  "hash": 18414954575854358239
- },
- {
-  "id": "2026-11-25-1316-0",
-  "image": "pool-2026-11-25-1316-0.jpg",
-  "headline": "Severe drought dries up rivers , cuts off communities in Brazil Amazon",
-  "url": "https://news.mongabay.com/short-article/2026/11/severe-drought-dries-up-rivers-cuts-off-communities-in-brazils-amazon/",
-  "outlet": "news.mongabay.com",
-  "t": "2026-11-25T18:16:26+00:00",
-  "vista": 9.0,
-  "hash": 30886854655
- },
- {
-  "id": "2026-11-25-1316-1",
-  "image": "pool-2026-11-25-1316-1.jpg",
-  "headline": "RASUWA FLOOD : Suffering Of Financial Sector | New Spotlight Magazine",
-  "url": "https://www.spotlightnepal.com/2026/11/24/rasuwa-flood-suffering-financial-sector/",
-  "outlet": "spotlightnepal.com",
-  "t": "2026-11-25T18:16:26+00:00",
-  "vista": 8.0,
-  "hash": 1016705345504870399
- },
- {
   "id": "2026-11-25-1316-2",
   "image": "pool-2026-11-25-1316-2.jpg",
   "headline": "Arkeus and TEKEVER Demonstrate Integrated Shipborne ISR Capability for Amphibious Operations at REPMUS 2026",
@@ -171,5 +142,32 @@
   "t": "2026-11-28T07:45:02+00:00",
   "vista": 9.0,
   "hash": 7310930873324994688
+ },
+ {
+  "id": "2026-11-29",
+  "image": "pool-2026-11-29.jpg",
+  "headline": "U . S . military repelled drones at united kingdom airbase this month , FT reports",
+  "url": "https://www.cnbc.com/2026/11/28/us-military-repelled-drones-at-uk-airbase-this-month-ft-reports.html",
+  "outlet": "cnbc.com",
+  "t": "2026-11-28T15:49:35+00:00",
+  "hash": 9152159967292162047
+ },
+ {
+  "id": "2026-11-29-b",
+  "image": "pool-2026-11-29-b.jpg",
+  "headline": "US military repelled suspected Iranian drones over united kingdom RAF Lakenheath base",
+  "url": "https://nypost.com/2026/11/28/world-news/us-military-repelled-suspected-iranian-drones-over-uk-raf-lakenheath-base/",
+  "outlet": "nypost.com",
+  "t": "2026-11-28T15:49:35+00:00",
+  "hash": 18230517725033334531
+ },
+ {
+  "id": "2026-11-29-c",
+  "image": "pool-2026-11-29-c.jpg",
+  "headline": "EU - Ukraine Drone Alliance to Expand From 18 to 80 Companies",
+  "url": "https://www.kyivpost.com/post/91479",
+  "outlet": "kyivpost.com",
+  "t": "2026-11-28T15:49:35+00:00",
+  "hash": 308294189055
  }
 ]
