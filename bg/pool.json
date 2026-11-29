@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-11-26-0314-1",
-  "image": "pool-2026-11-26-0314-1.jpg",
-  "headline": "Under An Hour From Glasgow Is A Historic Village Surrounded By Scenic Nature Escapes And Trails",
-  "url": "https://www.islands.com/2323049/luss-uk-historic-village-under-hour-glasgow-scenic-nature-escapes-trails/",
-  "outlet": "islands.com",
-  "t": "2026-11-26T08:14:39+00:00",
-  "vista": 9.0,
-  "hash": 36244033945003007
- },
- {
   "id": "2026-11-27",
   "image": "pool-2026-11-27.jpg",
   "headline": "UAE lenders back $2 . 65bln credit facility for Centalion Group",
@@ -169,5 +159,15 @@
   "t": "2026-11-28T20:03:12+00:00",
   "vista": 8.0,
   "hash": 9079398414189330431
+ },
+ {
+  "id": "2026-11-29-0224-0",
+  "image": "pool-2026-11-29-0224-0.jpg",
+  "headline": "A magnitude 5 earthquake hits California , USGS says ; no immediate reports of injuries",
+  "url": "https://www.asiaone.com:443/world/earthquake-california-los-angeles",
+  "outlet": "asiaone.com",
+  "t": "2026-11-29T07:24:33+00:00",
+  "vista": 9.0,
+  "hash": 16204198784718929662
  }
 ]
