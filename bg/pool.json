@@ -1,32 +1,5 @@
 [
  {
-  "id": "2026-11-27",
-  "image": "pool-2026-11-27.jpg",
-  "headline": "UAE lenders back $2 . 65bln credit facility for Centalion Group",
-  "url": "https://www.zawya.com/en/capital-markets/uae-lenders-back-2.65bln-credit-facility-for-centalion-group-2503462",
-  "outlet": "zawya.com",
-  "t": "2026-11-26T17:16:47+00:00",
-  "hash": 3741319167
- },
- {
-  "id": "2026-11-27-b",
-  "image": "pool-2026-11-27-b.jpg",
-  "headline": "UAE lenders back $2 . 65bn credit facility for Centalion Group",
-  "url": "https://www.zawya.com/en/capital-markets/uae-lenders-back-2.65bn-credit-facility-for-centalion-group-2503462",
-  "outlet": "zawya.com",
-  "t": "2026-11-26T17:16:47+00:00",
-  "hash": 4278190079
- },
- {
-  "id": "2026-11-27-c",
-  "image": "pool-2026-11-27-c.jpg",
-  "headline": "Guggenheim Opening , F1 Grand Prix headline Abu Dhabi December events line - up",
-  "url": "https://tradearabia.com:443/News/490112/Guggenheim-Opening-F1-Grand-Prix-headline-Abu-Dhabi-s-December-events-line-up",
-  "outlet": "tradearabia.com",
-  "t": "2026-11-26T17:16:47+00:00",
-  "hash": 55142672796418048
- },
- {
   "id": "2026-11-28",
   "image": "pool-2026-11-28.jpg",
   "headline": "Heavy rain , wind and flooding hit much of the US on Thanksgiving",
@@ -169,5 +142,32 @@
   "t": "2026-11-29T07:24:33+00:00",
   "vista": 9.0,
   "hash": 16204198784718929662
+ },
+ {
+  "id": "2026-11-30",
+  "image": "pool-2026-11-30.jpg",
+  "headline": "California pier collapses into ocean during huge waves",
+  "url": "https://www.lehighvalleylive.com/news/2026/11/huge-waves-tear-apart-california-pier-and-send-section-crashing-into-ocean.html",
+  "outlet": "lehighvalleylive.com",
+  "t": "2026-11-29T15:52:09+00:00",
+  "hash": 2241729326422626048
+ },
+ {
+  "id": "2026-11-30-b",
+  "image": "pool-2026-11-30-b.jpg",
+  "headline": "Met Office extends yellow rain warning to Wednesday",
+  "url": "https://www.southwalesguardian.co.uk/news/26772354.met-office-extends-yellow-rain-warning-wednesday/",
+  "outlet": "southwalesguardian.co.uk",
+  "t": "2026-11-29T15:52:09+00:00",
+  "hash": 11005936558787067120
+ },
+ {
+  "id": "2026-11-30-c",
+  "image": "pool-2026-11-30-c.jpg",
+  "headline": "Colorado gift guide : 12 ideas close to home",
+  "url": "https://gazette.com/2026/11/29/colorado-gift-guide-12-ideas-close-to-home/",
+  "outlet": "gazette.com",
+  "t": "2026-11-29T15:52:09+00:00",
+  "hash": 18346143192174894975
  }
 ]

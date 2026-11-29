@@ -516,5 +516,12 @@
   "url": "https://www.cnbc.com/2026/11/28/us-military-repelled-drones-at-uk-airbase-this-month-ft-reports.html",
   "outlet": "cnbc.com",
   "method": "outpaint"
+ },
+ {
+  "id": "2026-11-30",
+  "headline": "California pier collapses into ocean during huge waves",
+  "url": "https://www.lehighvalleylive.com/news/2026/11/huge-waves-tear-apart-california-pier-and-send-section-crashing-into-ocean.html",
+  "outlet": "lehighvalleylive.com",
+  "method": "crop-flat"
  }
 ]
