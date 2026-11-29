@@ -1,23 +1,5 @@
 [
  {
-  "id": "2026-11-28",
-  "image": "pool-2026-11-28.jpg",
-  "headline": "Heavy rain , wind and flooding hit much of the US on Thanksgiving",
-  "url": "https://www.wdio.com/ap-top-news/ap-top-news-us-headlines-ap-top-news/heavy-rain-wind-and-flooding-hit-much-of-the-us-on-thanksgiving/",
-  "outlet": "wdio.com",
-  "t": "2026-11-27T16:58:29+00:00",
-  "hash": 13889242817017642815
- },
- {
-  "id": "2026-11-28-b",
-  "image": "pool-2026-11-28-b.jpg",
-  "headline": "Thanksgiving storms leave nearly a million without power across the US - Dominican Republic Post \u2013 Caribbean News , Business , Travel & Culture",
-  "url": "https://dominicanrepublicpost.com/thanksgiving-storms-leave-nearly-a-million-without-power-across-the-us/",
-  "outlet": "dominicanrepublicpost.com",
-  "t": "2026-11-27T16:58:29+00:00",
-  "hash": 1342177279
- },
- {
   "id": "2026-11-28-c",
   "image": "pool-2026-11-28-c.jpg",
   "headline": "She lost her home in a wildfire and is rebuilding it with 350 recycled tires , bottles and cans",
@@ -169,5 +151,25 @@
   "outlet": "gazette.com",
   "t": "2026-11-29T15:52:09+00:00",
   "hash": 18346143192174894975
+ },
+ {
+  "id": "2026-11-29-1534-0",
+  "image": "pool-2026-11-29-1534-0.jpg",
+  "headline": "Inside the toxic legacy of America multibillion - dollar carpet empire",
+  "url": "https://www.troyrecord.com/2026/02/05/pfas-forever-stained/",
+  "outlet": "troyrecord.com",
+  "t": "2026-11-29T20:34:34+00:00",
+  "vista": 9.0,
+  "hash": 11063625631605996553
+ },
+ {
+  "id": "2026-11-29-1534-1",
+  "image": "pool-2026-11-29-1534-1.jpg",
+  "headline": "5 Totally Overrated Retirement Beach Towns That Just Arent Worth the Hype",
+  "url": "https://www.aol.com/articles/5-totally-overrated-retirement-beach-180000000.html",
+  "outlet": "aol.com",
+  "t": "2026-11-29T20:34:34+00:00",
+  "vista": 7.0,
+  "hash": 39600110174207
  }
 ]
