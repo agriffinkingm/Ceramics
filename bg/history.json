@@ -523,5 +523,12 @@
   "url": "https://www.lehighvalleylive.com/news/2026/11/huge-waves-tear-apart-california-pier-and-send-section-crashing-into-ocean.html",
   "outlet": "lehighvalleylive.com",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-01",
+  "headline": "Southland fire rips through nearly 700 hectares of wetlands , grasslands and forestry",
+  "url": "https://www.rnz.co.nz/news/emergencies_local/2891679/southland-fire-rips-through-nearly-700-hectares-of-wetlands-grasslands-and-forestry",
+  "outlet": "rnz.co.nz",
+  "method": "crop-flat"
  }
 ]

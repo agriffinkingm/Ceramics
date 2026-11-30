@@ -1,11 +1,11 @@
 {
- "id": "2026-11-29",
- "image": "prev.jpg?v=2026-11-29",
- "activeAt": "2026-11-29T03:33:00-05:00",
- "headline": "U . S . military repelled drones at united kingdom airbase this month , FT reports",
- "url": "https://www.cnbc.com/2026/11/28/us-military-repelled-drones-at-uk-airbase-this-month-ft-reports.html",
- "outlet": "cnbc.com",
- "seendate": "20261128T083000Z",
- "method": "outpaint",
- "generated": "2026-11-28T15:49:35+00:00"
+ "id": "2026-11-30",
+ "image": "prev.jpg?v=2026-11-30",
+ "activeAt": "2026-11-30T03:33:00-05:00",
+ "headline": "California pier collapses into ocean during huge waves",
+ "url": "https://www.lehighvalleylive.com/news/2026/11/huge-waves-tear-apart-california-pier-and-send-section-crashing-into-ocean.html",
+ "outlet": "lehighvalleylive.com",
+ "seendate": "20261129T143000Z",
+ "method": "crop-flat",
+ "generated": "2026-11-29T15:52:09+00:00"
 }

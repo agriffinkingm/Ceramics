@@ -1,35 +1,5 @@
 [
  {
-  "id": "2026-11-27-1243-0",
-  "image": "pool-2026-11-27-1243-0.jpg",
-  "headline": "Barrick Chief Meets Mali Prime Minister",
-  "url": "https://www.riotimesonline.com/barrick-chief-meets-mali-prime-minister-gold-dispute/",
-  "outlet": "riotimesonline.com",
-  "t": "2026-11-27T17:43:41+00:00",
-  "vista": 9.0,
-  "hash": 563117574651903
- },
- {
-  "id": "2026-11-27-1243-1",
-  "image": "pool-2026-11-27-1243-1.jpg",
-  "headline": "LatAm Expat & Nomad Daily Guide for Friday , November 27 , 2026",
-  "url": "https://www.riotimesonline.com/latam-expat-nomad-daily-guide-for-friday-november-27-2026/",
-  "outlet": "riotimesonline.com",
-  "t": "2026-11-27T17:43:41+00:00",
-  "vista": 9.0,
-  "hash": 6841178553909247
- },
- {
-  "id": "2026-11-28-0245-0",
-  "image": "pool-2026-11-28-0245-0.jpg",
-  "headline": "Maryland Storm Alert Accidentally Directs Callers to NSFW Hotline",
-  "url": "https://www.thedailybeast.com/maryland-storm-alert-accidentally-directs-callers-to-nsfw-hotline",
-  "outlet": "thedailybeast.com",
-  "t": "2026-11-28T07:45:02+00:00",
-  "vista": 9.0,
-  "hash": 30855851409407
- },
- {
   "id": "2026-11-28-0245-1",
   "image": "pool-2026-11-28-0245-1.jpg",
   "headline": "Oxford University college data centre  not for AI slop",
@@ -172,5 +142,32 @@
   "t": "2026-11-30T08:10:27+00:00",
   "vista": 8.0,
   "hash": 18446744061898391568
+ },
+ {
+  "id": "2026-12-01",
+  "image": "pool-2026-12-01.jpg",
+  "headline": "Southland fire rips through nearly 700 hectares of wetlands , grasslands and forestry",
+  "url": "https://www.rnz.co.nz/news/emergencies_local/2891679/southland-fire-rips-through-nearly-700-hectares-of-wetlands-grasslands-and-forestry",
+  "outlet": "rnz.co.nz",
+  "t": "2026-11-30T19:42:37+00:00",
+  "hash": 298034223120383
+ },
+ {
+  "id": "2026-12-01-b",
+  "image": "pool-2026-12-01-b.jpg",
+  "headline": "Indonesia faces  double threat  of wildfire smoke and heatwaves , according to new study | News | Eco - Business",
+  "url": "https://www.eco-business.com/news/indonesia-faces-double-threat-of-wildfire-smoke-and-heatwaves-according-to-new-study/",
+  "outlet": "eco-business.com",
+  "t": "2026-11-30T19:42:37+00:00",
+  "hash": 1023410175
+ },
+ {
+  "id": "2026-12-01-c",
+  "image": "pool-2026-12-01-c.jpg",
+  "headline": "Big Sky Ski Patrol : How they keep the mountain safe",
+  "url": "https://www.kbzk.com/staycations/big-sky-west-yellowstone/big-sky-ski-patrol-how-they-keep-the-mountain-safe",
+  "outlet": "kbzk.com",
+  "t": "2026-11-30T19:42:37+00:00",
+  "hash": 17542085697588101119
  }
 ]
