@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-11-28-c",
-  "image": "pool-2026-11-28-c.jpg",
-  "headline": "She lost her home in a wildfire and is rebuilding it with 350 recycled tires , bottles and cans",
-  "url": "https://www.cronista.com/en/today/she-lost-her-home-in-a-wildfire-and-is-rebuilding-it-with-350-recycled-tires-bottles-and-cans/",
-  "outlet": "cronista.com",
-  "t": "2026-11-27T16:58:29+00:00",
-  "hash": 4593742816682805247
- },
- {
   "id": "2026-11-27-1243-0",
   "image": "pool-2026-11-27-1243-0.jpg",
   "headline": "Barrick Chief Meets Mali Prime Minister",
@@ -171,5 +162,15 @@
   "t": "2026-11-29T20:34:34+00:00",
   "vista": 7.0,
   "hash": 39600110174207
+ },
+ {
+  "id": "2026-11-30-0310-0",
+  "image": "pool-2026-11-30-0310-0.jpg",
+  "headline": "Tsunami sirens accidentally activated along Washington state coastline , prompting evacuations",
+  "url": "https://thelinkpaper.ca/tsunami-sirens-accidentally-activated-along-washington-state-coastline-prompting-evacuations/",
+  "outlet": "thelinkpaper.ca",
+  "t": "2026-11-30T08:10:27+00:00",
+  "vista": 8.0,
+  "hash": 18446744061898391568
  }
 ]
