@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-11-28-0245-1",
-  "image": "pool-2026-11-28-0245-1.jpg",
-  "headline": "Oxford University college data centre  not for AI slop",
-  "url": "https://www.heraldseries.co.uk/news/26768206.oxford-university-college-data-centre-not-ai-slop/",
-  "outlet": "heraldseries.co.uk",
-  "t": "2026-11-28T07:45:02+00:00",
-  "vista": 9.0,
-  "hash": 7310930873324994688
- },
- {
   "id": "2026-11-29",
   "image": "pool-2026-11-29.jpg",
   "headline": "U . S . military repelled drones at united kingdom airbase this month , FT reports",
@@ -169,5 +159,15 @@
   "outlet": "kbzk.com",
   "t": "2026-11-30T19:42:37+00:00",
   "hash": 17542085697588101119
+ },
+ {
+  "id": "2026-11-30-2058-0",
+  "image": "pool-2026-11-30-2058-0.jpg",
+  "headline": "Gaza weather system threatens 1 . 3M Palestinians with humanitarian disaster",
+  "url": "https://aa.com.tr/en/middle-east/gaza-weather-system-threatens-13m-palestinians-with-humanitarian-disaster/4141072",
+  "outlet": "aa.com.tr",
+  "t": "2026-12-01T01:58:22+00:00",
+  "vista": 7.0,
+  "hash": 55518869486608
  }
 ]
