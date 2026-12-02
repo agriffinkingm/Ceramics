@@ -1,32 +1,5 @@
 [
  {
-  "id": "2026-11-29",
-  "image": "pool-2026-11-29.jpg",
-  "headline": "U . S . military repelled drones at united kingdom airbase this month , FT reports",
-  "url": "https://www.cnbc.com/2026/11/28/us-military-repelled-drones-at-uk-airbase-this-month-ft-reports.html",
-  "outlet": "cnbc.com",
-  "t": "2026-11-28T15:49:35+00:00",
-  "hash": 9152159967292162047
- },
- {
-  "id": "2026-11-29-b",
-  "image": "pool-2026-11-29-b.jpg",
-  "headline": "US military repelled suspected Iranian drones over united kingdom RAF Lakenheath base",
-  "url": "https://nypost.com/2026/11/28/world-news/us-military-repelled-suspected-iranian-drones-over-uk-raf-lakenheath-base/",
-  "outlet": "nypost.com",
-  "t": "2026-11-28T15:49:35+00:00",
-  "hash": 18230517725033334531
- },
- {
-  "id": "2026-11-29-c",
-  "image": "pool-2026-11-29-c.jpg",
-  "headline": "EU - Ukraine Drone Alliance to Expand From 18 to 80 Companies",
-  "url": "https://www.kyivpost.com/post/91479",
-  "outlet": "kyivpost.com",
-  "t": "2026-11-28T15:49:35+00:00",
-  "hash": 308294189055
- },
- {
   "id": "2026-11-28-1128-0",
   "image": "pool-2026-11-28-1128-0.jpg",
   "headline": "The central and eastern Pacific had their most active hurricane season on record , NOAA says , as Hawaii logged a record 228 hours of storm watches or warnings",
@@ -169,5 +142,32 @@
   "t": "2026-12-01T01:58:22+00:00",
   "vista": 7.0,
   "hash": 55518869486608
+ },
+ {
+  "id": "2026-12-02",
+  "image": "pool-2026-12-02.jpg",
+  "headline": "Tragedy in Kuwait , two Italian technicians died after the interception of Iranian drones . Meloni : \u00ab Close to families \u00bb",
+  "url": "https://www.odnako.org/tragedy-in-kuwait-two-italian-technicians-died-after-the-interception-of-iranian-drones-meloni-close-to-families/",
+  "outlet": "odnako.org",
+  "t": "2026-12-02T02:13:33+00:00",
+  "hash": 1649267441663
+ },
+ {
+  "id": "2026-12-02-b",
+  "image": "pool-2026-12-02-b.jpg",
+  "headline": "Why Scott Bessent is seen as a  transformational  Treasury Secretary",
+  "url": "https://www.npr.org/transcripts/nx-s1-6059522",
+  "outlet": "npr.org",
+  "t": "2026-12-02T02:13:33+00:00",
+  "hash": 1746336984919193624
+ },
+ {
+  "id": "2026-12-02-c",
+  "image": "pool-2026-12-02-c.jpg",
+  "headline": "New premier removes Indigenous flags from press room",
+  "url": "https://www.thecourier.com.au/story/9401844/new-premier-removes-indigenous-flags-from-press-room/",
+  "outlet": "thecourier.com.au",
+  "t": "2026-12-02T02:13:33+00:00",
+  "hash": 438606450766257176
  }
 ]
