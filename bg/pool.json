@@ -1,34 +1,5 @@
 [
  {
-  "id": "2026-11-28-1503-1",
-  "image": "pool-2026-11-28-1503-1.jpg",
-  "headline": "Vehicle Blast in Chile Border Minefield",
-  "url": "https://www.riotimesonline.com/chile-border-minefield-vehicle-blast-hito-16/",
-  "outlet": "riotimesonline.com",
-  "t": "2026-11-28T20:03:12+00:00",
-  "vista": 8.0,
-  "hash": 9079398414189330431
- },
- {
-  "id": "2026-11-29-0224-0",
-  "image": "pool-2026-11-29-0224-0.jpg",
-  "headline": "A magnitude 5 earthquake hits California , USGS says ; no immediate reports of injuries",
-  "url": "https://www.asiaone.com:443/world/earthquake-california-los-angeles",
-  "outlet": "asiaone.com",
-  "t": "2026-11-29T07:24:33+00:00",
-  "vista": 9.0,
-  "hash": 16204198784718929662
- },
- {
-  "id": "2026-11-30",
-  "image": "pool-2026-11-30.jpg",
-  "headline": "California pier collapses into ocean during huge waves",
-  "url": "https://www.lehighvalleylive.com/news/2026/11/huge-waves-tear-apart-california-pier-and-send-section-crashing-into-ocean.html",
-  "outlet": "lehighvalleylive.com",
-  "t": "2026-11-29T15:52:09+00:00",
-  "hash": 2241729326422626048
- },
- {
   "id": "2026-11-30-b",
   "image": "pool-2026-11-30-b.jpg",
   "headline": "Met Office extends yellow rain warning to Wednesday",
@@ -166,5 +137,32 @@
   "outlet": "dailymail.com",
   "t": "2026-12-03T07:07:45+00:00",
   "hash": 612488996226859132
+ },
+ {
+  "id": "2026-12-04",
+  "image": "pool-2026-12-04.jpg",
+  "headline": "Susquehanna River water to be blended into Baltimore region drinking supply , DPW says",
+  "url": "https://foxbaltimore.com/news/local/susquehanna-river-water-to-be-blended-into-baltimore-regions-drinking-supply-dpw-says",
+  "outlet": "foxbaltimore.com",
+  "t": "2026-12-03T09:25:53+00:00",
+  "hash": 7812830724095
+ },
+ {
+  "id": "2026-12-04-b",
+  "image": "pool-2026-12-04-b.jpg",
+  "headline": "Crazy  November record heat was so far above normal",
+  "url": "https://www.dailyadvertiser.com.au/story/9402675/crazy-november-record-heat-was-so-far-above-normal/",
+  "outlet": "dailyadvertiser.com.au",
+  "t": "2026-12-03T09:25:53+00:00",
+  "hash": 18446744069414584320
+ },
+ {
+  "id": "2026-12-04-c",
+  "image": "pool-2026-12-04-c.jpg",
+  "headline": "Baltimore DPW increases Susquehanna River blending amid drought",
+  "url": "https://www.wbaltv.com/article/baltimore-susquehanna-water-blend-drought/74593207",
+  "outlet": "wbaltv.com",
+  "t": "2026-12-03T09:25:53+00:00",
+  "hash": 8242466927172322051
  }
 ]
