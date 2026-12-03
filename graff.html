@@ -81,7 +81,7 @@
 
   .tool-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 2px;
     padding: 6px;
     background: var(--panel-dark);
@@ -239,6 +239,7 @@
   .seg button.on { background: var(--hilite); color: #fff; }
   #smudge-seg2 { margin-top: -1px; }
   #brush-seg button { white-space: nowrap; }
+  #erase-seg button { white-space: nowrap; padding-left: 1px; padding-right: 1px; }
   #mode-seg2 { margin-top: -1px; }
   #mode-row .seg button { white-space: nowrap; padding: 6px 1px; font-size: 10.5px; }
   #can-hint { margin-top: 5px; font-size: 10px; line-height: 1.35; color: var(--panel-dim); }
@@ -449,7 +450,7 @@
     #toolbox.collapsed #tb-title { border-bottom: none; }
     #tb-home { display: inline-block; }
     #tb-collapse { font-size: 18px; padding: 10px 16px; margin: -10px -14px -10px 0; }
-    .tool-grid { grid-template-columns: repeat(6, 1fr); gap: 0; padding: 4px 6px; background: none; }
+    .tool-grid { grid-template-columns: repeat(9, 1fr); gap: 0; padding: 4px 6px; background: none; }
     #news-row { padding: 6px 10px; }
     #news-row a { border-radius: 10px; background: rgba(255,255,255,.06); }
     .tool { aspect-ratio: auto; height: 38px; background: none; border: none; border-radius: 9px; }
@@ -461,6 +462,7 @@
     #opts-section { flex-wrap: wrap; }
     #opts-section #brush-row { flex: 0 0 auto; }
     #opts-section #smudge-row { flex: 1 1 100%; }
+    #opts-section #erase-row { flex: 1 1 60%; }
     .tb-section { padding: 6px 10px; border-top: 1px solid rgba(255,255,255,.07); }
     /* color = one tile: full swatch/palette section hidden, tile lives in the slider row */
     #color-section { display: none; }
@@ -514,6 +516,9 @@
     <div class="tool" data-tool="air" title="Airbrush (A) — spray can">
       <svg viewBox="0 0 24 24"><rect x="8" y="8" width="7" height="13" rx="1"/><path d="M10 8V6h3v2"/><path d="M11 4h1"/><path d="M18 5l2-1M18 8h3M18 11l2 1"/></svg>
     </div>
+    <div class="tool" data-tool="erase" title="Eraser (E) — rubs out whichever layers are ticked under Erases: paint, photos, AI images, GIFs, the backdrop. Uses the same tips as the brush">
+      <svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L10 19H6l-2.5-2.5a1.4 1.4 0 0 1 0-2L14.5 4.5z"/><path d="M9 10l5 5"/><path d="M10 19h10"/></svg>
+    </div>
     <div class="tool" data-tool="text" title="Text (T) — random graffiti font every hit">
       <svg viewBox="0 0 24 24"><path d="M4 9 L3.4 4.6 L20.6 3.4 L20 7.8 L14.6 8.2 L15.4 18.6 Q15.5 20.8 13.2 20.8 Q11 20.8 10.9 18.8 L10 8.6 Z"/><path d="M18.3 8.4 C18.7 10.6 18.6 12.2 17.3 12.2 C16.2 12.2 16 10.8 16.6 9.3"/></svg>
     </div>
@@ -531,18 +536,6 @@
     </div>
     <div class="tool" data-tool="picker" title="Color Picker (O)">
       <svg viewBox="0 0 24 24"><path d="M17 3l4 4-3 3-4-4 3-3z"/><path d="M15 6L5 16l-1 4 4-1L18 9"/></svg>
-    </div>
-    <div class="tool" data-tool="perase" title="Photo Eraser (E) — erases uploaded photos only; AI images + paint stay">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="11" height="8" rx="1"/><circle cx="6" cy="6.8" r="1"/><path d="M3 10.5l2.5-2.5 3 3"/><path d="M12.5 20.5l6.5-6.5a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2l-5 5h-3.5l-1-1.5z"/><path d="M16 15l3.5 3.5"/></svg>
-    </div>
-    <div class="tool" data-tool="aerase" title="AI Eraser (R) — erases AI-generated images only; photos + paint stay">
-      <svg viewBox="0 0 24 24"><path d="M7.5 3l1.2 3.1L11.8 7.3l-3.1 1.2L7.5 11.6 6.3 8.5 3.2 7.3l3.1-1.2L7.5 3z"/><path d="M13 5.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5z" transform="translate(1.5 -1.5)"/><path d="M12.5 20.5l6.5-6.5a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2l-5 5h-3.5l-1-1.5z"/><path d="M16 15l3.5 3.5"/></svg>
-    </div>
-    <div class="tool" data-tool="gerase" title="GIF Eraser (N) — rubs out GIFs only; everything else stays">
-      <svg viewBox="0 0 24 24"><text x="8" y="11" text-anchor="middle" font-family="'Segoe UI', Cantarell, system-ui, sans-serif" font-size="8.5" font-weight="800" fill="currentColor" stroke="none">GIF</text><path d="M12.5 20.5l6.5-6.5a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2l-5 5h-3.5l-1-1.5z"/><path d="M16 15l3.5 3.5"/></svg>
-    </div>
-    <div class="tool" data-tool="berase" title="Background Eraser (B) — rubs out today's news backdrop down to the bare concrete; nothing else is touched">
-      <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="13" height="10" rx="1"/><path d="M2.5 12l3.5-4 3 3 2-2 4.5 5"/><circle cx="12" cy="7" r="1"/><path d="M12.5 20.5l6.5-6.5a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2l-5 5h-3.5l-1-1.5z"/><path d="M16 15l3.5 3.5"/></svg>
     </div>
   </div>
 
@@ -586,6 +579,16 @@
     <div class="slider-row" id="drip-row" title="How much the paint runs — 0 is ordinary paint, higher drips more and further (W toggles)">
       <div class="sr-head"><span>Runniness</span><span class="sr-val" id="drip-val">0</span></div>
       <input type="range" id="drip" min="0" max="300" step="5" value="0">
+    </div>
+    <div class="slider-row" id="erase-row" style="display:none">
+      <div class="sr-head"><span>Erases</span></div>
+      <div class="seg" id="erase-seg">
+        <button type="button" data-ly="p" class="on" title="Paint — brush, spray, smudge, text">Paint</button>
+        <button type="button" data-ly="i" class="on" title="Photos, stencils, clones">Photo</button>
+        <button type="button" data-ly="a" class="on" title="AI Fill images">AI</button>
+        <button type="button" data-ly="g" class="on" title="GIFs">GIF</button>
+        <button type="button" data-ly="b" title="Today's news backdrop, down to bare concrete">Back</button>
+      </div>
     </div>
     <div class="slider-row" id="brush-row">
       <div class="sr-head"><span>Brush</span></div>
@@ -739,7 +742,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-11-25d";
+const BUILD = "2026-12-02a";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1487,6 +1490,7 @@ function updateCount() {
 async function replayBgErase() {
   for (const op of opsByKey.values()) {
     if (op.t === "s" && op.tool === "berase") await applyOp(op);
+    else if (op.t === "s" && op.tool === "erase" && String(op.ly || "").includes("b") && op.bg === bgId) await applyOp({ ...op, ly: "b" });
     else if (op.t === "i" && op.cut && op.cut.src && op.cut.bg === bgId) {
       const m = await loadImg(op.cut.src), c = op.cut;
       bgCtx.save();
@@ -1583,6 +1587,16 @@ async function applyOp(o) {
       bgCtx.globalCompositeOperation = "destination-out";
       pathPencil(bgCtx, pts, o.sz, "#000");
       bgCtx.globalCompositeOperation = "source-over";
+    }
+    else if (o.tool === "erase") {
+      /* the one Eraser: the stroke (round or a tip) is drawn once on the scratch canvas,
+         then rubbed out of every layer the op names in ly */
+      sctx.clearRect(0, 0, W, H);
+      liveTip = null;
+      if (o.sh) pathTip(sctx, pts, o.sz, "#000", o.sh, o.seed || 1);
+      else pathPencil(sctx, pts, o.sz, "#000");
+      eraseApply(String(o.ly || ""), o.bg, 0, 0, W, H);
+      sctx.clearRect(0, 0, W, H);
     }
     else if (o.tool === "perase" || o.tool === "aerase") {
       /* erasers — perase rubs uploaded photos, aerase rubs AI images; paint untouched */
@@ -1781,14 +1795,17 @@ display.addEventListener("pointerdown", (e) => {
     render();
     return;
   }
-  if (tool === "berase" && !bgId) { showBanner("No news backdrop loaded today — nothing to erase"); return; }
-  if (tool === "gerase" && !gifOps.length) { showBanner("No GIFs on the wall yet — nothing to erase"); return; }
+  if (tool === "erase") {
+    if (!eraseLy) { showBanner("Tick at least one layer under Erases"); return; }
+    if (eraseLy === "b" && !bgId) { showBanner("No news backdrop loaded today — nothing to erase"); return; }
+    if (eraseLy === "g" && !gifOps.length) { showBanner("No GIFs on the wall yet — nothing to erase"); return; }
+  }
   drawing = true;
   curPts = [x, y];
   curSeed = (Math.random() * 0xffffffff) >>> 0; liveTip = null;
   if (tool === "air") { airTick(x, y); airHoldStart(); }
   else if (tool === "smudge") { curSm = makeSmudger(paintCtx, size, opacity, smudgeTip, curSeed); curSm(x, y); }
-  else if (isEraser(tool)) { eraseDot(x, y); erLast = [x, y]; }
+  else if (isEraser(tool)) eraseStart(x, y);
   else {
     sctx.clearRect(0, 0, W, H);
     drawCurrent();
@@ -1937,7 +1954,7 @@ function cancelStroke() {
   /* discard the in-progress stroke without publishing. Brush/preview strokes
      just clear; air/smudge/erasers were applied live to the layers, so replay
      the op log to wipe the unpublished marks. */
-  drawing = false; curPts = []; curSm = null; erLast = null; airHoldStop(); smLine = null;
+  drawing = false; curPts = []; curSm = null; erLast = null; erTip = null; airHoldStop(); smLine = null;
   sctx.clearRect(0, 0, W, H);
   if (tool === "air" || tool === "smudge" || isEraser(tool)) rebuild();
   else render();
@@ -1947,10 +1964,16 @@ function endStroke() {
   if (tool === "smudge") smudgeLineCommit();
   drawing = false; airHoldStop();
   const op = { t: "s", tool, c: fg, sz: size, op: round2(opacity), pts: curPts };
+  if (tool === "erase") {
+    eraseEnd();
+    op.ly = eraseLy;
+    op.op = 0; /* a tab still on an older build draws unknown strokes as paint — at 0 strength that is nothing */
+    if (smudgeTip) { op.sh = smudgeTip; op.seed = curSeed || 1; }
+    if (eraseLy.includes("b") && bgId) op.bg = bgId; /* the backdrop part is keyed to today's backdrop */
+  }
   if (tool === "air" || tool === "smudge" || isEraser(tool)) {
     if (tool === "air") { op.seed = curSeed; op.fl = round2(airFlow); op.v = 2; }
     if (tool === "smudge" && smudgeTip) { op.sh = smudgeTip; op.seed = curSeed; }
-    if (tool === "berase") op.bg = bgId; /* keyed to today's backdrop */
     /* already applied live to the wall; just count + publish */
     opCount++; updateCount(); checkMilestone();
   } else {
@@ -2059,45 +2082,61 @@ function airHoldStart() {
 function airHoldStop() { if (airHold) { clearInterval(airHold); airHold = null; } }
 function round2(v) { return Math.round(v * 100) / 100; }
 
-/* photo eraser — live incremental erase on the photo layer (replay covers the
-   same area with one full-alpha round-capped path, so results match) */
-let erLast = null;
-function isEraser(t) { return t === "perase" || t === "aerase" || t === "berase" || t === "gerase"; }
-function eraseCtx() { return tool === "aerase" ? aiCtx : tool === "berase" ? bgCtx : photoCtx; }
-function eraseDot(x, y) {
-  if (tool === "gerase") {
-    gifEraseAll((c) => { c.beginPath(); c.arc(x, y, Math.max(size / 2, 0.5), 0, 6.2832); c.fill(); });
-    return;
-  }
-  const ec = eraseCtx();
-  ec.globalCompositeOperation = "destination-out";
-  ec.beginPath();
-  ec.arc(x, y, Math.max(size / 2, 0.5), 0, 6.2832);
-  ec.fill();
-  ec.globalCompositeOperation = "source-over";
+/* ---------- the Eraser ----------
+   One tool. eraseLy says which layers it rubs: p paint, i photos, a AI images,
+   g GIFs, b the backdrop. It takes the brush's tips (smudgeTip) as well as round.
+   Live, each new piece of the stroke is drawn alone on the scratch canvas and
+   rubbed out of every ticked layer straight away; replay draws the whole stroke
+   once and rubs it out once — the same result, since erasing piece by piece and
+   erasing the pile leave the same thing behind. */
+let erLast = null, erTip = null;
+let eraseLy = "piag";
+try { const v = localStorage.getItem("graff.eraseLy"); if (v != null && /^[piagb]*$/.test(v)) eraseLy = v; } catch (err) { /* private mode */ }
+function isEraser(t) { return t === "erase"; }
+/* rub what's on the scratch canvas (inside the box) out of the layers named in ly */
+function eraseApply(ly, bg, bx, by, bw, bh) {
+  bx = Math.max(0, Math.floor(bx)); by = Math.max(0, Math.floor(by));
+  bw = Math.min(W - bx, Math.ceil(bw)); bh = Math.min(H - by, Math.ceil(bh));
+  if (bw <= 0 || bh <= 0) return;
+  const rub = (ctx) => {
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = 1;
+    ctx.drawImage(strokeCv, bx, by, bw, bh, bx, by, bw, bh);
+    ctx.restore();
+  };
+  if (ly.includes("p")) rub(paintCtx);
+  if (ly.includes("i")) rub(photoCtx);
+  if (ly.includes("a")) rub(aiCtx);
+  if (ly.includes("b") && bgId && bg === bgId) rub(bgCtx);
+  if (ly.includes("g") && gifOps.length) gifEraseAll((c) => c.drawImage(strokeCv, bx, by, bw, bh, bx, by, bw, bh));
+}
+function erasePiece(draw, x0, y0, x1, y1) {
+  const pad = size + 4;
+  sctx.clearRect(0, 0, W, H);
+  draw();
+  eraseApply(eraseLy, bgId, Math.min(x0, x1) - pad, Math.min(y0, y1) - pad, Math.abs(x1 - x0) + pad * 2, Math.abs(y1 - y0) + pad * 2);
+  sctx.clearRect(0, 0, W, H);
+}
+function eraseStart(x, y) {
+  erLast = [x, y];
+  if (smudgeTip) { erTip = makeTipper(sctx, size, "#000", smudgeTip, curSeed || 1); erTip(x, y); return; } /* a tip's first print waits for a heading */
+  erTip = null;
+  erasePiece(() => { sctx.fillStyle = "#000"; sctx.beginPath(); sctx.arc(x, y, Math.max(size / 2, 0.5), 0, 6.2832); sctx.fill(); }, x, y, x, y);
 }
 function eraseSeg(x, y) {
-  if (!erLast) { eraseDot(x, y); erLast = [x, y]; return; }
-  if (tool === "gerase") {
-    const [lx, ly] = erLast;
-    gifEraseAll((c) => {
-      c.lineWidth = size; c.lineCap = "round"; c.lineJoin = "round";
-      c.beginPath(); c.moveTo(lx, ly); c.lineTo(x, y); c.stroke();
-    });
-    erLast = [x, y];
-    return;
-  }
-  const ec = eraseCtx();
-  ec.globalCompositeOperation = "destination-out";
-  ec.strokeStyle = "#000";
-  ec.lineWidth = size;
-  ec.lineCap = "round"; ec.lineJoin = "round";
-  ec.beginPath();
-  ec.moveTo(erLast[0], erLast[1]);
-  ec.lineTo(x, y);
-  ec.stroke();
-  ec.globalCompositeOperation = "source-over";
+  if (!erLast) { eraseStart(x, y); return; }
+  const [lx, ly] = erLast;
+  if (erTip) erasePiece(() => erTip(x, y), lx, ly, x, y);
+  else erasePiece(() => {
+    sctx.strokeStyle = "#000"; sctx.lineWidth = size; sctx.lineCap = "round"; sctx.lineJoin = "round";
+    sctx.beginPath(); sctx.moveTo(lx, ly); sctx.lineTo(x, y); sctx.stroke();
+  }, lx, ly, x, y);
   erLast = [x, y];
+}
+function eraseEnd() {
+  /* a tap with a tip never got a heading: print it now */
+  if (erTip && erLast) { const [x, y] = erLast, t = erTip; erasePiece(() => t(), x, y, x, y); }
+  erTip = null; erLast = null;
 }
 
 /* eyedropper — samples what you actually see (photo layer under paint) */
@@ -3465,7 +3504,7 @@ genInput.addEventListener("keydown", (e) => {
 });
 
 /* ---------- toolbox wiring ---------- */
-const TOOL_NAMES = { brush: "Paintbrush", air: "Airbrush", smudge: "Smudge", text: "Text", image: "Image", gif: "GIF", gen: "AI Fill", clone: "Clone", perase: "Photo Eraser", aerase: "AI Eraser", berase: "Background Eraser", gerase: "GIF Eraser", picker: "Color Picker" };
+const TOOL_NAMES = { brush: "Paintbrush", air: "Airbrush", smudge: "Smudge", text: "Text", image: "Image", gif: "GIF", gen: "AI Fill", clone: "Clone", erase: "Eraser", picker: "Color Picker" };
 const toolEls = document.querySelectorAll(".tool");
 /* Paint and Smudge share one button: brushMode remembers which one it last was */
 let brushMode = "brush";
@@ -3484,9 +3523,10 @@ function setTool(t) {
   document.getElementById("rot-row").style.display = (t === "text") ? "" : "none";
   document.getElementById("flow-row").style.display = (t === "air") ? "" : "none";
   /* Paint and Smudge share the tips; Swirl only means something when smearing */
-  document.getElementById("smudge-row").style.display = isBrush(t) ? "" : "none";
-  document.getElementById("sm-swirl").style.display = (t === "brush") ? "none" : "";
-  if (t === "brush" && smudgeTip === "swirl") setTip("soft");
+  document.getElementById("smudge-row").style.display = (isBrush(t) || t === "erase") ? "" : "none";
+  document.getElementById("sm-swirl").style.display = (t === "smudge") ? "" : "none";
+  if (t !== "smudge" && smudgeTip === "swirl") setTip("soft");
+  document.getElementById("erase-row").style.display = (t === "erase") ? "" : "none";
   document.getElementById("shape-row").style.display = (t === "gen" || t === "clone") ? "" : "none";
   /* Subject (click a thing, it's cut out for you) is a Clone-only shape */
   document.getElementById("shape-subject").style.display = (t === "clone") ? "" : "none";
@@ -3498,6 +3538,16 @@ function setTool(t) {
   document.getElementById("op-row").style.display = isEraser(t) ? "none" : "";
 }
 document.querySelectorAll("#brush-seg button").forEach(b => b.addEventListener("click", () => setTool(b.dataset.bm)));
+/* Eraser layers: any mix; the choice is remembered on this device */
+const eraseBtns = document.querySelectorAll("#erase-seg button");
+function showEraseLy() { eraseBtns.forEach(b => b.classList.toggle("on", eraseLy.includes(b.dataset.ly))); }
+eraseBtns.forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.ly;
+  eraseLy = "piagb".split("").filter(c => c === k ? !eraseLy.includes(c) : eraseLy.includes(c)).join("");
+  showEraseLy();
+  try { localStorage.setItem("graff.eraseLy", eraseLy); } catch (err) { /* private mode */ }
+}));
+showEraseLy();
 toolEls.forEach(el => el.addEventListener("click", () => {
   let t = el.dataset.tool;
   /* the brush button: first tap goes back to whichever mode it was in, a second tap flips it */
@@ -4034,14 +4084,11 @@ window.addEventListener("keydown", (e) => {
   else if (k === "t") setTool("text");
   else if (k === "i") setTool("image");
   else if (k === "m") { e.preventDefault(); setTool("gif"); openGifBar(); } /* don't type the m into the search box */
-  else if (k === "n") setTool("gerase");
   else if (k === "g") setTool("gen");
   else if (k === "c") setTool("clone");
   else if (k === "w") { setTool("brush"); dripEl.value = dripAmt > 0 ? 0 : 100; dripEl.dispatchEvent(new Event("input")); } /* W: drips on/off */
   else if (k === "k") { setTool("image"); if (!placing) { stencilNext = true; fileInput.click(); } else if (!placing.gif && !pbSt.checked) { pbSt.checked = true; setStencil(true); } }
-  else if (k === "e") setTool("perase");
-  else if (k === "r") setTool("aerase");
-  else if (k === "b") setTool("berase");
+  else if (k === "e") setTool("erase");
   else if (k === "o") setTool("picker");
   else if (k === "z") { if (e.shiftKey) redo(); else undo(); }
   else if (k === "x") { const t = fg; setFg(bg); setBg(t); }
