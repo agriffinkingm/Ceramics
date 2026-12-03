@@ -1,35 +1,5 @@
 [
  {
-  "id": "2026-11-28-1128-0",
-  "image": "pool-2026-11-28-1128-0.jpg",
-  "headline": "The central and eastern Pacific had their most active hurricane season on record , NOAA says , as Hawaii logged a record 228 hours of storm watches or warnings",
-  "url": "https://www.ecoticias.com/en/pacific-hurricane-season-record-hawaii-228-hours-noaa/54691/",
-  "outlet": "ecoticias.com",
-  "t": "2026-11-28T16:28:42+00:00",
-  "vista": 10.0,
-  "hash": 583282381163527932
- },
- {
-  "id": "2026-11-28-1128-1",
-  "image": "pool-2026-11-28-1128-1.jpg",
-  "headline": "Brazil Bank Reportedly Backs Two Rival Clubs",
-  "url": "https://www.riotimesonline.com/banrisul-gremio-inter-shirt-sponsorship-2029/",
-  "outlet": "riotimesonline.com",
-  "t": "2026-11-28T16:28:43+00:00",
-  "vista": 7.0,
-  "hash": 138382639103
- },
- {
-  "id": "2026-11-28-1503-0",
-  "image": "pool-2026-11-28-1503-0.jpg",
-  "headline": "National - Carroll Broadcasting Inc .",
-  "url": "https://wkjc.com/national/6c87df677c055c965125c9cffc1c6fe3",
-  "outlet": "wkjc.com",
-  "t": "2026-11-28T20:03:12+00:00",
-  "vista": 9.0,
-  "hash": 881645865091742750
- },
- {
   "id": "2026-11-28-1503-1",
   "image": "pool-2026-11-28-1503-1.jpg",
   "headline": "Vehicle Blast in Chile Border Minefield",
@@ -169,5 +139,32 @@
   "outlet": "thecourier.com.au",
   "t": "2026-12-02T02:13:33+00:00",
   "hash": 438606450766257176
+ },
+ {
+  "id": "2026-12-03",
+  "image": "pool-2026-12-03.jpg",
+  "headline": "Mounted on drones , boats , or backpacks , Ukraine new Mockingbird system can project fake air defense and aircraft signals across 30 MHz to 40 GHz forcing enemy sensors to chase ghosts",
+  "url": "https://www.techradar.com/pro/make-them-see-what-isnt-there-a-ukrainian-veteran-just-unveiled-mockingbird-an-rf-decoy-system-that-projects-fake-radar-fields-phantom-armor-columns-and-false-uav-positions-up-to-100-km-away",
+  "outlet": "techradar.com",
+  "t": "2026-12-03T07:07:45+00:00",
+  "hash": 4256343716216639
+ },
+ {
+  "id": "2026-12-03-b",
+  "image": "pool-2026-12-03-b.jpg",
+  "headline": "Russian strikes on Ukraine kill 24 , German embassy hit",
+  "url": "https://www.rte.ie/news/world/2026/1203/1601518-ukraine-russia-strike/",
+  "outlet": "rte.ie",
+  "t": "2026-12-03T07:07:45+00:00",
+  "hash": 10288463991019157552
+ },
+ {
+  "id": "2026-12-03-c",
+  "image": "pool-2026-12-03-c.jpg",
+  "headline": "El Nino storm turns deadly as driver is killed",
+  "url": "https://www.dailymail.com/news/article-16340907/El-Nino-storm-Southern-California-death.html",
+  "outlet": "dailymail.com",
+  "t": "2026-12-03T07:07:45+00:00",
+  "hash": 612488996226859132
  }
 ]

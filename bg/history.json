@@ -537,5 +537,12 @@
   "url": "https://www.odnako.org/tragedy-in-kuwait-two-italian-technicians-died-after-the-interception-of-iranian-drones-meloni-close-to-families/",
   "outlet": "odnako.org",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-03",
+  "headline": "Mounted on drones , boats , or backpacks , Ukraine new Mockingbird system can project fake air defense and aircraft signals across 30 MHz to 40 GHz forcing enemy sensors to chase ghosts",
+  "url": "https://www.techradar.com/pro/make-them-see-what-isnt-there-a-ukrainian-veteran-just-unveiled-mockingbird-an-rf-decoy-system-that-projects-fake-radar-fields-phantom-armor-columns-and-false-uav-positions-up-to-100-km-away",
+  "outlet": "techradar.com",
+  "method": "crop"
  }
 ]
