@@ -551,5 +551,12 @@
   "url": "https://foxbaltimore.com/news/local/susquehanna-river-water-to-be-blended-into-baltimore-regions-drinking-supply-dpw-says",
   "outlet": "foxbaltimore.com",
   "method": "crop"
+ },
+ {
+  "id": "2026-12-05",
+  "headline": "The Failure of Global Elites",
+  "url": "https://www.resilience.org/stories/2026-12-04/the-failure-of-global-elites/",
+  "outlet": "resilience.org",
+  "method": "outpaint"
  }
 ]
