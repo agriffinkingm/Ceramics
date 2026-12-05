@@ -389,6 +389,12 @@
 /* Home: pictures of me */
 #meGrid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 @media (max-width: 900px) { #meGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+/* Tiles > pets */
+.sub-nav-2 { margin-top: -1.6rem; gap: 1.6rem; }
+.sub-nav-2 a { font-size: 0.72rem; }
+#ptGrid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+#ptGrid .gallery-item { aspect-ratio: 1/1; }
+@media (max-width: 900px) { #ptGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
 /* Planted: rows of 4 */
 #plGrid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 @media (max-width: 900px) { #plGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
@@ -458,9 +464,13 @@
             <a href="#pothandplant" class="sub-link">pot🏺hand🫴plant🌱</a>
             <a href="#planted" class="sub-link">planted</a>
             <a href="#thrown" class="sub-link">thrown</a>
+            <a href="#tiles" class="sub-link">tiles</a>
             <a href="#slipcast" class="sub-link">slipcast</a>
             <a href="#models" class="sub-link">models</a>
             <a href="#animated" class="sub-link">animated</a>
+        </div>
+        <div class="sub-nav sub-nav-2" id="subTiles" hidden>
+            <a href="#pets" class="sub-link">pets</a>
         </div>
         <div class="sub-nav" id="subMusic" hidden>
             <a href="music.html">songs</a>
@@ -693,6 +703,74 @@
 })();
 </script>
 
+        <!-- Tiles: Pets Section -->
+        <section id="pets-section">
+            <div class="gallery-grid" id="ptGrid"></div>
+            <div class="sp-box" id="ptBox" role="dialog" aria-modal="true">
+                <div class="sp-stage" id="ptStage">
+                    <img id="ptImg" alt="" draggable="false">
+                    <button class="sp-btn sp-prev" id="ptPrev" aria-label="Previous photo">&lsaquo;</button>
+                    <button class="sp-btn sp-next" id="ptNext" aria-label="Next photo">&rsaquo;</button>
+                    <button class="sp-btn sp-close" id="ptClose" aria-label="Close">&times;</button>
+                </div>
+                <div class="sp-cap">
+                    <div class="sp-t" id="ptT"></div>
+                    <div class="sp-n" id="ptN"></div>
+                </div>
+            </div>
+        </section>
+<script>
+(function () {
+    // Tiles > pets: one entry per tile; plant = the pet's name
+    var PETS = [
+        { src: 'images/tile-tig.jpg', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', plant: 'tig' }
+    ];
+    var grid = document.getElementById('ptGrid'), box = document.getElementById('ptBox'),
+        img = document.getElementById('ptImg'), idx = -1;
+    document.body.appendChild(box);
+    PETS.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.className = 'gallery-item sp-item';
+        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
+        b.querySelector('img').src = p.src;
+        b.querySelector('img').alt = p.alt;
+        b.querySelector('.sp-t').textContent = p.plant;
+        b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
+        grid.appendChild(b);
+    });
+    function show(i) {
+        var n = PETS.length;
+        idx = (i + n) % n;
+        img.src = PETS[idx].src;
+        img.alt = PETS[idx].alt;
+        document.getElementById('ptT').textContent = PETS[idx].plant;
+        document.getElementById('ptN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
+        document.getElementById('ptPrev').style.display = n > 1 ? '' : 'none';
+        document.getElementById('ptNext').style.display = n > 1 ? '' : 'none';
+    }
+    function close() { box.classList.remove('on'); document.body.style.overflow = ''; idx = -1; }
+    document.getElementById('ptPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('ptNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('ptClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('ptStage').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+        if (idx < 0) return;
+        if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'Escape') close();
+    });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (sx === null || idx < 0) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+        sx = null;
+    });
+})();
+</script>
+
         <!-- Thrown Section -->
         <section id="thrown-section">
             <div class="gallery-grid" id="thGrid"></div>
@@ -722,7 +800,8 @@
         { src: 'images/thrown-7.jpg', alt: 'Wide squat thrown jar with a wavy rim, glossy olive glaze flecked all over with pale green', title: '' },
         { src: 'images/thrown-8.jpg', alt: 'Round thrown jar, white crawl glaze breaking to olive and brown', title: '' },
         { src: 'images/thrown-9.jpg', alt: 'Round thrown jar, oxblood red under a pale green haze with drips', title: '' },
-        { src: 'images/thrown-10.jpg', alt: 'Round thrown jar, glossy blue-grey glaze dense with dark speckle', title: '' }
+        { src: 'images/thrown-10.jpg', alt: 'Round thrown jar, glossy blue-grey glaze dense with dark speckle', title: '' },
+        { src: 'images/thrown-11.jpg', alt: 'Round thrown jar, dark tenmoku and rust with silver flecks, white and copper-red drips flaring up from the foot', title: '' }
     ];
     var grid = document.getElementById('thGrid'), box = document.getElementById('thBox'),
         img = document.getElementById('thImg'), idx = -1;
@@ -2559,6 +2638,7 @@ else init();
     'pothandplant': document.getElementById('pothandplant-section'),
     'planted': document.getElementById('planted-section'),
     'thrown': document.getElementById('thrown-section'),
+    'pets': document.getElementById('pets-section'),
     'slipcast': document.getElementById('slipcast-section'),
     'home': document.getElementById('home-section'),
     'specials': document.getElementById('specials-section'),
@@ -2569,17 +2649,19 @@ else init();
     'games': document.getElementById('games-section')
 };
 
-        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
-        const ALIAS = { ceramics: 'specials', gallery: 'pothandplant' };
-        const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic');
+        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
+        const ALIAS = { tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
+        const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles');
+        const SUBPARENT = { pets: 'tiles' };
         function show(key, scroll) {
             key = ALIAS[key] || key;
             if (!sections[key]) return false;
             const parent = PARENT[key];
             navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + parent));
-            document.querySelectorAll('.sub-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + key));
+            document.querySelectorAll('.sub-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + key || l.getAttribute('href') === '#' + SUBPARENT[key]));
             subC.hidden = parent !== 'ceramics';
             subM.hidden = key !== 'fingerstrument';
+            subT.hidden = SUBPARENT[key] !== 'tiles';
             Object.values(sections).forEach(sec => sec.classList.remove('active'));
             sections[key].classList.add('active');
             try { history.replaceState(null, '', key === 'home' ? location.pathname : '#' + key); } catch (e) { }
