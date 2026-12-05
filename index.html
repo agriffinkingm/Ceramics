@@ -59,8 +59,9 @@
             line-height: 1.05;
             text-decoration: none;
             display: block;
+            white-space: nowrap;
         }
-        .nav-content { align-items: flex-start; }
+        .nav-content { align-items: center; }
         
         .nav-links {
             display: flex;
@@ -425,19 +426,18 @@
 .gm-card h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 2rem; color: var(--stone); margin-bottom: .5rem; }
 .gm-card p { font-size: .95rem; color: var(--clay-dark); font-weight: 300; }
 .gm-card:hover h2 { color: var(--terracotta); }
+.gm-q { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 7rem; line-height: 1; color: var(--terracotta); }
     </style>
 </head>
 <body>
     <nav>
         <div class="nav-content">
-            <a class="logo" href="index.html" aria-label="alexander griffin king miller">a<br>griffin<br>king<br>m</a>
+            <a class="logo" href="index.html" aria-label="alexander griffin king miller">a griffin king m</a>
             <ul class="nav-links">
     <li><a href="#ceramics" class="nav-link active">ceramics</a></li>
     <li><a href="graff.html">graff</a></li>
     <li><a href="#music" class="nav-link">music</a></li>
-    <li><a href="sex.html">sex?</a></li>
     <li><a href="#games" class="nav-link">games</a></li>
-    <li><a href="#contact" class="nav-link">contact</a></li>
 </ul>
    </div>
     </nav>
@@ -2053,35 +2053,14 @@ else init();
                     <h2>Sgriffle</h2>
                     <p>Scrabble where the only playable words are names. Play SGRIFFLE and you win.</p>
                 </a>
+                <a class="gm-card" href="sex.html">
+                    <div class="gm-art gm-q">?</div>
+                    <h2>sex?</h2>
+                    <p>Someone hangs an artwork; you guess who made it — man, woman or non-binary, straight or gay — then see how everyone else voted.</p>
+                </a>
             </div>
         </section>
 
-        <!-- Contact Section -->
-<section id="contact-section">
-    <div class="section-header">
-        <h1>Contact</h1>
-        <p>Get in touch to inquire about available pieces or commission custom work.</p>
-    </div>
-    
-    <div class="contact-content">
-        <div class="contact-info">
-            <div class="contact-item">
-                <h3>Email</h3>
-                <a href="mailto:alexandergriffinkingmiller@gmail.com">alexandergriffinkingmiller@gmail.com</a>
-            </div>
-            
-            <div class="contact-item">
-                <h3>Phone</h3>
-                <a href="tel:+1234567890">207-331-7116</a>
-            </div>
-            
-            <div class="contact-item">
-                <h3>Instagram</h3>
-                <a href="https://instagram.com/agriffinkingm" target="_blank">@agriffinkingm</a>
-            </div>
-        </div>
-    </div>
-</section>
 
     </main>
 
@@ -2095,12 +2074,10 @@ else init();
     'specials': document.getElementById('specials-section'),
     'fingerstrument': document.getElementById('fingerstrument-section'),
     'music': document.getElementById('music-section'),
-    'games': document.getElementById('games-section'),
-
-'contact': document.getElementById('contact-section')
+    'games': document.getElementById('games-section')
 };
 
-        const PARENT = { specials: 'ceramics', pothandplant: 'ceramics', slipcast: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', contact: 'contact' };
+        const PARENT = { specials: 'ceramics', pothandplant: 'ceramics', slipcast: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
         const ALIAS = { ceramics: 'specials', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic');
         function show(key, scroll) {
