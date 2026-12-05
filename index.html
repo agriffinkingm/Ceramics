@@ -451,6 +451,7 @@
             <a href="#specials" class="sub-link active">specials</a>
             <a href="#pothandplant" class="sub-link">pothandplant</a>
             <a href="#planted" class="sub-link">planted</a>
+            <a href="#thrown" class="sub-link">thrown</a>
             <a href="#slipcast" class="sub-link">slipcast</a>
             <a href="#models" class="sub-link">models</a>
             <a href="#animated" class="sub-link">animated</a>
@@ -563,6 +564,76 @@
     document.getElementById('plClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
     img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
     document.getElementById('plStage').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+        if (idx < 0) return;
+        if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'Escape') close();
+    });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (sx === null || idx < 0) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+        sx = null;
+    });
+})();
+</script>
+
+        <!-- Thrown Section -->
+        <section id="thrown-section">
+            <div class="gallery-grid" id="thGrid"></div>
+            <div class="sp-box" id="thBox" role="dialog" aria-modal="true">
+                <div class="sp-stage" id="thStage">
+                    <img id="thImg" alt="" draggable="false">
+                    <button class="sp-btn sp-prev" id="thPrev" aria-label="Previous photo">&lsaquo;</button>
+                    <button class="sp-btn sp-next" id="thNext" aria-label="Next photo">&rsaquo;</button>
+                    <button class="sp-btn sp-close" id="thClose" aria-label="Close">&times;</button>
+                </div>
+                <div class="sp-cap">
+                    <div class="sp-t" id="thT"></div>
+                    <div class="sp-n" id="thN"></div>
+                </div>
+            </div>
+        </section>
+<script>
+(function () {
+    // One entry per photo; title is optional
+    var THROWN = [
+        { src: 'images/thrown-1.jpg', alt: 'Squat thrown jar, crawling ochre and black glaze at the shoulder over speckled sage green', title: '' },
+        { src: 'images/thrown-2.jpg', alt: 'Round thrown jar, grey-green crawl glaze with coral breaking through at the shoulder over olive and tan', title: '' },
+        { src: 'images/thrown-3.jpg', alt: 'Thrown moon jar banded slate blue over speckled stone and olive glazes', title: '' }
+    ];
+    var grid = document.getElementById('thGrid'), box = document.getElementById('thBox'),
+        img = document.getElementById('thImg'), idx = -1;
+    document.body.appendChild(box);
+    THROWN.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.className = 'gallery-item sp-item';
+        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
+        b.querySelector('img').src = p.src;
+        b.querySelector('img').alt = p.alt;
+        b.querySelector('.sp-t').textContent = p.title;
+        b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
+        grid.appendChild(b);
+    });
+    function show(i) {
+        var n = THROWN.length;
+        idx = (i + n) % n;
+        img.src = THROWN[idx].src;
+        img.alt = THROWN[idx].alt;
+        document.getElementById('thT').textContent = THROWN[idx].title;
+        document.getElementById('thN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
+        document.getElementById('thPrev').style.display = n > 1 ? '' : 'none';
+        document.getElementById('thNext').style.display = n > 1 ? '' : 'none';
+    }
+    function close() { box.classList.remove('on'); document.body.style.overflow = ''; idx = -1; }
+    document.getElementById('thPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('thNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('thClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('thStage').addEventListener('click', close);
     document.addEventListener('keydown', function (e) {
         if (idx < 0) return;
         if (e.key === 'ArrowRight') show(idx + 1);
@@ -2320,6 +2391,7 @@ else init();
         const sections = {
     'pothandplant': document.getElementById('pothandplant-section'),
     'planted': document.getElementById('planted-section'),
+    'thrown': document.getElementById('thrown-section'),
     'slipcast': document.getElementById('slipcast-section'),
     'specials': document.getElementById('specials-section'),
     'animated': document.getElementById('animated-section'),
@@ -2329,7 +2401,7 @@ else init();
     'games': document.getElementById('games-section')
 };
 
-        const PARENT = { specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
+        const PARENT = { specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
         const ALIAS = { ceramics: 'specials', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic');
         function show(key, scroll) {
