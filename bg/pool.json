@@ -1,32 +1,5 @@
 [
  {
-  "id": "2026-12-01",
-  "image": "pool-2026-12-01.jpg",
-  "headline": "Southland fire rips through nearly 700 hectares of wetlands , grasslands and forestry",
-  "url": "https://www.rnz.co.nz/news/emergencies_local/2891679/southland-fire-rips-through-nearly-700-hectares-of-wetlands-grasslands-and-forestry",
-  "outlet": "rnz.co.nz",
-  "t": "2026-11-30T19:42:37+00:00",
-  "hash": 298034223120383
- },
- {
-  "id": "2026-12-01-b",
-  "image": "pool-2026-12-01-b.jpg",
-  "headline": "Indonesia faces  double threat  of wildfire smoke and heatwaves , according to new study | News | Eco - Business",
-  "url": "https://www.eco-business.com/news/indonesia-faces-double-threat-of-wildfire-smoke-and-heatwaves-according-to-new-study/",
-  "outlet": "eco-business.com",
-  "t": "2026-11-30T19:42:37+00:00",
-  "hash": 1023410175
- },
- {
-  "id": "2026-12-01-c",
-  "image": "pool-2026-12-01-c.jpg",
-  "headline": "Big Sky Ski Patrol : How they keep the mountain safe",
-  "url": "https://www.kbzk.com/staycations/big-sky-west-yellowstone/big-sky-ski-patrol-how-they-keep-the-mountain-safe",
-  "outlet": "kbzk.com",
-  "t": "2026-11-30T19:42:37+00:00",
-  "hash": 17542085697588101119
- },
- {
   "id": "2026-11-30-2058-0",
   "image": "pool-2026-11-30-2058-0.jpg",
   "headline": "Gaza weather system threatens 1 . 3M Palestinians with humanitarian disaster",
@@ -163,5 +136,32 @@
   "t": "2026-12-05T07:39:55+00:00",
   "vista": 9.0,
   "hash": 902058587382548229
+ },
+ {
+  "id": "2026-12-06",
+  "image": "pool-2026-12-06.jpg",
+  "headline": "M4 . 3 earthquake strikes near Ju\u00e1rez , Mexico",
+  "url": "https://cedarnews.net/newstasks/1239790/m4-3-earthquake-strikes-near-juarez-mexico/",
+  "outlet": "cedarnews.net",
+  "t": "2026-12-05T15:56:41+00:00",
+  "hash": 72057594037927680
+ },
+ {
+  "id": "2026-12-06-b",
+  "image": "pool-2026-12-06-b.jpg",
+  "headline": "East Devon came within weeks of water cuts , councillor says",
+  "url": "https://www.midweekherald.co.uk/news/26791546.east-devon-came-within-weeks-water-cuts-councillor-says/",
+  "outlet": "midweekherald.co.uk",
+  "t": "2026-12-05T15:56:41+00:00",
+  "hash": 14162708322278570110
+ },
+ {
+  "id": "2026-12-06-c",
+  "image": "pool-2026-12-06-c.jpg",
+  "headline": "Costs are high for Sudan voluntary food kitchens , but a lifeline for many | Humanitarian Crises News",
+  "url": "https://www.aljazeera.com/features/2026/12/5/costs-are-high-for-sudans-voluntary-food-kitchens-but-a-lifeline-for-many",
+  "outlet": "aljazeera.com",
+  "t": "2026-12-05T15:56:41+00:00",
+  "hash": 868647232721592079
  }
 ]

@@ -558,5 +558,12 @@
   "url": "https://www.resilience.org/stories/2026-12-04/the-failure-of-global-elites/",
   "outlet": "resilience.org",
   "method": "outpaint"
+ },
+ {
+  "id": "2026-12-06",
+  "headline": "M4 . 3 earthquake strikes near Ju\u00e1rez , Mexico",
+  "url": "https://cedarnews.net/newstasks/1239790/m4-3-earthquake-strikes-near-juarez-mexico/",
+  "outlet": "cedarnews.net",
+  "method": "crop"
  }
 ]
