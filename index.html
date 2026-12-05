@@ -397,6 +397,8 @@
 @media (max-width: 900px) { #ptGrid, #grGrid, #sdGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
 .me-link video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .me-link:hover video { transform: scale(1.05); }
+.me-link.me-fit { background: none; display: flex; align-items: center; }
+.me-link.me-fit video { height: auto; object-fit: contain; }
 .me-text { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; text-decoration: none; background: var(--clay-warm); padding: 1.5rem; transition: background .3s ease; }
 .me-text h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 2rem; color: var(--stone); margin-bottom: .4rem; }
 .me-text p { font-size: .85rem; color: var(--clay-dark); font-weight: 300; }
@@ -592,13 +594,13 @@
     var SAMPLER = [
         { src: 'images/me-1.jpg', alt: 'Griffin holding a white cup with red drips, decal of himself crowned and enthroned as a king of cups', title: 'ceramics', href: '#ceramics' },
         { src: 'images/me-6.jpg', alt: 'Painting of a crowned golden griffin with spread wings on a rock in the sea, gold coins and a copper pot beside it', title: 'AI', href: '#ai' },
-        { video: 'videos/serpent-disco-tower.mp4', poster: 'images/serpent-disco-tower.jpg', title: 'serpent disco', href: '#serpent-disco' },
+        { video: 'videos/serpent-disco-tower.mp4', poster: 'images/serpent-disco-tower.jpg', title: 'serpent disco', href: '#serpent-disco', fit: true },
         { src: 'images/aobject-1.jpg', alt: 'Tall accreted found-object sculpture on clear resin blocks', title: 'sculptures', href: '#sculptures' },
         { src: 'images/me-2.jpg', alt: 'Griffin sitting cross-legged on a wood floor with a boxer across his lap, holding a fiddle leaf fig in a celadon pot in front of his face', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
         { src: 'images/drawing-7.jpg', alt: 'Pencil and white chalk on toned paper: a horned man on a unicycle facing a tall curly-horned beast with a forked tail', title: 'drawings', href: '#drawings' },
         { text: 'graff', sub: 'paint the wall', href: 'graff.html' },
         { src: 'images/hoya-burtoniae.jpg', alt: 'Hoya burtoniae in a glazed pot', title: 'planted', href: '#planted' },
-        { video: 'videos/will-paddling-thumb.mp4', poster: 'images/will-paddling.jpg', title: 'animated', href: '#animated' },
+        { video: 'videos/yuna-2-thumb.mp4', poster: 'images/yuna-2.jpg', title: 'animated', href: '#animated' },
         { src: 'images/me-3.jpg', alt: 'Griffin up close, one eye magnified behind a magnifying glass', title: '' },
         { src: 'images/thrown-4.jpg', alt: 'Thrown moon jar in a glossy speckled blue-grey glaze breaking dark at the rim', title: 'thrown', href: '#thrown' },
         { text: 'music', sub: 'songs, daw, fingerstrument', href: '#music' },
@@ -623,7 +625,7 @@
             el.querySelector('p').textContent = p.sub || '';
         } else if (p.video) {
             el = document.createElement('a');
-            el.className = 'gallery-item sp-item me-link';
+            el.className = 'gallery-item sp-item me-link' + (p.fit ? ' me-fit' : '');
             el.href = p.href;
             el.innerHTML = '<video muted loop playsinline autoplay preload="metadata"></video><div class="gallery-overlay"><div class="sp-t"></div></div>';
             var v = el.querySelector('video'); v.src = p.video; v.poster = p.poster; v.muted = true;
