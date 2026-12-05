@@ -397,6 +397,15 @@
 @media (max-width: 900px) { #ptGrid, #grGrid, #sdGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
 .me-link video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .me-link:hover video { transform: scale(1.05); }
+.me-text { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; text-decoration: none; background: var(--clay-warm); padding: 1.5rem; transition: background .3s ease; }
+.me-text h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 2rem; color: var(--stone); margin-bottom: .4rem; }
+.me-text p { font-size: .85rem; color: var(--clay-dark); font-weight: 300; }
+.me-text:hover h2 { color: var(--terracotta); }
+#aiGrid { display: block; columns: 2; column-gap: 2rem; }
+#aiGrid .gallery-item { aspect-ratio: auto; background: none; break-inside: avoid; margin-bottom: 2rem; }
+#aiGrid .gallery-item img { height: auto; }
+@media (max-width: 900px) { #aiGrid { columns: 1; } }
+.empty-note { text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--clay-dark); font-size: 1.3rem; padding: 4rem 0; }
 /* Drawings: natural proportions, no crop */
 #drGrid { display: block; columns: 3; column-gap: 2rem; }
 #drGrid .gallery-item { aspect-ratio: auto; background: none; break-inside: avoid; margin-bottom: 2rem; }
@@ -459,7 +468,7 @@
             <a class="logo" href="index.html" aria-label="alexander griffin king miller">a griffin king m</a>
             <ul class="nav-links">
     <li><a href="#ceramics" class="nav-link">ceramics</a></li>
-    <li><a href="#drawings" class="nav-link">drawings</a></li>
+    <li><a href="#2d" class="nav-link">2d</a></li>
     <li><a href="#sculptures" class="nav-link">sculptures</a></li>
     <li><a href="graff.html">graff</a></li>
     <li><a href="#music" class="nav-link">music</a></li>
@@ -482,6 +491,12 @@
             <a href="#pets" class="sub-link">pets</a>
             <a href="#griffins" class="sub-link">griffins</a>
             <a href="#serpent-disco" class="sub-link">serpent disco</a>
+        </div>
+        <div class="sub-nav" id="sub2d" hidden>
+            <a href="#drawings" class="sub-link">drawings</a>
+            <a href="compendium.html">compendium</a>
+            <a href="#ai" class="sub-link" style="text-transform:none">AI</a>
+            <a href="#collages" class="sub-link">collages</a>
         </div>
         <div class="sub-nav" id="subMusic" hidden>
             <a href="music.html">songs</a>
@@ -573,40 +588,60 @@
         </section>
 <script>
 (function () {
-    // Landing page: pictures of Griffin
-    var ME = [
-        { src: 'images/me-1.jpg', alt: 'Griffin holding a white cup with red drips, decal of himself crowned and enthroned as a king of cups', plant: '' },
-        { src: 'images/me-2.jpg', alt: 'Griffin sitting cross-legged on a wood floor with a boxer across his lap, holding a fiddle leaf fig in a celadon pot in front of his face', plant: '' },
-        { src: 'images/me-3.jpg', alt: 'Griffin up close, one eye magnified behind a magnifying glass', plant: '' },
-        { src: 'images/me-6.jpg', alt: 'Painting of a crowned golden griffin with spread wings on a rock in the sea, gold coins and a copper pot beside it', plant: '' },
-        { src: 'images/me-7.jpg', alt: 'Portrait of Griffin enthroned as a baroque king in crown, ermine and curled wig, holding a sceptre and a crowned cat', plant: '' },
-        { src: 'images/me-8.jpg', alt: 'Charcoal and pastel drawing of a seated figure in scrubs, hands clasped over one knee', plant: '' }
+    // Landing page: a sampler of every section. href = tab it opens; no href = opens the photo
+    var SAMPLER = [
+        { src: 'images/me-1.jpg', alt: 'Griffin holding a white cup with red drips, decal of himself crowned and enthroned as a king of cups', title: 'ceramics', href: '#ceramics' },
+        { src: 'images/me-6.jpg', alt: 'Painting of a crowned golden griffin with spread wings on a rock in the sea, gold coins and a copper pot beside it', title: 'AI', href: '#ai' },
+        { video: 'videos/serpent-disco-tower.mp4', poster: 'images/serpent-disco-tower.jpg', title: 'serpent disco', href: '#serpent-disco' },
+        { src: 'images/aobject-1.jpg', alt: 'Tall accreted found-object sculpture on clear resin blocks', title: 'sculptures', href: '#sculptures' },
+        { src: 'images/me-2.jpg', alt: 'Griffin sitting cross-legged on a wood floor with a boxer across his lap, holding a fiddle leaf fig in a celadon pot in front of his face', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
+        { src: 'images/drawing-7.jpg', alt: 'Pencil and white chalk on toned paper: a horned man on a unicycle facing a tall curly-horned beast with a forked tail', title: 'drawings', href: '#drawings' },
+        { text: 'graff', sub: 'paint the wall', href: 'graff.html' },
+        { src: 'images/hoya-burtoniae.jpg', alt: 'Hoya burtoniae in a glazed pot', title: 'planted', href: '#planted' },
+        { video: 'videos/will-paddling-thumb.mp4', poster: 'images/will-paddling.jpg', title: 'animated', href: '#animated' },
+        { src: 'images/me-3.jpg', alt: 'Griffin up close, one eye magnified behind a magnifying glass', title: '' },
+        { src: 'images/thrown-4.jpg', alt: 'Thrown moon jar in a glossy speckled blue-grey glaze breaking dark at the rim', title: 'thrown', href: '#thrown' },
+        { text: 'music', sub: 'songs, daw, fingerstrument', href: '#music' },
+        { src: 'images/me-8.jpg', alt: 'Charcoal and pastel drawing of a seated figure in scrubs, hands clasped over one knee', title: '2d', href: '#2d' },
+        { src: 'images/boxthing-1.jpg', alt: 'Slipcast form', title: 'slipcast', href: '#slipcast' },
+        { text: 'games', sub: 'ghess, timur, sgriffle, sex?', href: '#games' },
+        { src: 'images/tile-tig.jpg', alt: 'Relief tile of the boxer Tig', title: 'tiles', href: '#tiles' },
+        { text: 'compendium', sub: 'walls that survived', href: 'compendium.html' }
     ];
+    var ME = SAMPLER.filter(function (p) { return p.src && !p.href; }).map(function (p) { return { src: p.src, alt: p.alt, plant: p.title }; });
     var grid = document.getElementById('meGrid'), box = document.getElementById('meBox'),
         img = document.getElementById('meImg'), idx = -1;
     document.body.appendChild(box);
-    ME.forEach(function (p, i) {
-        var b = document.createElement('button');
-        b.className = 'gallery-item sp-item';
-        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
-        b.querySelector('img').src = p.src;
-        b.querySelector('img').alt = p.alt;
-        b.querySelector('.sp-t').textContent = p.plant;
-        b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
-        grid.appendChild(b);
-    });
-    // Looping clips that link to another tab instead of opening the viewer
-    var LINKS = [
-        { video: 'videos/serpent-disco-tower.mp4', poster: 'images/serpent-disco-tower.jpg', href: '#serpent-disco', title: 'serpent disco' }
-    ];
-    LINKS.forEach(function (p) {
-        var a = document.createElement('a');
-        a.className = 'gallery-item sp-item me-link';
-        a.href = p.href;
-        a.innerHTML = '<video muted loop playsinline autoplay preload="metadata"></video><div class="gallery-overlay"><div class="sp-t"></div></div>';
-        var v = a.querySelector('video'); v.src = p.video; v.poster = p.poster; v.muted = true;
-        a.querySelector('.sp-t').textContent = p.title;
-        grid.appendChild(a);
+    SAMPLER.forEach(function (p) {
+        var el;
+        if (p.text) {
+            el = document.createElement('a');
+            el.className = 'gallery-item me-text';
+            el.href = p.href;
+            el.innerHTML = '<h2></h2><p></p>';
+            el.querySelector('h2').textContent = p.text;
+            el.querySelector('p').textContent = p.sub || '';
+        } else if (p.video) {
+            el = document.createElement('a');
+            el.className = 'gallery-item sp-item me-link';
+            el.href = p.href;
+            el.innerHTML = '<video muted loop playsinline autoplay preload="metadata"></video><div class="gallery-overlay"><div class="sp-t"></div></div>';
+            var v = el.querySelector('video'); v.src = p.video; v.poster = p.poster; v.muted = true;
+            el.querySelector('.sp-t').textContent = p.title;
+        } else {
+            el = document.createElement(p.href ? 'a' : 'button');
+            el.className = 'gallery-item sp-item' + (p.href ? ' me-link' : '');
+            if (p.href) el.href = p.href;
+            el.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
+            el.querySelector('img').src = p.src;
+            el.querySelector('img').alt = p.alt;
+            el.querySelector('.sp-t').textContent = p.title;
+            if (!p.href) {
+                var i = ME.findIndex(function (m) { return m.src === p.src; });
+                el.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
+            }
+        }
+        grid.appendChild(el);
     });
     function show(i) {
         var n = ME.length;
@@ -1032,6 +1067,83 @@
     });
 })();
 </script>
+
+        <!-- AI Section -->
+        <section id="ai-section">
+            <div class="gallery-grid" id="aiGrid"></div>
+            <div class="sp-box" id="aiBox" role="dialog" aria-modal="true">
+                <div class="sp-stage" id="aiStage">
+                    <img id="aiImg" alt="" draggable="false">
+                    <button class="sp-btn sp-prev" id="aiPrev" aria-label="Previous photo">&lsaquo;</button>
+                    <button class="sp-btn sp-next" id="aiNext" aria-label="Next photo">&rsaquo;</button>
+                    <button class="sp-btn sp-close" id="aiClose" aria-label="Close">&times;</button>
+                </div>
+                <div class="sp-cap">
+                    <div class="sp-t" id="aiT"></div>
+                    <div class="sp-n" id="aiN"></div>
+                </div>
+            </div>
+        </section>
+<script>
+(function () {
+    // Drawings: one entry per drawing; plant = optional caption
+    // AI: one entry per image; plant = optional caption
+    var AIS = [
+        { src: 'images/me-6.jpg', alt: 'Painting of a crowned golden griffin with spread wings on a rock in the sea, gold coins and a copper pot beside it', plant: '' },
+        { src: 'images/ai-1.jpg', alt: 'Engraving-style ink drawing of a winged chimera: goat head with spiral horns and compound fly eyes, shaggy lion mane and body, feathered wings, and a forked arrow-tipped tail', plant: '' },
+        { src: 'images/ai-2.jpg', alt: 'Sepia engraving of a mechanical griffin: feathered and bat wings, a crown of antennae and coils, tubes, vials, a gauge and a pouch of tools strapped to its body, a claw-arm and an electrified tail', plant: '' }
+    ];
+    var grid = document.getElementById('aiGrid'), box = document.getElementById('aiBox'),
+        img = document.getElementById('aiImg'), idx = -1;
+    document.body.appendChild(box);
+    AIS.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.className = 'gallery-item sp-item';
+        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
+        b.querySelector('img').src = p.src;
+        b.querySelector('img').alt = p.alt;
+        b.querySelector('.sp-t').textContent = p.plant;
+        b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
+        grid.appendChild(b);
+    });
+    function show(i) {
+        var n = AIS.length;
+        idx = (i + n) % n;
+        img.src = AIS[idx].src;
+        img.alt = AIS[idx].alt;
+        document.getElementById('aiT').textContent = AIS[idx].plant;
+        document.getElementById('aiN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
+        document.getElementById('aiPrev').style.display = n > 1 ? '' : 'none';
+        document.getElementById('aiNext').style.display = n > 1 ? '' : 'none';
+    }
+    function close() { box.classList.remove('on'); document.body.style.overflow = ''; idx = -1; }
+    document.getElementById('aiPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('aiNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('aiClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('aiStage').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+        if (idx < 0) return;
+        if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'Escape') close();
+    });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (sx === null || idx < 0) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+        sx = null;
+    });
+})();
+</script>
+
+        <!-- Collages Section -->
+        <section id="collages-section">
+            <div class="gallery-grid" id="coGrid"></div>
+            <p class="empty-note">collages coming soon</p>
+        </section>
 
         <!-- Thrown Section -->
         <section id="thrown-section">
@@ -3048,12 +3160,14 @@ else init();
     'music': document.getElementById('music-section'),
     'games': document.getElementById('games-section'),
     'drawings': document.getElementById('drawings-section'),
+    'ai': document.getElementById('ai-section'),
+    'collages': document.getElementById('collages-section'),
     'sculptures': document.getElementById('sculptures-section')
 };
 
-        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', drawings: 'drawings', sculptures: 'sculptures' };
-        const ALIAS = { tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
-        const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles');
+        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', drawings: '2d', ai: '2d', collages: '2d', sculptures: 'sculptures' };
+        const ALIAS = { '2d': 'drawings', tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
+        const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles'), sub2 = document.getElementById('sub2d');
         const SUBPARENT = { pets: 'tiles', griffins: 'tiles', 'serpent-disco': 'tiles' };
         function show(key, scroll) {
             key = ALIAS[key] || key;
@@ -3064,6 +3178,7 @@ else init();
             subC.hidden = parent !== 'ceramics';
             subM.hidden = key !== 'fingerstrument';
             subT.hidden = SUBPARENT[key] !== 'tiles';
+            sub2.hidden = parent !== '2d';
             Object.values(sections).forEach(sec => sec.classList.remove('active'));
             sections[key].classList.add('active');
             try { history.replaceState(null, '', key === 'home' ? location.pathname : '#' + key); } catch (e) { }
