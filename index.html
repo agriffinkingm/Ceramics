@@ -410,6 +410,11 @@
     .sp-cap { padding: 0.8rem 1.2rem 1.2rem; }
     .sp-cap .sp-d { font-size: 0.88rem; }
 }
+.sub-nav { display: flex; justify-content: center; gap: 2.2rem; flex-wrap: wrap; margin: 0 0 2.5rem; }
+.sub-nav[hidden] { display: none; }
+.sub-nav a { color: var(--clay-dark); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: lowercase; padding-bottom: 3px; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; }
+.sub-nav a:hover { color: var(--stone); }
+.sub-nav a.active { color: var(--terracotta); border-color: var(--terracotta); }
 .gm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2.5rem; margin-top: 1rem; }
 .gm-card { display: block; text-decoration: none; color: var(--charcoal); background: var(--clay-warm); padding: 2rem 1.8rem 2.2rem; transition: transform .3s ease, box-shadow .3s ease; }
 .gm-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(44,40,32,.12); }
@@ -427,24 +432,28 @@
         <div class="nav-content">
             <a class="logo" href="index.html" aria-label="alexander griffin king miller">a<br>griffin<br>king<br>m</a>
             <ul class="nav-links">
-    <li><a href="#pothandplant" class="nav-link active">pothandplant</a></li>
-    <li><a href="#slipcast" class="nav-link">slipcast</a></li>
-    <li><a href="#specials" class="nav-link">specials</a></li>
-    
-    
-    <li><a href="#fingerstrument" class="nav-link">fingerstrument</a></li>
+    <li><a href="#ceramics" class="nav-link active">ceramics</a></li>
     <li><a href="graff.html">graff</a></li>
-    <li><a href="music.html">music</a></li>
-    <li><a href="daw.html">daw</a></li>
+    <li><a href="#music" class="nav-link">music</a></li>
     <li><a href="sex.html">sex?</a></li>
     <li><a href="#games" class="nav-link">games</a></li>
-<li><a href="#contact" class="nav-link">contact</a></li>
+    <li><a href="#contact" class="nav-link">contact</a></li>
 </ul>
    </div>
     </nav>
     <main>
+        <div class="sub-nav" id="subCeramics">
+            <a href="#specials" class="sub-link active">specials</a>
+            <a href="#pothandplant" class="sub-link">pothandplant</a>
+            <a href="#slipcast" class="sub-link">slipcast</a>
+        </div>
+        <div class="sub-nav" id="subMusic" hidden>
+            <a href="music.html">songs</a>
+            <a href="daw.html">daw</a>
+            <a href="#fingerstrument" class="sub-link">fingerstrument</a>
+        </div>
         <!-- Pothandplant Section -->
-        <section id="pothandplant-section" class="active">
+        <section id="pothandplant-section">
             <div class="gallery-grid">
                 <!-- Placeholder for images -->
                 <div class="gallery-item">
@@ -505,7 +514,7 @@
         </section>
 
         <!-- Specials Section -->
-        <section id="specials-section">
+        <section id="specials-section" class="active">
             <div class="gallery-grid" id="spGrid"></div>
             <div class="sp-box" id="spBox" role="dialog" aria-modal="true">
                 <div class="sp-stage" id="spStage">
@@ -2000,6 +2009,32 @@ else init();
 </script>
         </section>
 
+        <!-- Music Section -->
+        <section id="music-section">
+            <div class="gm-grid">
+                <a class="gm-card" href="music.html">
+                    <div class="gm-art"><svg viewBox="0 0 200 100" width="200" height="100" fill="none" stroke="#4A4238" stroke-width="3" stroke-linecap="round">
+                        <path d="M10 50h12M28 38v24M36 26v48M44 42v16M52 18v64M60 34v32M68 46v8M76 22v56M84 30v40M92 44v12M100 14v72M108 36v28M116 26v48M124 46v8M132 32v36M140 20v60M148 40v20M156 30v40M164 46v8M172 36v28M180 44v12M190 50h0"/></svg></div>
+                    <h2>Songs</h2>
+                    <p>Things I've made, to listen to.</p>
+                </a>
+                <a class="gm-card" href="daw.html">
+                    <div class="gm-art"><svg viewBox="0 0 200 100" width="200" height="100">
+                        <g fill="#C67B5C" opacity=".8"><rect x="10" y="12" width="70" height="18" rx="3"/><rect x="95" y="12" width="45" height="18" rx="3"/><rect x="40" y="41" width="90" height="18" rx="3"/><rect x="150" y="41" width="40" height="18" rx="3"/><rect x="10" y="70" width="40" height="18" rx="3"/><rect x="70" y="70" width="110" height="18" rx="3"/></g>
+                        <line x1="118" y1="4" x2="118" y2="96" stroke="#4A4238" stroke-width="2"/></svg></div>
+                    <h2>DAW</h2>
+                    <p>A shared online studio — make tracks together from anywhere.</p>
+                </a>
+                <a class="gm-card" href="#fingerstrument">
+                    <div class="gm-art"><svg viewBox="0 0 200 100" width="200" height="100" fill="none" stroke="#4A4238" stroke-width="3">
+                        <path d="M10 95 A85 85 0 0 1 95 10" /><path d="M30 95 A65 65 0 0 1 95 30" stroke="#C67B5C"/>
+                        <path d="M190 95 A85 85 0 0 0 105 10" /><path d="M170 95 A65 65 0 0 0 105 30" stroke="#C67B5C"/></svg></div>
+                    <h2>Fingerstrument</h2>
+                    <p>Play chords with your hands in the air, through your camera.</p>
+                </a>
+            </div>
+        </section>
+
         <!-- Games Section -->
         <section id="games-section">
             <div class="gm-grid">
@@ -2059,28 +2094,36 @@ else init();
     'slipcast': document.getElementById('slipcast-section'),
     'specials': document.getElementById('specials-section'),
     'fingerstrument': document.getElementById('fingerstrument-section'),
+    'music': document.getElementById('music-section'),
     'games': document.getElementById('games-section'),
 
 'contact': document.getElementById('contact-section')
 };
 
-        navLinks.forEach(link => {
+        const PARENT = { specials: 'ceramics', pothandplant: 'ceramics', slipcast: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', contact: 'contact' };
+        const ALIAS = { ceramics: 'specials', gallery: 'pothandplant' };
+        const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic');
+        function show(key, scroll) {
+            key = ALIAS[key] || key;
+            if (!sections[key]) return false;
+            const parent = PARENT[key];
+            navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + parent));
+            document.querySelectorAll('.sub-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + key));
+            subC.hidden = parent !== 'ceramics';
+            subM.hidden = key !== 'fingerstrument';
+            Object.values(sections).forEach(sec => sec.classList.remove('active'));
+            sections[key].classList.add('active');
+            try { history.replaceState(null, '', '#' + key); } catch (e) { }
+            if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+            return true;
+        }
+        document.querySelectorAll('.nav-link, .sub-link, .gm-card[href^="#"]').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
-                const target = link.getAttribute('href').substring(1);
-                
-                // Update active states
-                navLinks.forEach(l => l.classList.remove('active'));
-                link.classList.add('active');
-                
-                // Show target section
-                Object.values(sections).forEach(section => section.classList.remove('active'));
-                sections[target].classList.add('active');
-                
-                // Smooth scroll to top
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                show(link.getAttribute('href').substring(1), true);
             });
         });
+        window.addEventListener('hashchange', () => show(location.hash.substring(1), true));
 
         // Keep content clear of the fixed nav, whatever height it wraps to
         var navEl = document.querySelector('nav'), mainEl = document.querySelector('main');
@@ -2089,10 +2132,8 @@ else init();
         window.addEventListener('resize', fitNav);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
 
-        // Open the tab named in the URL (index.html#games etc.)
-        var h = location.hash.substring(1);
-        if (h === 'gallery') h = 'pothandplant';
-        navLinks.forEach(function (l) { if (h && sections[h] && l.getAttribute('href') === '#' + h) l.click(); });
+        // Open the tab named in the URL (index.html#games, #slipcast …)
+        if (location.hash) show(location.hash.substring(1), false);
 
         // Smooth scroll on page load
         window.scrollTo(0, 0);
