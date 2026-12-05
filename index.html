@@ -451,6 +451,7 @@
             <a href="#specials" class="sub-link active">specials</a>
             <a href="#pothandplant" class="sub-link">pothandplant</a>
             <a href="#slipcast" class="sub-link">slipcast</a>
+            <a href="#models" class="sub-link">models</a>
             <a href="#animated" class="sub-link">animated</a>
         </div>
         <div class="sub-nav" id="subMusic" hidden>
@@ -674,68 +675,198 @@
 
         <!-- Slipcast Section -->
         <section id="slipcast-section">
+            <div class="gallery-grid" id="scGrid"></div>
+            <div class="sp-box" id="scBox" role="dialog" aria-modal="true">
+                <div class="sp-stage" id="scStage">
+                    <img id="scImg" alt="" draggable="false">
+                    <button class="sp-btn sp-prev" id="scPrev" aria-label="Previous photo">&lsaquo;</button>
+                    <button class="sp-btn sp-next" id="scNext" aria-label="Next photo">&rsaquo;</button>
+                    <button class="sp-btn sp-close" id="scClose" aria-label="Close">&times;</button>
+                </div>
+                <div class="sp-cap">
+                    <div class="sp-t" id="scT"></div>
+                    <div class="sp-n" id="scN"></div>
+                </div>
+            </div>
+        </section>
+<script>
+(function () {
+    // Every slipcast photo; form = which model it was cast from (see the models tab)
+    var PHOTOS = [
+        {
+                "src": "images/boxthing-1.jpg",
+                "alt": "Slipcast form, olive ash glaze with dark tenmoku break at the shoulder",
+                "form": "boxthing"
+        },
+        {
+                "src": "images/boxthing-2.jpg",
+                "alt": "Slipcast form, amber glaze with a frothy white rim drip",
+                "form": "boxthing"
+        },
+        {
+                "src": "images/boxthing-3.jpg",
+                "alt": "Slipcast form, cream base with iron-brown drips",
+                "form": "boxthing"
+        },
+        {
+                "src": "images/boxthing-4.jpg",
+                "alt": "Slipcast form, pale green crackle with a dark shoulder",
+                "form": "boxthing"
+        },
+        {
+                "src": "images/boxthing-5.jpg",
+                "alt": "Slipcast form, chestnut brown breaking to blue-violet at the base",
+                "form": "boxthing"
+        },
+        {
+                "src": "images/boxthing-6.jpg",
+                "alt": "Slipcast form, ochre-olive shoulder breaking blue over a speckled grey base with iron drips",
+                "form": "boxthing"
+        },
+        {
+                "src": "images/snakeyvase-1.jpg",
+                "alt": "Twisted hourglass vase, mottled olive glaze with dark blue-green spots",
+                "form": "snakey vase"
+        },
+        {
+                "src": "images/snakeyvase-2.jpg",
+                "alt": "Twisted hourglass vase, dark tenmoku with white streaks",
+                "form": "snakey vase"
+        },
+        {
+                "src": "images/moonjar-1.jpg",
+                "alt": "Moon jar, olive-grey glaze with white lacing and dark blue-green spots over a black base",
+                "form": "moon jar"
+        },
+        {
+                "src": "images/moonjar-2.jpg",
+                "alt": "Moon jar, black and oxblood mottle flecked with white and turquoise",
+                "form": "moon jar"
+        },
+        {
+                "src": "images/urchin-1.jpg",
+                "alt": "Urchin planter, olive and ochre panels under a dark speckled tenmoku rim",
+                "form": "urchin"
+        },
+        {
+                "src": "images/urchin-2.jpg",
+                "alt": "Urchin planter, coral red panels with pale blue ribs and an olive rim",
+                "form": "urchin"
+        },
+        {
+                "src": "images/octpot-1.jpg",
+                "alt": "Octagonal pot, blue-grey oil-spot glaze breaking rust at the edges over an unglazed foot",
+                "form": "octpot"
+        },
+        {
+                "src": "images/octpot-2.jpg",
+                "alt": "Octagonal pot, amber-brown glaze with pale olive crystalline patches",
+                "form": "octpot"
+        },
+        {
+                "src": "images/octpot-3.jpg",
+                "alt": "Octagonal pot, misty grey-blue shoulder banding into moss green and a dark iron base",
+                "form": "octpot"
+        },
+        {
+                "src": "images/octpot-4.jpg",
+                "alt": "Octagonal pot, mustard olive glaze with fine iron speckle",
+                "form": "octpot"
+        }
+];
+    var grid = document.getElementById('scGrid'), box = document.getElementById('scBox'),
+        img = document.getElementById('scImg'), idx = -1;
+    document.body.appendChild(box);
+    PHOTOS.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.className = 'gallery-item sp-item';
+        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
+        b.querySelector('img').src = p.src;
+        b.querySelector('img').alt = p.alt;
+        b.querySelector('.sp-t').textContent = p.form;
+        b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
+        grid.appendChild(b);
+    });
+    function show(i) {
+        var n = PHOTOS.length;
+        idx = (i + n) % n;
+        img.src = PHOTOS[idx].src;
+        img.alt = PHOTOS[idx].alt;
+        document.getElementById('scT').textContent = PHOTOS[idx].form;
+        document.getElementById('scN').textContent = (idx + 1) + ' / ' + n;
+        [idx - 1, idx + 1].forEach(function (k) { new Image().src = PHOTOS[(k + n) % n].src; });
+    }
+    function close() { box.classList.remove('on'); document.body.style.overflow = ''; idx = -1; }
+    document.getElementById('scPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('scNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('scClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('scStage').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+        if (idx < 0) return;
+        if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'Escape') close();
+    });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (sx === null || idx < 0) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+        sx = null;
+    });
+})();
+</script>
+
+        <!-- Models Section -->
+        <section id="models-section">
             <div class="sc-forms">
 
-                <div class="sc-wrap" data-stl="models/boxthing.stl">
+                <div class="sc-wrap sc-solo" data-stl="models/boxthing.stl">
                     <div class="sc-name">boxthing</div>
                     <div class="sc-stage">
                         <div class="sc-slide on" data-kind="model"><div class="sc-loading">loading model</div></div>
-                        <div class="sc-slide"><img src="images/boxthing-1.jpg" alt="Slipcast form, olive ash glaze with dark tenmoku break at the shoulder" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/boxthing-2.jpg" alt="Slipcast form, amber glaze with a frothy white rim drip" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/boxthing-3.jpg" alt="Slipcast form, cream base with iron-brown drips" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/boxthing-4.jpg" alt="Slipcast form, pale green crackle with a dark shoulder" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/boxthing-5.jpg" alt="Slipcast form, chestnut brown breaking to blue-violet at the base" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/boxthing-6.jpg" alt="Slipcast form, ochre-olive shoulder breaking blue over a speckled grey base with iron drips" loading="lazy" draggable="false"></div>
                         <button class="sc-arrow prev" type="button" aria-label="Previous">&lsaquo;</button>
                         <button class="sc-arrow next" type="button" aria-label="Next">&rsaquo;</button>
                     </div>
                     <div class="sc-foot"><span class="sc-label">model</span><div class="sc-dots"></div><span class="sc-count"></span></div>
                 </div>
 
-                <div class="sc-wrap" data-stl="models/snakeyvase.stl">
+                <div class="sc-wrap sc-solo" data-stl="models/snakeyvase.stl">
                     <div class="sc-name">snakey vase</div>
                     <div class="sc-stage">
                         <div class="sc-slide on" data-kind="model"><div class="sc-loading">loading model</div></div>
-                        <div class="sc-slide"><img src="images/snakeyvase-1.jpg" alt="Twisted hourglass vase, mottled olive glaze with dark blue-green spots" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/snakeyvase-2.jpg" alt="Twisted hourglass vase, dark tenmoku with white streaks" loading="lazy" draggable="false"></div>
                         <button class="sc-arrow prev" type="button" aria-label="Previous">&lsaquo;</button>
                         <button class="sc-arrow next" type="button" aria-label="Next">&rsaquo;</button>
                     </div>
                     <div class="sc-foot"><span class="sc-label">model</span><div class="sc-dots"></div><span class="sc-count"></span></div>
                 </div>
 
-                <div class="sc-wrap" data-stl="models/moonjar.stl">
+                <div class="sc-wrap sc-solo" data-stl="models/moonjar.stl">
                     <div class="sc-name">moon jar</div>
                     <div class="sc-stage">
                         <div class="sc-slide on" data-kind="model"><div class="sc-loading">loading model</div></div>
-                        <div class="sc-slide"><img src="images/moonjar-1.jpg" alt="Moon jar, olive-grey glaze with white lacing and dark blue-green spots over a black base" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/moonjar-2.jpg" alt="Moon jar, black and oxblood mottle flecked with white and turquoise" loading="lazy" draggable="false"></div>
                         <button class="sc-arrow prev" type="button" aria-label="Previous">&lsaquo;</button>
                         <button class="sc-arrow next" type="button" aria-label="Next">&rsaquo;</button>
                     </div>
                     <div class="sc-foot"><span class="sc-label">model</span><div class="sc-dots"></div><span class="sc-count"></span></div>
                 </div>
 
-                <div class="sc-wrap" data-stl="models/urchinplanter.stl">
+                <div class="sc-wrap sc-solo" data-stl="models/urchinplanter.stl">
                     <div class="sc-name">urchin</div>
                     <div class="sc-stage">
                         <div class="sc-slide on" data-kind="model"><div class="sc-loading">loading model</div></div>
-                        <div class="sc-slide"><img src="images/urchin-1.jpg" alt="Urchin planter, olive and ochre panels under a dark speckled tenmoku rim" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/urchin-2.jpg" alt="Urchin planter, coral red panels with pale blue ribs and an olive rim" loading="lazy" draggable="false"></div>
                         <button class="sc-arrow prev" type="button" aria-label="Previous">&lsaquo;</button>
                         <button class="sc-arrow next" type="button" aria-label="Next">&rsaquo;</button>
                     </div>
                     <div class="sc-foot"><span class="sc-label">model</span><div class="sc-dots"></div><span class="sc-count"></span></div>
                 </div>
 
-                <div class="sc-wrap" data-stl="models/octpot.stl">
+                <div class="sc-wrap sc-solo" data-stl="models/octpot.stl">
                     <div class="sc-name">octpot</div>
                     <div class="sc-stage">
                         <div class="sc-slide on" data-kind="model"><div class="sc-loading">loading model</div></div>
-                        <div class="sc-slide"><img src="images/octpot-1.jpg" alt="Octagonal pot, blue-grey oil-spot glaze breaking rust at the edges over an unglazed foot" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/octpot-2.jpg" alt="Octagonal pot, amber-brown glaze with pale olive crystalline patches" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/octpot-3.jpg" alt="Octagonal pot, misty grey-blue shoulder banding into moss green and a dark iron base" loading="lazy" draggable="false"></div>
-                        <div class="sc-slide"><img src="images/octpot-4.jpg" alt="Octagonal pot, mustard olive glaze with fine iron speckle" loading="lazy" draggable="false"></div>
                         <button class="sc-arrow prev" type="button" aria-label="Previous">&lsaquo;</button>
                         <button class="sc-arrow next" type="button" aria-label="Next">&rsaquo;</button>
                     </div>
@@ -743,7 +874,7 @@
                 </div>
 
             </div>
-            <div class="sc-hint">drag to turn a model &middot; tap, swipe, or use the arrow keys to move through its glazes</div>
+            <div class="sc-hint">drag to turn a model</div>
         </section>
 
 <script type="importmap">
@@ -759,7 +890,7 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 (function () {
-    var section = document.getElementById('slipcast-section');
+    var section = document.getElementById('models-section');
     var ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
     var forms = [];
     var focused = null; // the form the arrow keys drive: last touched, else nearest viewport centre
@@ -2131,12 +2262,13 @@ else init();
     'slipcast': document.getElementById('slipcast-section'),
     'specials': document.getElementById('specials-section'),
     'animated': document.getElementById('animated-section'),
+    'models': document.getElementById('models-section'),
     'fingerstrument': document.getElementById('fingerstrument-section'),
     'music': document.getElementById('music-section'),
     'games': document.getElementById('games-section')
 };
 
-        const PARENT = { specials: 'ceramics', pothandplant: 'ceramics', slipcast: 'ceramics', animated: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
+        const PARENT = { specials: 'ceramics', pothandplant: 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
         const ALIAS = { ceramics: 'specials', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic');
         function show(key, scroll) {
