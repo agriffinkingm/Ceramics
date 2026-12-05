@@ -399,7 +399,6 @@
 .me-link:hover video { transform: scale(1.05); }
 .me-link.me-fit { background: none; display: flex; align-items: center; }
 .me-link.me-fit video { height: auto; object-fit: contain; }
-@font-face { font-family: 'GraffThrowup'; src: url('fonts/graff-throwup.woff2') format('woff2'); font-display: block; }
 .me-graff { background: #2a2622; }
 .me-graff img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .me-graff:hover img { transform: scale(1.05); }
@@ -415,10 +414,6 @@
 .me-ghess { background: url('images/timur/wood.jpg') center/cover; }
 .me-ghess img { width: 62%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); transition: transform 0.6s ease; }
 .me-ghess:hover img { transform: scale(1.06); }
-.throwup { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;
-  font-family: 'GraffThrowup', sans-serif; font-size: clamp(3.2rem, 6.4vw, 5.6rem); line-height: 1; letter-spacing: -0.04em;
-  color: #ff5cb0; -webkit-text-stroke: 0.09em #140c12; paint-order: stroke fill; transform: rotate(-9deg);
-  text-shadow: 0.06em 0.07em 0 #140c12, 0.1em 0.12em 0 #140c12, -0.05em -0.05em 0 #fff, 0.05em -0.05em 0 #fff, -0.05em 0.05em 0 #fff, 0.13em 0.15em 0 #fff; }
 #ptrGrid, #omGrid { display: block; columns: 3; column-gap: 2rem; }
 #ptrGrid .gallery-item, #omGrid .gallery-item { aspect-ratio: auto; background: none; break-inside: avoid; margin-bottom: 2rem; }
 #ptrGrid .gallery-item img, #omGrid .gallery-item img { height: auto; }
@@ -627,7 +622,7 @@
         { src: 'images/aobject-1.jpg', alt: 'Tall accreted found-object sculpture on clear resin blocks', title: 'sculptures', href: '#sculptures' },
         { src: 'images/me-2.jpg', alt: 'Griffin sitting cross-legged on a wood floor with a boxer across his lap, holding a fiddle leaf fig in a celadon pot in front of his face', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
         { src: 'images/drawing-7.jpg', alt: 'Pencil and white chalk on toned paper: a horned man on a unicycle facing a tall curly-horned beast with a forked tail', title: 'drawings', href: '#drawings' },
-        { graff: true, title: 'graff', href: 'graff.html' },
+        { graff: true, title: 'compendium', href: 'compendium.html' },
         { src: 'images/hoya-1.jpg', alt: 'Two-leaf hoya cutting in a small thrown pot glazed speckled blue over a dusky band', title: 'planted', href: '#planted' },
         { video: 'videos/yuna-2-thumb.mp4', poster: 'images/yuna-2.jpg', title: 'animated', href: '#animated', fit: true },
         { src: 'images/thrown-4.jpg', alt: 'Thrown moon jar in a glossy speckled blue-grey glaze breaking dark at the rim', title: 'thrown', href: '#thrown' },
@@ -636,8 +631,7 @@
         { src: 'images/boxthing-1.jpg', alt: 'Slipcast form', title: 'slipcast', href: '#slipcast' },
         { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' },
         { art: 'ghess', label: 'ghess', href: 'ghess.html' },
-        { src: 'images/tile-tig.jpg', alt: 'Relief tile of the boxer Tig', title: 'tiles', href: '#tiles' },
-        { text: 'compendium', sub: 'walls that survived', href: 'compendium.html' }
+        { src: 'images/tile-tig.jpg', alt: 'Relief tile of the boxer Tig', title: 'tiles', href: '#tiles' }
     ];
     var ART = {
         sine: '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 200 ' +
@@ -684,12 +678,12 @@
             el.innerHTML = ART[p.art] + '<div class="gallery-overlay"><div class="sp-t"></div></div>';
             el.querySelector('.sp-t').textContent = p.label;
         } else if (p.graff) {
-            // The first wall in the compendium, with "graff" thrown up over it
+            // The first wall saved to the compendium
             el = document.createElement('a');
             el.className = 'gallery-item sp-item me-link me-graff';
             el.href = p.href;
-            el.setAttribute('aria-label', 'graff');
-            el.innerHTML = '<img alt="The first graffiti wall saved to the compendium"><span class="throwup" aria-hidden="true">graff</span>';
+            el.innerHTML = '<img alt="The first graffiti wall saved to the compendium"><div class="gallery-overlay"><div class="sp-t"></div></div>';
+            el.querySelector('.sp-t').textContent = p.title;
             firstWall(el.querySelector('img'));
         } else if (p.text) {
             el = document.createElement('a');
