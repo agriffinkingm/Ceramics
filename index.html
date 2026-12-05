@@ -386,6 +386,9 @@
 .contact-item a:hover {
     color: var(--clay-dark);
 }
+/* Home: pictures of me */
+#meGrid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+@media (max-width: 900px) { #meGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
 /* Planted: rows of 4 */
 #plGrid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 @media (max-width: 900px) { #plGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
@@ -442,7 +445,7 @@
         <div class="nav-content">
             <a class="logo" href="index.html" aria-label="alexander griffin king miller">a griffin king m</a>
             <ul class="nav-links">
-    <li><a href="#ceramics" class="nav-link active">ceramics</a></li>
+    <li><a href="#ceramics" class="nav-link">ceramics</a></li>
     <li><a href="graff.html">graff</a></li>
     <li><a href="#music" class="nav-link">music</a></li>
     <li><a href="#games" class="nav-link">games</a></li>
@@ -450,7 +453,7 @@
    </div>
     </nav>
     <main>
-        <div class="sub-nav" id="subCeramics">
+        <div class="sub-nav" id="subCeramics" hidden>
             <a href="#specials" class="sub-link active">specials</a>
             <a href="#pothandplant" class="sub-link">pot🏺hand🫴plant🌱</a>
             <a href="#planted" class="sub-link">planted</a>
@@ -521,6 +524,74 @@
                 </div>
             </div>
         </section>
+
+        <!-- Home Section -->
+        <section id="home-section" class="active">
+            <div class="gallery-grid" id="meGrid"></div>
+            <div class="sp-box" id="meBox" role="dialog" aria-modal="true">
+                <div class="sp-stage" id="meStage">
+                    <img id="meImg" alt="" draggable="false">
+                    <button class="sp-btn sp-prev" id="mePrev" aria-label="Previous photo">&lsaquo;</button>
+                    <button class="sp-btn sp-next" id="meNext" aria-label="Next photo">&rsaquo;</button>
+                    <button class="sp-btn sp-close" id="meClose" aria-label="Close">&times;</button>
+                </div>
+                <div class="sp-cap">
+                    <div class="sp-t" id="meT"></div>
+                    <div class="sp-n" id="meN"></div>
+                </div>
+            </div>
+        </section>
+<script>
+(function () {
+    // Landing page: pictures of Griffin
+    var ME = [
+        { src: 'images/me-1.jpg', alt: 'Griffin holding a white cup with red drips, decal of himself crowned and enthroned as a king of cups', plant: '' }
+    ];
+    var grid = document.getElementById('meGrid'), box = document.getElementById('meBox'),
+        img = document.getElementById('meImg'), idx = -1;
+    document.body.appendChild(box);
+    ME.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.className = 'gallery-item sp-item';
+        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
+        b.querySelector('img').src = p.src;
+        b.querySelector('img').alt = p.alt;
+        b.querySelector('.sp-t').textContent = p.plant;
+        b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
+        grid.appendChild(b);
+    });
+    function show(i) {
+        var n = ME.length;
+        idx = (i + n) % n;
+        img.src = ME[idx].src;
+        img.alt = ME[idx].alt;
+        document.getElementById('meT').textContent = ME[idx].plant;
+        document.getElementById('meN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
+        document.getElementById('mePrev').style.display = n > 1 ? '' : 'none';
+        document.getElementById('meNext').style.display = n > 1 ? '' : 'none';
+    }
+    function close() { box.classList.remove('on'); document.body.style.overflow = ''; idx = -1; }
+    document.getElementById('mePrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('meNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('meClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('meStage').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+        if (idx < 0) return;
+        if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'Escape') close();
+    });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (sx === null || idx < 0) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+        sx = null;
+    });
+})();
+</script>
 
         <!-- Planted Section -->
         <section id="planted-section">
@@ -680,7 +751,7 @@
 </script>
 
         <!-- Specials Section -->
-        <section id="specials-section" class="active">
+        <section id="specials-section">
             <div class="gallery-grid" id="spGrid"></div>
             <div class="sp-box" id="spBox" role="dialog" aria-modal="true">
                 <div class="sp-stage" id="spStage">
@@ -2459,6 +2530,7 @@ else init();
     'planted': document.getElementById('planted-section'),
     'thrown': document.getElementById('thrown-section'),
     'slipcast': document.getElementById('slipcast-section'),
+    'home': document.getElementById('home-section'),
     'specials': document.getElementById('specials-section'),
     'animated': document.getElementById('animated-section'),
     'models': document.getElementById('models-section'),
@@ -2467,7 +2539,7 @@ else init();
     'games': document.getElementById('games-section')
 };
 
-        const PARENT = { specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
+        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
         const ALIAS = { ceramics: 'specials', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic');
         function show(key, scroll) {
@@ -2480,7 +2552,7 @@ else init();
             subM.hidden = key !== 'fingerstrument';
             Object.values(sections).forEach(sec => sec.classList.remove('active'));
             sections[key].classList.add('active');
-            try { history.replaceState(null, '', '#' + key); } catch (e) { }
+            try { history.replaceState(null, '', key === 'home' ? location.pathname : '#' + key); } catch (e) { }
             if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
             return true;
         }
