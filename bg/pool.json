@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-02",
-  "image": "pool-2026-12-02.jpg",
-  "headline": "Tragedy in Kuwait , two Italian technicians died after the interception of Iranian drones . Meloni : \u00ab Close to families \u00bb",
-  "url": "https://www.odnako.org/tragedy-in-kuwait-two-italian-technicians-died-after-the-interception-of-iranian-drones-meloni-close-to-families/",
-  "outlet": "odnako.org",
-  "t": "2026-12-02T02:13:33+00:00",
-  "hash": 1649267441663
- },
- {
   "id": "2026-12-02-b",
   "image": "pool-2026-12-02-b.jpg",
   "headline": "Why Scott Bessent is seen as a  transformational  Treasury Secretary",
@@ -163,5 +154,15 @@
   "t": "2026-12-05T16:39:27+00:00",
   "vista": 8.0,
   "hash": 16214379761190039807
+ },
+ {
+  "id": "2026-12-05-1529-0",
+  "image": "pool-2026-12-05-1529-0.jpg",
+  "headline": "Calendar swap would help offset flood days Broward students might return from winter break early",
+  "url": "https://cedarnews.net/newstasks/1239793/calendar-swap-would-help-offset-flood-days/",
+  "outlet": "cedarnews.net",
+  "t": "2026-12-05T20:29:38+00:00",
+  "vista": 9.0,
+  "hash": 135232749567
  }
 ]
