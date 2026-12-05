@@ -419,10 +419,10 @@
   font-family: 'GraffThrowup', sans-serif; font-size: clamp(3.2rem, 6.4vw, 5.6rem); line-height: 1; letter-spacing: -0.04em;
   color: #ff5cb0; -webkit-text-stroke: 0.09em #140c12; paint-order: stroke fill; transform: rotate(-9deg);
   text-shadow: 0.06em 0.07em 0 #140c12, 0.1em 0.12em 0 #140c12, -0.05em -0.05em 0 #fff, 0.05em -0.05em 0 #fff, -0.05em 0.05em 0 #fff, 0.13em 0.15em 0 #fff; }
-#ptrGrid { display: block; columns: 3; column-gap: 2rem; }
-#ptrGrid .gallery-item { aspect-ratio: auto; background: none; break-inside: avoid; margin-bottom: 2rem; }
-#ptrGrid .gallery-item img { height: auto; }
-@media (max-width: 900px) { #ptrGrid { columns: 1; } }
+#ptrGrid, #omGrid { display: block; columns: 3; column-gap: 2rem; }
+#ptrGrid .gallery-item, #omGrid .gallery-item { aspect-ratio: auto; background: none; break-inside: avoid; margin-bottom: 2rem; }
+#ptrGrid .gallery-item img, #omGrid .gallery-item img { height: auto; }
+@media (max-width: 900px) { #ptrGrid, #omGrid { columns: 1; } }
 .me-text { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; text-decoration: none; background: var(--clay-warm); padding: 1.5rem; transition: background .3s ease; }
 .me-text h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 2rem; color: var(--stone); margin-bottom: .4rem; }
 .me-text p { font-size: .85rem; color: var(--clay-dark); font-weight: 300; }
@@ -524,8 +524,9 @@
         <div class="sub-nav" id="sub2d" hidden>
             <a href="#drawings" class="sub-link">drawings</a>
             <a href="#portraits" class="sub-link">portraits</a>
+            <a href="#of-me" class="sub-link">of me</a>
             <a href="compendium.html">compendium</a>
-            <a href="#ai" class="sub-link" style="text-transform:none">AI</a>
+            <a href="#ai" class="sub-link" style="text-transform:none">AI slop</a>
             <a href="#collages" class="sub-link">collages</a>
         </div>
         <div class="sub-nav" id="subMusic" hidden>
@@ -622,7 +623,7 @@
     var SAMPLER = [
         { video: 'videos/serpent-disco-tower.mp4', poster: 'images/serpent-disco-tower.jpg', title: 'serpent disco', href: '#serpent-disco', fit: true },
         { src: 'images/me-1.jpg', alt: 'Griffin holding a white cup with red drips, decal of himself crowned and enthroned as a king of cups', title: 'ceramics', href: '#ceramics' },
-        { src: 'images/me-6.jpg', alt: 'Painting of a crowned golden griffin with spread wings on a rock in the sea, gold coins and a copper pot beside it', title: 'AI', href: '#ai' },
+        { src: 'images/me-6.jpg', alt: 'Painting of a crowned golden griffin with spread wings on a rock in the sea, gold coins and a copper pot beside it', title: 'AI slop', href: '#ai' },
         { src: 'images/aobject-1.jpg', alt: 'Tall accreted found-object sculpture on clear resin blocks', title: 'sculptures', href: '#sculptures' },
         { src: 'images/me-2.jpg', alt: 'Griffin sitting cross-legged on a wood floor with a boxer across his lap, holding a fiddle leaf fig in a celadon pot in front of his face', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
         { src: 'images/drawing-7.jpg', alt: 'Pencil and white chalk on toned paper: a horned man on a unicycle facing a tall curly-horned beast with a forked tail', title: 'drawings', href: '#drawings' },
@@ -1081,6 +1082,8 @@
         { src: 'images/drawing-7.jpg', alt: 'Pencil and white chalk on toned paper: a horned man on a unicycle facing a tall curly-horned beast with a forked tail', plant: '2025' },
         { src: 'images/drawing-8.jpg', alt: 'Large painting of a crowded classical court: riders, a many-armed king, griffins and nudes in flight under a dark sky', plant: '2025' },
         { src: 'images/drawing-9.jpg', alt: 'Whiteboard drawing: a wizard pointing, a horned skeletal giant with a sword and a boy, a cat and a spider', plant: '2025' },
+        { src: 'images/drawing-26.jpg', alt: 'Pencil and white chalk on toned sketchbook paper: a long-nosed man walking a toothy dog on a leash meets a woman in a dress with a second dog', plant: '2025' },
+        { src: 'images/drawing-27.jpg', alt: 'Blue ballpoint drawing of a long-nosed man in a shirt and cut-off shorts, barefoot, holding a cigarette', plant: '2025' },
         { src: 'images/drawing-10.jpg', alt: 'Pencil drawing: a grinning goblin crouched over a fallen figure', plant: '2023' },
         { src: 'images/drawing-11.jpg', alt: 'Pencil and white chalk on toned paper: a pointy-eared figure and a bearded man at a table with a lyre', plant: '' },
         { src: 'images/drawing-12.jpg', alt: 'Pencil drawing: a masked wrestler and a frightened bald man holding an axe, tentacles behind', plant: '' },
@@ -1163,6 +1166,7 @@
         { src: 'images/drawing-24.jpg', alt: 'Sepia and white painted portrait of a young man with curly hair', plant: 'me, 2016' },
         { src: 'images/drawing-21.jpg', alt: 'Sepia ink wash portrait of a man in a suit, held up in a room with guitars', plant: 'trump, 2016' },
         { src: 'images/portrait-slavoj.jpg', alt: 'Painted grey and sepia portrait of Slavoj Zizek, close up, heavy brows and beard', plant: 'slavoj, 2016' },
+        { src: 'images/portrait-carlos.jpg', alt: 'Pencil portrait of a bearded man in a knit beanie and a button-up shirt', plant: 'carlos, 2025' },
         { src: 'images/drawing-23.jpg', alt: 'Pencil portrait of a man in glasses, shirt and tie', plant: 'stephen, 2016' },
         { src: 'images/drawing-22.jpg', alt: 'Pencil portrait of a young woman with long hair looking off to the side', plant: 'rene, 2016' },
         { src: 'images/drawing-16.jpg', alt: 'Pencil portrait study of a woman looking down, heavy hatching', plant: 'grace' },
@@ -1214,6 +1218,76 @@
 })();
 </script>
 
+        <!-- Of Me Section: portraits of Griffin by other people -->
+        <section id="of-me-section">
+            <div class="gallery-grid" id="omGrid"></div>
+            <div class="sp-box" id="omBox" role="dialog" aria-modal="true">
+                <div class="sp-stage" id="omStage">
+                    <img id="omImg" alt="" draggable="false">
+                    <button class="sp-btn sp-prev" id="omPrev" aria-label="Previous photo">&lsaquo;</button>
+                    <button class="sp-btn sp-next" id="omNext" aria-label="Next photo">&rsaquo;</button>
+                    <button class="sp-btn sp-close" id="omClose" aria-label="Close">&times;</button>
+                </div>
+                <div class="sp-cap">
+                    <div class="sp-t" id="omT"></div>
+                    <div class="sp-n" id="omN"></div>
+                </div>
+            </div>
+        </section>
+<script>
+(function () {
+    // Drawings: one entry per drawing; plant = optional caption
+    // Of me: portraits of Griffin by other artists; plant = caption (artist, year)
+    var OFME = [
+        { src: 'images/ofme-mohsin.jpg', alt: 'Oil portrait of Griffin in an olive jacket over a white shirt, loose strokes on a pale green ground, on an easel', plant: 'mustafa mohsin, 2025' },
+        { src: 'images/me-8.jpg', alt: 'Charcoal and pastel portrait of Griffin seated in scrubs, hands clasped over one knee', plant: 'noah trapolino, 2025' }
+    ];
+    var grid = document.getElementById('omGrid'), box = document.getElementById('omBox'),
+        img = document.getElementById('omImg'), idx = -1;
+    document.body.appendChild(box);
+    OFME.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.className = 'gallery-item sp-item';
+        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
+        b.querySelector('img').src = p.src;
+        b.querySelector('img').alt = p.alt;
+        b.querySelector('.sp-t').textContent = p.plant;
+        b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
+        grid.appendChild(b);
+    });
+    function show(i) {
+        var n = OFME.length;
+        idx = (i + n) % n;
+        img.src = OFME[idx].src;
+        img.alt = OFME[idx].alt;
+        document.getElementById('omT').textContent = OFME[idx].plant;
+        document.getElementById('omN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
+        document.getElementById('omPrev').style.display = n > 1 ? '' : 'none';
+        document.getElementById('omNext').style.display = n > 1 ? '' : 'none';
+    }
+    function close() { box.classList.remove('on'); document.body.style.overflow = ''; idx = -1; }
+    document.getElementById('omPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('omNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('omClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('omStage').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+        if (idx < 0) return;
+        if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'Escape') close();
+    });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (sx === null || idx < 0) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+        sx = null;
+    });
+})();
+</script>
+
         <!-- AI Section -->
         <section id="ai-section">
             <div class="gallery-grid" id="aiGrid"></div>
@@ -1237,7 +1311,10 @@
     var AIS = [
         { src: 'images/me-6.jpg', alt: 'Painting of a crowned golden griffin with spread wings on a rock in the sea, gold coins and a copper pot beside it', plant: '' },
         { src: 'images/ai-1.jpg', alt: 'Engraving-style ink drawing of a winged chimera: goat head with spiral horns and compound fly eyes, shaggy lion mane and body, feathered wings, and a forked arrow-tipped tail', plant: '' },
-        { src: 'images/ai-2.jpg', alt: 'Sepia engraving of a mechanical griffin: feathered and bat wings, a crown of antennae and coils, tubes, vials, a gauge and a pouch of tools strapped to its body, a claw-arm and an electrified tail', plant: '' }
+        { src: 'images/ai-2.jpg', alt: 'Sepia engraving of a mechanical griffin: feathered and bat wings, a crown of antennae and coils, tubes, vials, a gauge and a pouch of tools strapped to its body, a claw-arm and an electrified tail', plant: '' },
+        { src: 'images/ai-3.jpg', alt: 'Painterly portrait made of cracked tiles, one face split between two politicians, dark hair on the left and blond on the right, red tie', plant: '' },
+        { src: 'images/ai-4.jpg', alt: 'Photographic face collaged from a grid of squares, a dark-haired woman on the left merging into a blond older man on the right', plant: '' },
+        { src: 'images/ai-5.jpg', alt: 'Black and white studio portrait split down the middle: a bearded man in suit and tie on the left, a long-haired blond woman with a cross necklace on the right', plant: '' }
     ];
     var grid = document.getElementById('aiGrid'), box = document.getElementById('aiBox'),
         img = document.getElementById('aiImg'), idx = -1;
@@ -3331,12 +3408,13 @@ else init();
     'games': document.getElementById('games-section'),
     'drawings': document.getElementById('drawings-section'),
     'portraits': document.getElementById('portraits-section'),
+    'of-me': document.getElementById('of-me-section'),
     'ai': document.getElementById('ai-section'),
     'collages': document.getElementById('collages-section'),
     'sculptures': document.getElementById('sculptures-section')
 };
 
-        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', drawings: '2d', portraits: '2d', ai: '2d', collages: '2d', sculptures: 'sculptures' };
+        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', drawings: '2d', portraits: '2d', 'of-me': '2d', ai: '2d', collages: '2d', sculptures: 'sculptures' };
         const ALIAS = { '2d': 'drawings', tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles'), sub2 = document.getElementById('sub2d');
         const SUBPARENT = { pets: 'tiles', griffins: 'tiles', 'serpent-disco': 'tiles' };
