@@ -379,6 +379,31 @@
 .contact-item a:hover {
     color: var(--clay-dark);
 }
+/* Specials */
+.sp-item { border: 0; padding: 0; display: block; width: 100%; font: inherit; color: inherit; text-align: left; }
+.sp-item .gallery-overlay { color: var(--ivory); }
+.sp-item .sp-t { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; line-height: 1.2; }
+.sp-item .sp-m { font-size: 0.8rem; letter-spacing: 0.08em; opacity: 0.85; }
+.sp-box { position: fixed; inset: 0; z-index: 2000; background: rgba(20, 18, 14, 0.96); display: none; flex-direction: column; }
+.sp-box.on { display: flex; }
+.sp-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 3.5rem 4rem 1rem; touch-action: pan-y; user-select: none; }
+.sp-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.sp-btn { position: absolute; background: none; border: 0; color: var(--ivory); cursor: pointer; font: 300 2.6rem/1 'Cormorant Garamond', serif; padding: 0.6rem 1rem; opacity: 0.7; transition: opacity 0.2s; }
+.sp-btn:hover { opacity: 1; }
+.sp-prev { left: 0.5rem; top: 50%; transform: translateY(-50%); }
+.sp-next { right: 0.5rem; top: 50%; transform: translateY(-50%); }
+.sp-close { top: 0.4rem; right: 0.6rem; font-size: 2.2rem; }
+.sp-cap { color: var(--clay-warm); padding: 1rem 2rem 1.6rem; max-width: 760px; margin: 0 auto; text-align: center; }
+.sp-cap .sp-t { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--ivory); }
+.sp-cap .sp-m { font-size: 0.85rem; letter-spacing: 0.08em; opacity: 0.8; margin-bottom: 0.6rem; }
+.sp-cap .sp-d { font-size: 0.95rem; line-height: 1.6; }
+.sp-cap .sp-n { font-size: 0.75rem; letter-spacing: 0.15em; opacity: 0.55; margin-top: 0.7rem; }
+@media (max-width: 768px) {
+    .sp-stage { padding: 3rem 0 0.5rem; }
+    .sp-prev, .sp-next { font-size: 2rem; }
+    .sp-cap { padding: 0.8rem 1.2rem 1.2rem; }
+    .sp-cap .sp-d { font-size: 0.88rem; }
+}
     </style>
 </head>
 <body>
@@ -388,6 +413,7 @@
             <ul class="nav-links">
     <li><a href="#pothandplant" class="nav-link active">pothandplant</a></li>
     <li><a href="#slipcast" class="nav-link">slipcast</a></li>
+    <li><a href="#specials" class="nav-link">specials</a></li>
     
     
     <li><a href="#fingerstrument" class="nav-link">fingerstrument</a></li>
@@ -463,6 +489,99 @@
                 </div>
             </div>
         </section>
+
+        <!-- Specials Section -->
+        <section id="specials-section">
+            <div class="gallery-grid" id="spGrid"></div>
+            <div class="sp-box" id="spBox" role="dialog" aria-modal="true">
+                <div class="sp-stage" id="spStage">
+                    <img id="spImg" alt="" draggable="false">
+                    <button class="sp-btn sp-prev" id="spPrev" aria-label="Previous photo">&lsaquo;</button>
+                    <button class="sp-btn sp-next" id="spNext" aria-label="Next photo">&rsaquo;</button>
+                    <button class="sp-btn sp-close" id="spClose" aria-label="Close">&times;</button>
+                </div>
+                <div class="sp-cap">
+                    <div class="sp-t" id="spT"></div>
+                    <div class="sp-m" id="spM"></div>
+                    <div class="sp-d" id="spD"></div>
+                    <div class="sp-n" id="spN"></div>
+                </div>
+            </div>
+        </section>
+<script>
+(function () {
+    // One entry per piece: first photo is the grid cover
+    var SPECIALS = [
+        {
+            title: 'Pick Me Pincer Piece',
+            meta: '2016. ceramic, shells',
+            text: 'I collected the shells from the island and attached them to a wavy bubbly vessel which I offered to the sea. I came back later expecting to find some potsherds or some trace of this piece but it seems the sea had swallowed my votive whole.',
+            photos: [
+                ['images/pickme-1.jpg', 'Ceramic vessel studded with lobster and crab claws on a granite boulder, spruce island behind'],
+                ['images/pickme-2.jpg', 'The vessel on a rock at the waterline, rockweed and a sailboat in the distance'],
+                ['images/pickme-3.jpg', 'Close view of pale pink and white claws rising from the glazed coils'],
+                ['images/pickme-4.jpg', 'The piece on a white pedestal, crab shells stacked at its top'],
+                ['images/pickme-5.jpg', 'The vessel on a ledge against open sky and sea']
+            ]
+        }
+    ];
+    var grid = document.getElementById('spGrid'), box = document.getElementById('spBox'),
+        img = document.getElementById('spImg'), piece = null, idx = 0;
+    document.body.appendChild(box); // keep the viewer clear of the section's fade-in transform
+    SPECIALS.forEach(function (p, pi) {
+        var b = document.createElement('button');
+        b.className = 'gallery-item sp-item';
+        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div><div class="sp-m"></div></div>';
+        b.querySelector('img').src = p.photos[0][0];
+        b.querySelector('img').alt = p.photos[0][1];
+        b.querySelector('.sp-t').textContent = p.title;
+        b.querySelector('.sp-m').textContent = p.meta;
+        b.addEventListener('click', function () { open(pi); });
+        grid.appendChild(b);
+    });
+    function show(i) {
+        var n = piece.photos.length;
+        idx = (i + n) % n;
+        img.src = piece.photos[idx][0];
+        img.alt = piece.photos[idx][1];
+        document.getElementById('spN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
+        piece.photos.forEach(function (ph, k) { if (Math.abs(k - idx) === 1) new Image().src = ph[0]; });
+    }
+    function open(pi) {
+        piece = SPECIALS[pi];
+        document.getElementById('spT').textContent = piece.title;
+        document.getElementById('spM').textContent = piece.meta;
+        document.getElementById('spD').textContent = piece.text;
+        var multi = piece.photos.length > 1;
+        document.getElementById('spPrev').style.display = multi ? '' : 'none';
+        document.getElementById('spNext').style.display = multi ? '' : 'none';
+        show(0);
+        box.classList.add('on');
+        document.body.style.overflow = 'hidden';
+    }
+    function close() { box.classList.remove('on'); document.body.style.overflow = ''; piece = null; }
+    document.getElementById('spPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('spNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('spClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    // Click the photo itself to advance; click the dark backdrop to close
+    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('spStage').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+        if (!piece) return;
+        if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'Escape') close();
+    });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (sx === null || !piece) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+        sx = null;
+    });
+})();
+</script>
 
         <!-- Slipcast Section -->
         <section id="slipcast-section">
@@ -1895,6 +2014,7 @@ else init();
         const sections = {
     'pothandplant': document.getElementById('pothandplant-section'),
     'slipcast': document.getElementById('slipcast-section'),
+    'specials': document.getElementById('specials-section'),
     'fingerstrument': document.getElementById('fingerstrument-section'),
 
 'contact': document.getElementById('contact-section')
