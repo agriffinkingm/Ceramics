@@ -403,6 +403,18 @@
 .me-graff { background: #2a2622; }
 .me-graff img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .me-graff:hover img { transform: scale(1.05); }
+.me-link.me-art { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.me-sine { background: var(--clay-warm); color: var(--stone); }
+.me-sine svg { width: 100%; height: 100%; display: block; transition: transform 0.6s ease; }
+.me-sine:hover svg { transform: scale(1.05); color: var(--terracotta); }
+.me-sgriffle { background: #e9e1d2; }
+.sg-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; width: 88%; flex: none; transition: transform 0.6s ease; }
+.me-sgriffle:hover .sg-board { transform: scale(1.05); }
+.sg-board span { aspect-ratio: 1/1; border-radius: 14%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(0.8rem, 1.6vw, 1.4rem); color: var(--charcoal); }
+.sg-board span.on { background: #FBF6EC; box-shadow: 0 1px 0 #d9cdb9, 0 1px 3px rgba(44,40,32,.3); }
+.me-ghess { background: url('images/timur/wood.jpg') center/cover; }
+.me-ghess img { width: 62%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); transition: transform 0.6s ease; }
+.me-ghess:hover img { transform: scale(1.06); }
 .throwup { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;
   font-family: 'GraffThrowup', sans-serif; font-size: clamp(3.2rem, 6.4vw, 5.6rem); line-height: 1; letter-spacing: -0.04em;
   color: #ff5cb0; -webkit-text-stroke: 0.09em #140c12; paint-order: stroke fill; transform: rotate(-9deg);
@@ -618,13 +630,29 @@
         { src: 'images/hoya-1.jpg', alt: 'Two-leaf hoya cutting in a small thrown pot glazed speckled blue over a dusky band', title: 'planted', href: '#planted' },
         { video: 'videos/yuna-2-thumb.mp4', poster: 'images/yuna-2.jpg', title: 'animated', href: '#animated', fit: true },
         { src: 'images/thrown-4.jpg', alt: 'Thrown moon jar in a glossy speckled blue-grey glaze breaking dark at the rim', title: 'thrown', href: '#thrown' },
-        { text: 'music', sub: 'songs, daw, fingerstrument', href: '#music' },
-        { src: 'images/me-8.jpg', alt: 'Self-portrait in charcoal and pastel: seated in scrubs, hands clasped over one knee', title: 'portraits', href: '#portraits' },
+        { art: 'sine', label: 'music', href: '#music' },
+        { src: 'images/drawing-24.jpg', alt: 'Sepia and white painted portrait of a young man with curly hair', title: 'portraits', href: '#portraits' },
         { src: 'images/boxthing-1.jpg', alt: 'Slipcast form', title: 'slipcast', href: '#slipcast' },
-        { text: 'games', sub: 'ghess, timur, sgriffle, sex?', href: '#games' },
+        { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' },
+        { art: 'ghess', label: 'ghess', href: 'ghess.html' },
         { src: 'images/tile-tig.jpg', alt: 'Relief tile of the boxer Tig', title: 'tiles', href: '#tiles' },
         { text: 'compendium', sub: 'walls that survived', href: 'compendium.html' }
     ];
+    var ART = {
+        sine: '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 200 ' +
+            (function () { var d = ''; for (var x = -10; x <= 310; x += 4) d += 'L' + x + ' ' + (200 - 70 * Math.sin((x + 10) / 300 * 4 * Math.PI)).toFixed(1) + ' '; return d; })() +
+            '" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+        sgriffle: (function () {
+            // SGRIFFLE across, GRAFF down through its G
+            var across = 'SGRIFFLE', down = 'GRAFF', h = '<div class="sg-board" aria-hidden="true">';
+            for (var r = 0; r < 5; r++) for (var c = 0; c < 8; c++) {
+                var l = r === 0 ? across[c] : (c === 1 ? down[r] : '');
+                h += '<span' + (l ? ' class="on"' : '') + '>' + l + '</span>';
+            }
+            return h + '</div>';
+        })(),
+        ghess: '<img src="images/timur/camel-w.png" alt="">'
+    };
     function firstWall(im) {
         var DB = 'https://griffgraff-baa46-default-rtdb.firebaseio.com/walls/main/';
         fetch(DB + 'archiveIndex.json').then(function (r) { return r.json(); }).then(function (all) {
@@ -646,7 +674,15 @@
     document.body.appendChild(box);
     SAMPLER.forEach(function (p) {
         var el;
-        if (p.graff) {
+        if (p.art) {
+            // Drawn tiles: a sine wave for music, name tiles for sgriffle, the camel for ghess
+            el = document.createElement('a');
+            el.className = 'gallery-item sp-item me-link me-art me-' + p.art;
+            el.href = p.href;
+            el.setAttribute('aria-label', p.label);
+            el.innerHTML = ART[p.art] + '<div class="gallery-overlay"><div class="sp-t"></div></div>';
+            el.querySelector('.sp-t').textContent = p.label;
+        } else if (p.graff) {
             // The first wall in the compendium, with "graff" thrown up over it
             el = document.createElement('a');
             el.className = 'gallery-item sp-item me-link me-graff';
@@ -1123,12 +1159,11 @@
     // Drawings: one entry per drawing; plant = optional caption
     // Portraits: plant = caption (who, year)
     var PORTRAITS = [
-        { src: 'images/me-8.jpg', alt: 'Self-portrait in charcoal and pastel: seated in scrubs, hands clasped over one knee', plant: 'me' },
         { src: 'images/drawing-24.jpg', alt: 'Sepia and white painted portrait of a young man with curly hair', plant: 'me, 2016' },
         { src: 'images/drawing-21.jpg', alt: 'Sepia ink wash portrait of a man in a suit, held up in a room with guitars', plant: 'trump, 2016' },
         { src: 'images/drawing-23.jpg', alt: 'Pencil portrait of a man in glasses, shirt and tie', plant: 'stephen, 2016' },
         { src: 'images/drawing-22.jpg', alt: 'Pencil portrait of a young woman with long hair looking off to the side', plant: 'rene, 2016' },
-        { src: 'images/drawing-16.jpg', alt: 'Pencil portrait study of a woman looking down, heavy hatching', plant: '' },
+        { src: 'images/drawing-16.jpg', alt: 'Pencil portrait study of a woman looking down, heavy hatching', plant: 'grace' },
         { src: 'images/drawing-20.jpg', alt: 'Ballpoint drawing of a dog lying with its head down', plant: 'franny, 2017' }
     ];
     var grid = document.getElementById('ptrGrid'), box = document.getElementById('ptrBox'),
