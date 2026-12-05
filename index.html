@@ -450,6 +450,7 @@
         <div class="sub-nav" id="subCeramics">
             <a href="#specials" class="sub-link active">specials</a>
             <a href="#pothandplant" class="sub-link">pothandplant</a>
+            <a href="#planted" class="sub-link">planted</a>
             <a href="#slipcast" class="sub-link">slipcast</a>
             <a href="#models" class="sub-link">models</a>
             <a href="#animated" class="sub-link">animated</a>
@@ -519,6 +520,74 @@
                 </div>
             </div>
         </section>
+
+        <!-- Planted Section -->
+        <section id="planted-section">
+            <div class="gallery-grid" id="plGrid"></div>
+            <div class="sp-box" id="plBox" role="dialog" aria-modal="true">
+                <div class="sp-stage" id="plStage">
+                    <img id="plImg" alt="" draggable="false">
+                    <button class="sp-btn sp-prev" id="plPrev" aria-label="Previous photo">&lsaquo;</button>
+                    <button class="sp-btn sp-next" id="plNext" aria-label="Next photo">&rsaquo;</button>
+                    <button class="sp-btn sp-close" id="plClose" aria-label="Close">&times;</button>
+                </div>
+                <div class="sp-cap">
+                    <div class="sp-t" id="plT"></div>
+                    <div class="sp-n" id="plN"></div>
+                </div>
+            </div>
+        </section>
+<script>
+(function () {
+    // One entry per photo; plant = what's growing in the pot
+    var PLANTED = [
+        { src: 'images/hoya-burtoniae.jpg', alt: 'Hoya burtoniae trailing from a small thrown pot glazed olive green over pale grey, bare foot', plant: 'hoya burtoniae' }
+    ];
+    var grid = document.getElementById('plGrid'), box = document.getElementById('plBox'),
+        img = document.getElementById('plImg'), idx = -1;
+    document.body.appendChild(box);
+    PLANTED.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.className = 'gallery-item sp-item';
+        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
+        b.querySelector('img').src = p.src;
+        b.querySelector('img').alt = p.alt;
+        b.querySelector('.sp-t').textContent = p.plant;
+        b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
+        grid.appendChild(b);
+    });
+    function show(i) {
+        var n = PLANTED.length;
+        idx = (i + n) % n;
+        img.src = PLANTED[idx].src;
+        img.alt = PLANTED[idx].alt;
+        document.getElementById('plT').textContent = PLANTED[idx].plant;
+        document.getElementById('plN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
+        document.getElementById('plPrev').style.display = n > 1 ? '' : 'none';
+        document.getElementById('plNext').style.display = n > 1 ? '' : 'none';
+    }
+    function close() { box.classList.remove('on'); document.body.style.overflow = ''; idx = -1; }
+    document.getElementById('plPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('plNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('plClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('plStage').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+        if (idx < 0) return;
+        if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'Escape') close();
+    });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (sx === null || idx < 0) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+        sx = null;
+    });
+})();
+</script>
 
         <!-- Specials Section -->
         <section id="specials-section" class="active">
@@ -2259,6 +2328,7 @@ else init();
         const navLinks = document.querySelectorAll('.nav-link');
         const sections = {
     'pothandplant': document.getElementById('pothandplant-section'),
+    'planted': document.getElementById('planted-section'),
     'slipcast': document.getElementById('slipcast-section'),
     'specials': document.getElementById('specials-section'),
     'animated': document.getElementById('animated-section'),
@@ -2268,7 +2338,7 @@ else init();
     'games': document.getElementById('games-section')
 };
 
-        const PARENT = { specials: 'ceramics', pothandplant: 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
+        const PARENT = { specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games' };
         const ALIAS = { ceramics: 'specials', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic');
         function show(key, scroll) {
