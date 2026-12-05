@@ -421,6 +421,9 @@
 .an-item video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .an-item:hover video { transform: scale(1.05); }
 .an-box video { max-width: 100%; max-height: 100%; display: block; }
+.an-box #anStill { max-width: 100%; max-height: 100%; display: block; object-fit: contain; }
+.an-box #anStill[hidden] { display: none; }
+.an-box.has-still video, .an-box.has-still #anStill { cursor: pointer; }
 /* Specials */
 .sp-item { border: 0; padding: 0; display: block; width: 100%; font: inherit; color: inherit; text-align: left; }
 .sp-item .gallery-overlay { color: var(--ivory); }
@@ -1475,7 +1478,8 @@
             <div class="gallery-grid" id="anGrid"></div>
             <div class="sp-box an-box" id="anBox" role="dialog" aria-modal="true">
                 <div class="sp-stage" id="anStage">
-                    <video id="anVid" muted loop playsinline autoplay controls></video>
+                    <video id="anVid" muted loop playsinline autoplay></video>
+                    <img id="anStill" alt="" draggable="false" hidden>
                     <button class="sp-btn sp-close" id="anClose" aria-label="Close">&times;</button>
                 </div>
                 <div class="sp-cap">
@@ -1496,9 +1500,23 @@
         { title: 'Yuna Kim', meta: '2020', text: '',
           thumb: 'videos/yuna-2-thumb.mp4', full: 'videos/yuna-2.mp4', poster: 'images/yuna-2.jpg' },
         { title: 'Caterpillar Bowl', meta: '2020', text: '',
-          thumb: 'videos/caterpillars-thumb.mp4', full: 'videos/caterpillars.mp4', poster: 'images/caterpillars.jpg' }
+          thumb: 'videos/caterpillars-thumb.mp4', full: 'videos/caterpillars.mp4', poster: 'images/caterpillars.jpg',
+          still: 'images/caterpillars-still.jpg', stillAlt: 'The caterpillar bowl on a wooden table, full of kale salad with wooden servers' },
+        { title: 'Horse Jump', meta: '', text: '',
+          thumb: 'videos/horsejump-thumb.mp4', full: 'videos/horsejump.mp4', poster: 'images/horsejump.jpg',
+          still: 'images/horsejump-still.jpg', stillAlt: 'Round pot held in one hand, mauve glaze over a pale band of a horse and rider jumping, frame by frame, crawling red at the base' },
+        { title: 'Dance', meta: '', text: '',
+          thumb: 'videos/dance-thumb.mp4', full: 'videos/dance.mp4', poster: 'images/dance.jpg' },
+        { title: 'Pigeons', meta: '', text: '',
+          thumb: 'videos/pigeons-thumb.mp4', full: 'videos/pigeons.mp4', poster: 'images/pigeons.jpg',
+          still: 'images/pigeons-still.jpg', stillAlt: 'Squat round pot held in one hand, pale speckled shoulder with a ring of pigeons in flight over a dark textured base' },
+        { title: 'Birds', meta: '', text: '',
+          thumb: 'videos/birds-thumb.mp4', full: 'videos/birds.mp4', poster: 'images/birds.jpg',
+          still: 'images/birds-still.jpg', stillAlt: 'Blue-grey moon jar with a band of black birds in flight, frame by frame' }
     ];
-    var grid = document.getElementById('anGrid'), box = document.getElementById('anBox'), vid = document.getElementById('anVid'), on = false;
+    var grid = document.getElementById('anGrid'), box = document.getElementById('anBox'), vid = document.getElementById('anVid'), still = document.getElementById('anStill'), on = false;
+    // Click the moving piece to see the still photo of the pot; click the photo to go back
+    function showStill(yes) { still.hidden = !yes; vid.style.display = yes ? 'none' : ''; if (yes) vid.pause(); else vid.play().catch(function () {}); }
     document.body.appendChild(box);
     ANIMATED.forEach(function (p) {
         var b = document.createElement('button');
@@ -1509,6 +1527,9 @@
         b.querySelector('.sp-m').textContent = p.meta;
         b.addEventListener('click', function () {
             vid.poster = p.poster; vid.src = p.full; vid.muted = true; vid.play().catch(function () {});
+            still.hidden = true; vid.style.display = '';
+            if (p.still) { still.src = p.still; still.alt = p.stillAlt || ''; } else { still.removeAttribute('src'); }
+            box.classList.toggle('has-still', !!p.still);
             document.getElementById('anT').textContent = p.title;
             document.getElementById('anM').textContent = p.meta;
             document.getElementById('anD').textContent = p.text;
@@ -1516,9 +1537,10 @@
         });
         grid.appendChild(b);
     });
-    function close() { box.classList.remove('on'); document.body.style.overflow = ''; vid.pause(); vid.removeAttribute('src'); vid.load(); on = false; }
+    function close() { box.classList.remove('on'); document.body.style.overflow = ''; still.hidden = true; vid.style.display = ''; vid.pause(); vid.removeAttribute('src'); vid.load(); on = false; }
     document.getElementById('anClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
-    vid.addEventListener('click', function (e) { e.stopPropagation(); });
+    vid.addEventListener('click', function (e) { e.stopPropagation(); if (box.classList.contains('has-still')) showStill(true); });
+    still.addEventListener('click', function (e) { e.stopPropagation(); showStill(false); });
     document.getElementById('anStage').addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (on && e.key === 'Escape') close(); });
 })();
