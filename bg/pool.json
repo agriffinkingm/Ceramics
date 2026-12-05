@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-11-30-2058-0",
-  "image": "pool-2026-11-30-2058-0.jpg",
-  "headline": "Gaza weather system threatens 1 . 3M Palestinians with humanitarian disaster",
-  "url": "https://aa.com.tr/en/middle-east/gaza-weather-system-threatens-13m-palestinians-with-humanitarian-disaster/4141072",
-  "outlet": "aa.com.tr",
-  "t": "2026-12-01T01:58:22+00:00",
-  "vista": 7.0,
-  "hash": 55518869486608
- },
- {
   "id": "2026-12-02",
   "image": "pool-2026-12-02.jpg",
   "headline": "Tragedy in Kuwait , two Italian technicians died after the interception of Iranian drones . Meloni : \u00ab Close to families \u00bb",
@@ -163,5 +153,15 @@
   "outlet": "aljazeera.com",
   "t": "2026-12-05T15:56:41+00:00",
   "hash": 868647232721592079
+ },
+ {
+  "id": "2026-12-05-1139-0",
+  "image": "pool-2026-12-05-1139-0.jpg",
+  "headline": "Drowned in sticky syrup : the horrifying story of the Boston Molasses Disaster",
+  "url": "https://www.historyextra.com/membership/drowned-in-sticky-syrup-the-horrifying-story-of-the-boston-molasses-disaster/",
+  "outlet": "historyextra.com",
+  "t": "2026-12-05T16:39:27+00:00",
+  "vista": 8.0,
+  "hash": 16214379761190039807
  }
 ]
