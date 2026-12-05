@@ -460,6 +460,7 @@
             <ul class="nav-links">
     <li><a href="#ceramics" class="nav-link">ceramics</a></li>
     <li><a href="#drawings" class="nav-link">drawings</a></li>
+    <li><a href="#sculptures" class="nav-link">sculptures</a></li>
     <li><a href="graff.html">graff</a></li>
     <li><a href="#music" class="nav-link">music</a></li>
     <li><a href="#games" class="nav-link">games</a></li>
@@ -1429,6 +1430,99 @@
     // Click the photo itself to advance; click the dark backdrop to close
     img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
     document.getElementById('spStage').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+        if (!piece) return;
+        if (e.key === 'ArrowRight') show(idx + 1);
+        else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'Escape') close();
+    });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (sx === null || !piece) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+        sx = null;
+    });
+})();
+</script>
+
+        <!-- Sculptures Section -->
+        <section id="sculptures-section">
+            <div class="gallery-grid" id="suGrid"></div>
+            <div class="sp-box" id="suBox" role="dialog" aria-modal="true">
+                <div class="sp-stage" id="suStage">
+                    <img id="suImg" alt="" draggable="false">
+                    <button class="sp-btn sp-prev" id="suPrev" aria-label="Previous photo">&lsaquo;</button>
+                    <button class="sp-btn sp-next" id="suNext" aria-label="Next photo">&rsaquo;</button>
+                    <button class="sp-btn sp-close" id="suClose" aria-label="Close">&times;</button>
+                </div>
+                <div class="sp-cap">
+                    <div class="sp-t" id="suT"></div>
+                    <div class="sp-m" id="suM"></div>
+                    <div class="sp-d" id="suD"></div>
+                    <div class="sp-n" id="suN"></div>
+                </div>
+            </div>
+        </section>
+<script>
+(function () {
+    // One entry per piece: first photo is the grid cover
+    var SCULPTURES = [
+        {
+            title: 'Aobject Oabject',
+            meta: '2022',
+            text: 'polyethylene, resin, ceramic, concrete, aluminum, plastic, sticks, sponge, loofah, glaze, rubber, glue, styrofoam, acorns, sunflower, steel, spoon, wood shavings, nails, screws, cotton, LECA, PLA, pink himalayan salt, confetti, rocks, pine needles, balloons, eraser, flower stems, wrapping paper, seed pods, wire, jolly ranchers, tums, peanuts, leaves, barnacles, baby\'s breath',
+            photos: [
+                ['images/aobject-1.jpg', 'Tall accreted sculpture on two clear resin blocks: found objects, dried sunflower, netting, moss and a red handle, baby\'s breath sprouting from the top'],
+                ['images/aobject-2.jpg', 'Side view: a red-and-yellow handle, a white egg-like form and grey concrete crust'],
+                ['images/aobject-3.jpg', 'Turned: sticks, a green straw and the dried sunflower near the top'],
+                ['images/aobject-4.jpg', 'Turned: googly eyes on a spoon, the red handle and orange petals'],
+                ['images/aobject-5.jpg', 'Three-quarter view of the whole sculpture and its resin base']
+            ]
+        }
+    ];
+    var grid = document.getElementById('suGrid'), box = document.getElementById('suBox'),
+        img = document.getElementById('suImg'), piece = null, idx = 0;
+    document.body.appendChild(box); // keep the viewer clear of the section's fade-in transform
+    SCULPTURES.forEach(function (p, pi) {
+        var b = document.createElement('button');
+        b.className = 'gallery-item sp-item';
+        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div><div class="sp-m"></div></div>';
+        b.querySelector('img').src = p.photos[0][0];
+        b.querySelector('img').alt = p.photos[0][1];
+        b.querySelector('.sp-t').textContent = p.title;
+        b.querySelector('.sp-m').textContent = p.meta;
+        b.addEventListener('click', function () { open(pi); });
+        grid.appendChild(b);
+    });
+    function show(i) {
+        var n = piece.photos.length;
+        idx = (i + n) % n;
+        img.src = piece.photos[idx][0];
+        img.alt = piece.photos[idx][1];
+        document.getElementById('suN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
+        piece.photos.forEach(function (ph, k) { if (Math.abs(k - idx) === 1) new Image().src = ph[0]; });
+    }
+    function open(pi) {
+        piece = SCULPTURES[pi];
+        document.getElementById('suT').textContent = piece.title;
+        document.getElementById('suM').textContent = piece.meta;
+        document.getElementById('suD').textContent = piece.text;
+        var multi = piece.photos.length > 1;
+        document.getElementById('suPrev').style.display = multi ? '' : 'none';
+        document.getElementById('suNext').style.display = multi ? '' : 'none';
+        show(0);
+        box.classList.add('on');
+        document.body.style.overflow = 'hidden';
+    }
+    function close() { box.classList.remove('on'); document.body.style.overflow = ''; piece = null; }
+    document.getElementById('suPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('suNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('suClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    // Click the photo itself to advance; click the dark backdrop to close
+    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('suStage').addEventListener('click', close);
     document.addEventListener('keydown', function (e) {
         if (!piece) return;
         if (e.key === 'ArrowRight') show(idx + 1);
@@ -3137,10 +3231,11 @@ else init();
     'fingerstrument': document.getElementById('fingerstrument-section'),
     'music': document.getElementById('music-section'),
     'games': document.getElementById('games-section'),
-    'drawings': document.getElementById('drawings-section')
+    'drawings': document.getElementById('drawings-section'),
+    'sculptures': document.getElementById('sculptures-section')
 };
 
-        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', drawings: 'drawings' };
+        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', drawings: 'drawings', sculptures: 'sculptures' };
         const ALIAS = { tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles');
         const SUBPARENT = { pets: 'tiles', griffins: 'tiles', 'serpent-disco': 'tiles' };
