@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-11-30-0310-0",
-  "image": "pool-2026-11-30-0310-0.jpg",
-  "headline": "Tsunami sirens accidentally activated along Washington state coastline , prompting evacuations",
-  "url": "https://thelinkpaper.ca/tsunami-sirens-accidentally-activated-along-washington-state-coastline-prompting-evacuations/",
-  "outlet": "thelinkpaper.ca",
-  "t": "2026-11-30T08:10:27+00:00",
-  "vista": 8.0,
-  "hash": 18446744061898391568
- },
- {
   "id": "2026-12-01",
   "image": "pool-2026-12-01.jpg",
   "headline": "Southland fire rips through nearly 700 hectares of wetlands , grasslands and forestry",
@@ -163,5 +153,15 @@
   "outlet": "kfyrtv.com",
   "t": "2026-12-04T15:18:35+00:00",
   "hash": 15118149085175
+ },
+ {
+  "id": "2026-12-05-0239-0",
+  "image": "pool-2026-12-05-0239-0.jpg",
+  "headline": "State weather authorities report an uneventful 2026 Atlantic hurricane season with only 10 storms",
+  "url": "https://riviera-maya-news.com/state-weather-authorities-report-an-uneventful-2026-atlantic-hurricane-season-with-only-10-storms/2026.html",
+  "outlet": "riviera-maya-news.com",
+  "t": "2026-12-05T07:39:55+00:00",
+  "vista": 9.0,
+  "hash": 902058587382548229
  }
 ]
