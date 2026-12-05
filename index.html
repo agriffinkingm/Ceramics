@@ -56,7 +56,11 @@
             letter-spacing: 0.05em;
             color: var(--stone);
             text-transform: lowercase;
+            line-height: 1.05;
+            text-decoration: none;
+            display: block;
         }
+        .nav-content { align-items: flex-start; }
         
         .nav-links {
             display: flex;
@@ -252,6 +256,8 @@
                 padding: 1.5rem;
             }
             
+            .nav-content { align-items: stretch; }
+            .logo { align-self: flex-start; }
             .nav-links {
                 gap: 1rem 1.5rem;
                 flex-wrap: wrap;
@@ -404,12 +410,22 @@
     .sp-cap { padding: 0.8rem 1.2rem 1.2rem; }
     .sp-cap .sp-d { font-size: 0.88rem; }
 }
+.gm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2.5rem; margin-top: 1rem; }
+.gm-card { display: block; text-decoration: none; color: var(--charcoal); background: var(--clay-warm); padding: 2rem 1.8rem 2.2rem; transition: transform .3s ease, box-shadow .3s ease; }
+.gm-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(44,40,32,.12); }
+.gm-art { height: 150px; display: flex; align-items: center; justify-content: center; gap: .6rem; margin-bottom: 1.4rem; }
+.gm-art img { height: 120px; width: auto; }
+.gm-tiles { flex-wrap: nowrap; gap: .22rem; }
+.gm-tiles span { width: 1.6rem; height: 1.6rem; display: inline-flex; align-items: center; justify-content: center; background: #F3E6C8; color: var(--stone); font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.05rem; box-shadow: 0 2px 0 #C9B48A; }
+.gm-card h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 2rem; color: var(--stone); margin-bottom: .5rem; }
+.gm-card p { font-size: .95rem; color: var(--clay-dark); font-weight: 300; }
+.gm-card:hover h2 { color: var(--terracotta); }
     </style>
 </head>
 <body>
     <nav>
         <div class="nav-content">
-            <div class="logo">alexander griffin king miller</div>
+            <a class="logo" href="index.html" aria-label="alexander griffin king miller">a<br>griffin<br>king<br>m</a>
             <ul class="nav-links">
     <li><a href="#pothandplant" class="nav-link active">pothandplant</a></li>
     <li><a href="#slipcast" class="nav-link">slipcast</a></li>
@@ -421,9 +437,7 @@
     <li><a href="music.html">music</a></li>
     <li><a href="daw.html">daw</a></li>
     <li><a href="sex.html">sex?</a></li>
-    <li><a href="sgriffle.html">sgriffle</a></li>
-    <li><a href="timur.html">timur</a></li>
-    <li><a href="ghess.html">ghess</a></li>
+    <li><a href="#games" class="nav-link">games</a></li>
 <li><a href="#contact" class="nav-link">contact</a></li>
 </ul>
    </div>
@@ -1986,6 +2000,27 @@ else init();
 </script>
         </section>
 
+        <!-- Games Section -->
+        <section id="games-section">
+            <div class="gm-grid">
+                <a class="gm-card" href="ghess.html">
+                    <div class="gm-art"><img src="images/ghess/griffin-w.png" alt=""><img src="images/timur/camel-b.png" alt=""></div>
+                    <h2>Ghess</h2>
+                    <p>Chess on a ten-by-ten board, with the camel borrowed from Timur's chess and a griffin waiting in hand.</p>
+                </a>
+                <a class="gm-card" href="timur.html">
+                    <div class="gm-art"><img src="images/timur/giraffe-w.png" alt=""><img src="images/timur/elephant-b.png" alt=""></div>
+                    <h2>Timur's chess</h2>
+                    <p>The great chess of Tamerlane's court, around 1400 — eleven files, two citadels, twenty-eight pieces a side.</p>
+                </a>
+                <a class="gm-card" href="sgriffle.html">
+                    <div class="gm-art gm-tiles"><span>S</span><span>G</span><span>R</span><span>I</span><span>F</span><span>F</span><span>L</span><span>E</span></div>
+                    <h2>Sgriffle</h2>
+                    <p>Scrabble where the only playable words are names. Play SGRIFFLE and you win.</p>
+                </a>
+            </div>
+        </section>
+
         <!-- Contact Section -->
 <section id="contact-section">
     <div class="section-header">
@@ -2024,6 +2059,7 @@ else init();
     'slipcast': document.getElementById('slipcast-section'),
     'specials': document.getElementById('specials-section'),
     'fingerstrument': document.getElementById('fingerstrument-section'),
+    'games': document.getElementById('games-section'),
 
 'contact': document.getElementById('contact-section')
 };
@@ -2052,6 +2088,11 @@ else init();
         fitNav();
         window.addEventListener('resize', fitNav);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
+
+        // Open the tab named in the URL (index.html#games etc.)
+        var h = location.hash.substring(1);
+        if (h === 'gallery') h = 'pothandplant';
+        navLinks.forEach(function (l) { if (h && sections[h] && l.getAttribute('href') === '#' + h) l.click(); });
 
         // Smooth scroll on page load
         window.scrollTo(0, 0);
