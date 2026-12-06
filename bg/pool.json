@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-03-c",
-  "image": "pool-2026-12-03-c.jpg",
-  "headline": "El Nino storm turns deadly as driver is killed",
-  "url": "https://www.dailymail.com/news/article-16340907/El-Nino-storm-Southern-California-death.html",
-  "outlet": "dailymail.com",
-  "t": "2026-12-03T07:07:45+00:00",
-  "hash": 612488996226859132
- },
- {
   "id": "2026-12-04",
   "image": "pool-2026-12-04.jpg",
   "headline": "Susquehanna River water to be blended into Baltimore region drinking supply , DPW says",
@@ -165,5 +156,15 @@
   "outlet": "fool.com",
   "t": "2026-12-06T15:57:32+00:00",
   "hash": 16495152836519018046
+ },
+ {
+  "id": "2026-12-06-1531-0",
+  "image": "pool-2026-12-06-1531-0.jpg",
+  "headline": "There a Little - Known Way to Cruise for Less and It Might Be the Best Way to Travel",
+  "url": "https://www.aol.com/articles/little-known-way-cruise-less-125900000.html",
+  "outlet": "aol.com",
+  "t": "2026-12-06T20:31:57+00:00",
+  "vista": 8.0,
+  "hash": 4048789084179464191
  }
 ]
