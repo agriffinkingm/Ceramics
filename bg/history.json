@@ -565,5 +565,12 @@
   "url": "https://cedarnews.net/newstasks/1239790/m4-3-earthquake-strikes-near-juarez-mexico/",
   "outlet": "cedarnews.net",
   "method": "crop"
+ },
+ {
+  "id": "2026-12-07",
+  "headline": "Plateau killings :  Declare state of emergency  - Nigerians erupt",
+  "url": "https://dailypost.ng/2026/12/05/plateau-killings-declare-a-state-of-emergency-enough-of-the-plea-nigerians-erupt-over-silence-in-fresh-deaths/",
+  "outlet": "dailypost.ng",
+  "method": "crop-flat"
  }
 ]

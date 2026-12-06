@@ -1,32 +1,5 @@
 [
  {
-  "id": "2026-12-02-c",
-  "image": "pool-2026-12-02-c.jpg",
-  "headline": "New premier removes Indigenous flags from press room",
-  "url": "https://www.thecourier.com.au/story/9401844/new-premier-removes-indigenous-flags-from-press-room/",
-  "outlet": "thecourier.com.au",
-  "t": "2026-12-02T02:13:33+00:00",
-  "hash": 438606450766257176
- },
- {
-  "id": "2026-12-03",
-  "image": "pool-2026-12-03.jpg",
-  "headline": "Mounted on drones , boats , or backpacks , Ukraine new Mockingbird system can project fake air defense and aircraft signals across 30 MHz to 40 GHz forcing enemy sensors to chase ghosts",
-  "url": "https://www.techradar.com/pro/make-them-see-what-isnt-there-a-ukrainian-veteran-just-unveiled-mockingbird-an-rf-decoy-system-that-projects-fake-radar-fields-phantom-armor-columns-and-false-uav-positions-up-to-100-km-away",
-  "outlet": "techradar.com",
-  "t": "2026-12-03T07:07:45+00:00",
-  "hash": 4256343716216639
- },
- {
-  "id": "2026-12-03-b",
-  "image": "pool-2026-12-03-b.jpg",
-  "headline": "Russian strikes on Ukraine kill 24 , German embassy hit",
-  "url": "https://www.rte.ie/news/world/2026/1203/1601518-ukraine-russia-strike/",
-  "outlet": "rte.ie",
-  "t": "2026-12-03T07:07:45+00:00",
-  "hash": 10288463991019157552
- },
- {
   "id": "2026-12-03-c",
   "image": "pool-2026-12-03-c.jpg",
   "headline": "El Nino storm turns deadly as driver is killed",
@@ -165,5 +138,32 @@
   "t": "2026-12-06T07:27:56+00:00",
   "vista": 9.0,
   "hash": 16777215
+ },
+ {
+  "id": "2026-12-07",
+  "image": "pool-2026-12-07.jpg",
+  "headline": "Plateau killings :  Declare state of emergency  - Nigerians erupt",
+  "url": "https://dailypost.ng/2026/12/05/plateau-killings-declare-a-state-of-emergency-enough-of-the-plea-nigerians-erupt-over-silence-in-fresh-deaths/",
+  "outlet": "dailypost.ng",
+  "t": "2026-12-06T15:57:32+00:00",
+  "hash": 3491619556509352960
+ },
+ {
+  "id": "2026-12-07-b",
+  "image": "pool-2026-12-07-b.jpg",
+  "headline": "Somalia : A Misunderstood Statecraft Or Misunderstood Federalism ? - OpEd",
+  "url": "https://www.eurasiareview.com/06122026-somalia-a-misunderstood-statecraft-or-misunderstood-federalism-oped/",
+  "outlet": "eurasiareview.com",
+  "t": "2026-12-06T15:57:32+00:00",
+  "hash": 686161329524768767
+ },
+ {
+  "id": "2026-12-07-c",
+  "image": "pool-2026-12-07-c.jpg",
+  "headline": "Elon Musk SpaceX Just Gave Bloom Energy Investors 4 . 3 Billion Reasons to Be Optimistic",
+  "url": "https://www.fool.com/investing/2026/12/05/elon-musk-spacex-just-gave-bloom-energy-investors-4-3-billion-reasons-to-be-optimistic/",
+  "outlet": "fool.com",
+  "t": "2026-12-06T15:57:32+00:00",
+  "hash": 16495152836519018046
  }
 ]
