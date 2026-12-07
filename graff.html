@@ -297,6 +297,11 @@
     cursor: pointer; font: inherit; border-radius: 2px; background: var(--hilite);
   }
   #pb-cancel { background: var(--panel-light); border-color: var(--panel-border); }
+  #pb-lasso, #pb-unlasso {
+    background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text);
+    padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px;
+  }
+  #pb-lasso.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
   #pb-hint { flex-basis: 100%; font-size: 10px; color: var(--panel-dim); }
 
   /* ---------- AI generate bar ---------- */
@@ -576,7 +581,7 @@
       </div>
       <div id="can-hint"></div>
     </div>
-    <div class="slider-row" id="drip-row" title="How much the paint runs — 0 is ordinary paint, higher drips more and further (W toggles)">
+    <div class="slider-row" id="drip-row" title="How much the paint runs — 0 is ordinary paint, higher drips more and further (W toggles). With Text, the letters drip when you press Enter.">
       <div class="sr-head"><span>Runniness</span><span class="sr-val" id="drip-val">0</span></div>
       <input type="range" id="drip" min="0" max="300" step="5" value="0">
     </div>
@@ -671,6 +676,8 @@
   <label id="pb-thresh-row" style="display:none">Cut <input type="range" id="pb-thresh" min="5" max="95" value="50"></label>
   <label id="pb-invert-row" style="display:none" title="Paint the light parts instead of the dark parts"><input type="checkbox" id="pb-invert"> Invert</label>
   <label id="pb-tone-row" style="display:none" title="Greyscale instead of a hard cut: darker = more paint, Cut shifts the curve"><input type="checkbox" id="pb-tone"> Tone</label>
+  <button id="pb-lasso" title="Draw a loop round the part of the picture you want — the rest is dropped (L)">⌒ Lasso</button>
+  <button id="pb-unlasso" style="display:none" title="Bring back the whole picture">↺ Whole</button>
   <button id="pb-reroll" style="display:none" title="Generate a different version">🎲 Re-roll</button>
   <button id="pb-place">Place</button>
   <button id="pb-cancel">✕</button>
@@ -742,7 +749,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-02a";
+const BUILD = "2026-12-07a";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -928,20 +935,91 @@ function drawDrips(ctx, pts, sz, color, seed, dr) {
   for (let i = 0; i < pts.length; i += 2) {
     const rng = mulberry32((seed + i / 2 + 7919) >>> 0);
     if (rng() > 0.045 * Math.min(dr, 3)) continue;
-    const len = (r * 2 + rng() * r * 9) * dr;
-    const w0 = r * (0.55 + rng() * 0.3);
-    let x = pts[i] + (rng() - 0.5) * r * 0.6;
-    const y0 = pts[i + 1] + r * 0.4;
-    const lean = (rng() - 0.5) * 0.25;
-    const steps = Math.max(4, Math.ceil(len / Math.max(w0 * 0.45, 1)));
-    for (let s = 0; s <= steps; s++) {
-      const t = s / steps;
-      const y = y0 + len * t;
-      x += lean + (rng() - 0.5) * w0 * 0.25;
-      const w = w0 * (1 - 0.65 * t);
-      ctx.beginPath(); ctx.arc(x, y, Math.max(w, 0.6), 0, 6.2832); ctx.fill();
+    dripRun(ctx, pts[i], pts[i + 1], r, rng, dr);
+  }
+}
+/* one run of paint hanging from (px, py); ctx.fillStyle already set */
+function dripRun(ctx, px, py, r, rng, dr) {
+  const len = (r * 2 + rng() * r * 9) * dr;
+  const w0 = r * (0.55 + rng() * 0.3);
+  let x = px + (rng() - 0.5) * r * 0.6;
+  const y0 = py + r * 0.4;
+  const lean = (rng() - 0.5) * 0.25;
+  const steps = Math.max(4, Math.ceil(len / Math.max(w0 * 0.45, 1)));
+  for (let s = 0; s <= steps; s++) {
+    const t = s / steps;
+    const y = y0 + len * t;
+    x += lean + (rng() - 0.5) * w0 * 0.25;
+    const w = w0 * (1 - 0.65 * t);
+    ctx.beginPath(); ctx.arc(x, y, Math.max(w, 0.6), 0, 6.2832); ctx.fill();
+  }
+  ctx.beginPath(); ctx.arc(x, y0 + len + w0 * 0.3, w0 * 0.6, 0, 6.2832); ctx.fill(); /* the bead */
+}
+/* ---------- dripping text ----------
+   Where the runs start is worked out ONCE, when the text is stamped: the text is
+   rasterised and every downward-facing edge (ink above, bare wall below — in wall
+   space, so rotated text still drips straight down) is a candidate; a seeded roll
+   per candidate picks which ones run. The chosen anchors ride in the op (dp), so
+   every browser replays exactly the same drips even if its font rendering differs.
+   op: dr = runniness, dw = run radius, dp = [x, y, ...] anchors, seed. */
+function textFont(o) {
+  return o.f ? o.sz + "px '" + o.f + "', cursive" : "bold " + o.sz + "px 'Arial Black', Arial, sans-serif";
+}
+/* the rotated text's box on the wall */
+function textBounds(o) {
+  const c = textBounds.c || (textBounds.c = document.createElement("canvas").getContext("2d"));
+  c.font = textFont(o);
+  const tw = Math.max(1, c.measureText(o.txt).width), hh = o.sz * 0.8;
+  const co = Math.cos(o.rot || 0), si = Math.sin(o.rot || 0);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [lx, ly] of [[-4, -hh], [tw + 4, -hh], [-4, hh], [tw + 4, hh]]) {
+    const x = o.x + lx * co - ly * si, y = o.y + lx * si + ly * co;
+    x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+  }
+  return { x0: Math.floor(x0), y0: Math.floor(y0), x1: Math.ceil(x1), y1: Math.ceil(y1) };
+}
+function textDripAnchors(o, dr, seed) {
+  const b = textBounds(o), bw = b.x1 - b.x0, bh = b.y1 - b.y0;
+  const k = Math.min(1, Math.sqrt(6e6 / Math.max(1, bw * bh)));
+  const cw = Math.max(1, Math.ceil(bw * k)), ch = Math.max(2, Math.ceil(bh * k));
+  const c = document.createElement("canvas");
+  c.width = cw; c.height = ch;
+  const cx = c.getContext("2d", { willReadFrequently: true });
+  cx.scale(k, k);
+  cx.translate(o.x - b.x0, o.y - b.y0);
+  cx.rotate(o.rot || 0);
+  cx.font = textFont(o);
+  cx.textBaseline = "middle";
+  cx.fillStyle = "#000";
+  cx.fillText(o.txt, 0, 0);
+  const a = cx.getImageData(0, 0, cw, ch).data;
+  const r = Math.max(1.5, o.sz * 0.065);
+  const step = Math.max(1, Math.round(r * 1.1 * k));
+  const prob = Math.min(0.85, 0.09 * dr);
+  const out = [];
+  let n = 0;
+  for (let x = Math.floor(step / 2); x < cw; x += step) {
+    for (let y = 0; y < ch - 1; y++) {
+      if (a[(y * cw + x) * 4 + 3] >= 128 && a[((y + 1) * cw + x) * 4 + 3] < 128) {
+        const rng = mulberry32((seed + n * 7 + 3) >>> 0);
+        n++;
+        if (rng() < prob) out.push(Math.round(b.x0 + x / k), Math.round(b.y0 + (y + 1) / k));
+      }
     }
-    ctx.beginPath(); ctx.arc(x, y0 + len + w0 * 0.3, w0 * 0.6, 0, 6.2832); ctx.fill(); /* the bead */
+  }
+  /* keep it sane on long lines: at most 80 runs, spread evenly */
+  if (out.length > 160) {
+    const keep = [], m = out.length / 2;
+    for (let j = 0; j < 80; j++) { const i = Math.floor(j * m / 80) * 2; keep.push(out[i], out[i + 1]); }
+    return { dp: keep, dw: r };
+  }
+  return { dp: out, dw: r };
+}
+function drawTextDrips(ctx, o) {
+  const r = o.dw, dr = o.dr, dp = o.dp;
+  for (let j = 0; j < dp.length; j += 2) {
+    const rng = mulberry32((o.seed + j * 131 + 17) >>> 0);
+    dripRun(ctx, dp[j], dp[j + 1] - r * 0.9, r, rng, dr);
   }
 }
 /* One puff of the can at (x, y). v2 (Nov 2026) is the strong can: the amount of
@@ -1505,17 +1583,48 @@ async function applyOp(o) {
   else if (o.t === "t") {
     /* o.f = graffiti font family (Graff Text tool); o.rot = radians around the anchor */
     if (o.f) { try { await document.fonts.load(o.sz + "px '" + o.f + "'"); } catch (e) {} }
-    paintCtx.save();
-    paintCtx.translate(o.x, o.y);
-    paintCtx.rotate(o.rot || 0);
-    paintCtx.font = o.f ? o.sz + "px '" + o.f + "', cursive"
-                        : "bold " + o.sz + "px 'Arial Black', Arial, sans-serif";
-    paintCtx.textBaseline = "middle";
-    paintCtx.fillStyle = o.c;
-    paintCtx.globalAlpha = o.op;
-    paintCtx.fillText(o.txt, 0, 0);
-    paintCtx.restore();
-    paintCtx.globalAlpha = 1;
+    const drips = o.dp && o.dp.length && o.dw > 0 && o.dr > 0;
+    if (drips && o.op < 1) {
+      /* see-through dripping text: ink it solid on a scratch canvas first, so the
+         runs don't stack up darker where they overlap the letters, then lay it on */
+      const b = textBounds(o);
+      let x1 = b.x1, y1 = b.y1, x0 = b.x0;
+      const reach = (o.dw * 11) * o.dr + o.dw * 2;
+      for (let j = 0; j < o.dp.length; j += 2) {
+        x0 = Math.min(x0, o.dp[j] - reach * 0.4 - o.dw * 3); x1 = Math.max(x1, o.dp[j] + reach * 0.4 + o.dw * 3);
+        y1 = Math.max(y1, o.dp[j + 1] + reach);
+      }
+      x0 = Math.max(0, Math.floor(x0)); const y0 = Math.max(0, b.y0);
+      x1 = Math.min(W, Math.ceil(x1)); y1 = Math.min(H, Math.ceil(y1));
+      if (x1 > x0 && y1 > y0) {
+        const t = document.createElement("canvas");
+        t.width = x1 - x0; t.height = y1 - y0;
+        const tx = t.getContext("2d");
+        tx.translate(-x0, -y0);
+        tx.save();
+        tx.translate(o.x, o.y); tx.rotate(o.rot || 0);
+        tx.font = textFont(o); tx.textBaseline = "middle"; tx.fillStyle = o.c;
+        tx.fillText(o.txt, 0, 0);
+        tx.restore();
+        tx.fillStyle = o.c;
+        drawTextDrips(tx, o);
+        paintCtx.globalAlpha = o.op;
+        paintCtx.drawImage(t, x0, y0);
+        paintCtx.globalAlpha = 1;
+      }
+    } else {
+      paintCtx.save();
+      paintCtx.translate(o.x, o.y);
+      paintCtx.rotate(o.rot || 0);
+      paintCtx.font = textFont(o);
+      paintCtx.textBaseline = "middle";
+      paintCtx.fillStyle = o.c;
+      paintCtx.globalAlpha = o.op;
+      paintCtx.fillText(o.txt, 0, 0);
+      paintCtx.restore();
+      if (drips) { paintCtx.fillStyle = o.c; drawTextDrips(paintCtx, o); }
+      paintCtx.globalAlpha = 1;
+    }
   }
   else if (o.t === "i") {
     const img = await loadImg(o.src);
@@ -1735,11 +1844,18 @@ display.addEventListener("pointerdown", (e) => {
     dragging = false;
     rotating = null; scaling = null;
     genDrag = null;
+    if (placing) placing.lassoPts = null;
     startPinch();
     return;
   }
   if (activePts.size > 2) return;
   const [x, y] = toWall(e);
+  if (placing && placing.lassoOn) {
+    const [rx, ry] = toWallRaw(e);
+    placing.lassoPts = [rx, ry];
+    render();
+    return;
+  }
   if (placing) {
     const [rx, ry] = toWallRaw(e);
     const g = placingGrab(rx, ry, e.pointerType);
@@ -1822,6 +1938,12 @@ display.addEventListener("pointermove", (e) => {
     render();
     return;
   }
+  if (placing && placing.lassoPts) {
+    const [rx, ry] = toWallRaw(e);
+    const a = placing.lassoPts, n = a.length;
+    if (Math.hypot(rx - a[n - 2], ry - a[n - 1]) * cam.s >= 2) { a.push(rx, ry); render(); }
+    return;
+  }
   if (placing && rotating) {
     const [rx, ry] = toWallRaw(e);
     let r = rotating.r0 + Math.atan2(ry - placing.y, rx - placing.x) - rotating.a0;
@@ -1852,7 +1974,7 @@ display.addEventListener("pointermove", (e) => {
     render();
     return;
   }
-  if (placing && !dragging && e.pointerType === "mouse" && !activePts.size) {
+  if (placing && !dragging && e.pointerType === "mouse" && !activePts.size && !placing.lassoOn) {
     const [rx, ry] = toWallRaw(e);
     plCursor(placingGrab(rx, ry, "mouse") || (placingInside(rx, ry) ? { kind: "move" } : null));
   }
@@ -1998,6 +2120,11 @@ function pointerEnd(e) {
     dragging = false;
     rotating = null; scaling = null;
     genDrag = null;
+    if (placing && placing.lassoPts) {
+      const pts = placing.lassoPts;
+      placing.lassoPts = null;
+      if (finishPlaceLasso(pts)) setPlaceLasso(false); else render();
+    }
     if (rectSel && rectSel.drag) {
       rectSel.drag = false;
       const p = rectSel.cur;
@@ -2166,41 +2293,77 @@ const GRAFF_FONTS = ["Permanent Marker", "Knewave", "Rubik Wet Paint", "Rubik Di
 setTimeout(() => { GRAFF_FONTS.forEach(f => document.fonts.load("32px '" + f + "'").catch(() => {})); }, 1500);
 let textBox = null;
 /* text rotation: slider in the toolbox, live CSS preview on the input, stamped into the op */
-let trot = 0;
+let trot = 0, textDrip = 0; /* textDrip: Runniness for text (0 = clean letters), kept apart from the brush's */
 const trotEl = document.getElementById("trot");
 trotEl.addEventListener("input", () => {
   trot = +trotEl.value;
   document.getElementById("rot-val").textContent = trot + "°";
   styleTextBox();
 });
+function setTrot(deg) {
+  trotEl.value = Math.round(deg);
+  trotEl.dispatchEvent(new Event("input"));
+}
 trotEl.addEventListener("dblclick", () => { trotEl.value = 0; trotEl.dispatchEvent(new Event("input")); });
 /* the queued text follows the toolbox live: Size, Opacity, Rotate and the colour
    swatch restyle it until Enter stamps it. Losing focus (to drag a slider) keeps it. */
 function styleTextBox() {
   const inp = textBox;
   if (!inp) return;
-  const fontPx = Math.max(size * 2, 14);
-  inp.style.top = (inp._cy - fontPx * cam.s / 2) + "px";
+  const fontPx = Math.max(size * 2, 14), wrap = inp._wrap;
   inp.style.font = inp._fam ? (fontPx * cam.s) + "px '" + inp._fam + "', cursive"
                             : "bold " + (fontPx * cam.s) + "px 'Arial Black', Arial, sans-serif";
   inp.style.color = fg;
   inp.style.opacity = opacity;
-  inp.style.transform = trot ? "rotate(" + trot + "deg)" : "";
+  wrap.style.top = (inp._cy - wrap.offsetHeight / 2) + "px";
+  wrap.style.transform = trot ? "rotate(" + trot + "deg)" : "";
+  /* size the box to what's typed so the turn handle sits right after the last letter */
+  const m = styleTextBox.m || (styleTextBox.m = document.createElement("canvas").getContext("2d"));
+  m.font = inp.style.font;
+  inp.style.width = Math.max(60, Math.ceil(m.measureText(inp.value || inp.placeholder).width) + 8) + "px";
 }
 function beginText(cx, cy, wx, wy, graff) {
   if (textBox) textBox.remove();
   const fam = graff ? GRAFF_FONTS[(Math.random() * GRAFF_FONTS.length) | 0] : null;
   if (fam) document.fonts.load(Math.max(size * 2, 14) * cam.s + "px '" + fam + "'").catch(() => {});
   const inp = document.createElement("input");
+  /* the box + a turn handle ride in one wrapper that rotates about the click point */
+  const wrap = document.createElement("div");
+  wrap.style.cssText = "position:fixed;left:" + cx + "px;top:" + cy + "px;z-index:25;" +
+    "display:flex;align-items:center;gap:6px;transform-origin:0 50%;";
+  const knob = document.createElement("div");
+  knob.title = "Drag to turn the text (⇧ snaps to 15°) · double-click to straighten";
+  knob.textContent = "↻";
+  knob.style.cssText = "flex:none;width:22px;height:22px;border-radius:50%;background:#fff;color:#2b6cb0;" +
+    "border:2px solid #4a90d9;font:bold 14px/18px system-ui,sans-serif;text-align:center;cursor:grab;" +
+    "touch-action:none;user-select:none;box-shadow:0 1px 4px rgba(0,0,0,.4);";
+  wrap.appendChild(inp); wrap.appendChild(knob);
   textBox = inp;
-  inp._cy = cy; inp._fam = fam;
+  inp._cy = cy; inp._fam = fam; inp._wrap = wrap;
+  inp.remove = () => wrap.remove(); /* every "textBox.remove()" takes the handle with it */
   inp.type = "text";
   inp.placeholder = fam ? fam + "…" : "type, then Enter";
-  inp.style.cssText = "position:fixed;left:" + cx + "px;" +
-    "background:transparent;border:1px dashed rgba(0,0,0,.4);outline:none;padding:0 2px;" +
-    "min-width:60px;max-width:60vw;z-index:25;transform-origin:0 50%;";
+  inp.style.cssText = "background:transparent;border:1px dashed rgba(0,0,0,.4);outline:none;padding:0 2px;" +
+    "min-width:60px;max-width:60vw;";
+  document.body.appendChild(wrap);
   styleTextBox();
-  document.body.appendChild(inp);
+  inp.addEventListener("input", styleTextBox);
+  let turning = false;
+  knob.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); e.stopPropagation(); /* keep the typing focus */
+    turning = true; knob.style.cursor = "grabbing";
+    try { knob.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  knob.addEventListener("pointermove", (e) => {
+    if (!turning) return;
+    let d = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI;
+    if (e.shiftKey) d = Math.round(d / 15) * 15;
+    setTrot(d);
+  });
+  const stopTurn = () => { turning = false; knob.style.cursor = "grab"; inp.focus(); };
+  knob.addEventListener("pointerup", stopTurn);
+  knob.addEventListener("pointercancel", stopTurn);
+  knob.addEventListener("dblclick", (e) => { e.preventDefault(); setTrot(0); inp.focus(); });
   inp.focus();
   setTimeout(() => inp.focus(), 0);
   inp.addEventListener("keydown", (e) => {
@@ -2210,8 +2373,20 @@ function beginText(cx, cy, wx, wy, graff) {
       const op = { t: "t", x: wx, y: wy, c: fg, sz: fontPx, op: round2(opacity), txt: inp.value.slice(0, 120) };
       if (fam) op.f = fam;
       if (trot) op.rot = +(trot * Math.PI / 180).toFixed(4);
-      enqueue(op); publish(op);
+      const dr = textDrip;
       inp.remove(); textBox = null;
+      const stamp = async () => {
+        if (dr > 0) {
+          /* the font has to be in before we can see where the letters' bottoms are */
+          try { await document.fonts.load(textFont(op)); } catch (err) {}
+          op.seed = (Math.random() * 0xffffffff) >>> 0;
+          const d = textDripAnchors(op, dr, op.seed);
+          if (d.dp.length) { op.dr = round2(dr); op.dw = round2(d.dw); op.dp = d.dp; }
+          else delete op.seed;
+        }
+        enqueue(op); publish(op);
+      };
+      stamp();
     } else if (e.key === "Escape") { inp.remove(); textBox = null; }
   });
   /* an empty box that loses focus goes away; one with text waits for Enter */
@@ -2306,6 +2481,18 @@ function drawPlacing(ctx) {
     ctx.strokeRect(sx * w / 2 - hs / 2, sy * h / 2 - hs / 2, hs, hs);
   }
   ctx.restore();
+  if (p.lassoPts && p.lassoPts.length >= 4) {
+    const a = p.lassoPts;
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i < a.length; i += 2) ctx.lineTo(a[i], a[i + 1]);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(74,144,217,.15)"; ctx.fill();
+    ctx.lineWidth = 2 / cam.s;
+    ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.setLineDash([6 / cam.s, 5 / cam.s]); ctx.strokeStyle = "#4a90d9"; ctx.stroke();
+    ctx.restore();
+  }
 }
 /* wall point → the image's own unrotated frame (origin at its centre) */
 function placingLocal(x, y) {
@@ -2367,7 +2554,7 @@ document.getElementById("pb-place").addEventListener("click", () => {
     h: Math.max(1, Math.round(p.img.height * p.scale)),
     rot: Math.round(p.rot * 1000) / 1000,
     op: round2(p.op),
-    src: (p.flip || p.neg || p.st || (p.nobg && p.imgCut)) ? encodeFill(p.flip ? mirrored(p.img) : p.img) : p.src
+    src: (p.flip || p.neg || p.st || p.lassoed || (p.nobg && p.imgCut)) ? encodeFill(p.flip ? mirrored(p.img) : p.img) : p.src
   };
   if (p.ai) op.ai = 1;
   op.ov = 1; /* v10: pasted OVER the wall — covers existing paint at placement */
@@ -2400,12 +2587,88 @@ function resetPlaceBar() {
   pbInvertRow.style.display = "none";
   pbToneRow.style.display = "none";
   pbHint.textContent = pbHintText;
+  pbLasso.style.display = ""; pbLasso.classList.remove("on");
+  pbUnlasso.style.display = "none";
 }
 document.getElementById("pb-cancel").addEventListener("click", () => {
   placing = null;
   resetPlaceBar();
   render();
 });
+
+/* ---------- Lasso on the place bar: keep just part of the picture ----------
+   Click Lasso, draw a loop round the bit you want; the picture is clipped to the
+   loop and trimmed to its box, staying exactly where it was on the wall. Lasso
+   again to trim further; Whole brings the full picture back. Works with Flip,
+   Invert, No background and Stencil (they all derive from img0, which is what
+   gets clipped). Place bakes it in like the other options (encodeFill keeps alpha). */
+const pbLasso = document.getElementById("pb-lasso");
+const pbUnlasso = document.getElementById("pb-unlasso");
+const lassoHint = "Lasso: draw a loop round the part of the picture you want to keep. Esc or Lasso again to stop.";
+function setPlaceLasso(on) {
+  const p = placing;
+  if (!p || p.gif) return;
+  if (on && p.bgBusy) { showBanner("Wait for the background removal to finish first"); return; }
+  p.lassoOn = on; p.lassoPts = null;
+  pbLasso.classList.toggle("on", on);
+  pbHint.textContent = on ? lassoHint : placeHint();
+  display.style.cursor = on ? "crosshair" : "";
+  render();
+}
+pbLasso.addEventListener("click", () => { if (placing) setPlaceLasso(!placing.lassoOn); });
+pbUnlasso.addEventListener("click", () => {
+  const p = placing;
+  if (!p || !p.lassoUndo) return;
+  const u = p.lassoUndo;
+  p.img0 = u.img0; p.imgCut = u.imgCut; p.x = u.x; p.y = u.y;
+  p.lassoUndo = null; p.lassoed = false;
+  p.imgNeg = p.imgCutNeg = null; p.stSrc = null;
+  pbUnlasso.style.display = "none";
+  placingRefresh();
+});
+function lassoClip(src, poly, bx, by, bw, bh) {
+  const c = document.createElement("canvas");
+  c.width = bw; c.height = bh;
+  const cx = c.getContext("2d");
+  cx.beginPath();
+  for (let i = 0; i < poly.length; i += 2) cx.lineTo(poly[i] - bx, poly[i + 1] - by);
+  cx.closePath();
+  cx.clip();
+  cx.drawImage(src, -bx, -by);
+  return c;
+}
+/* pts = the loop in wall coordinates */
+function finishPlaceLasso(pts) {
+  const p = placing;
+  if (!p || pts.length < 6) return false;
+  if (!p.img0) p.img0 = p.img;
+  const iw = p.img0.width, ih = p.img0.height;
+  const poly = [];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let i = 0; i < pts.length; i += 2) {
+    let [lx, ly] = placingLocal(pts[i], pts[i + 1]);
+    if (p.flip) lx = -lx;
+    const ix = lx / p.scale + iw / 2, iy = ly / p.scale + ih / 2;
+    poly.push(ix, iy);
+    x0 = Math.min(x0, ix); y0 = Math.min(y0, iy); x1 = Math.max(x1, ix); y1 = Math.max(y1, iy);
+  }
+  const bx = Math.max(0, Math.floor(x0)), by = Math.max(0, Math.floor(y0));
+  const bw = Math.min(iw, Math.ceil(x1)) - bx, bh = Math.min(ih, Math.ceil(y1)) - by;
+  if (bw < 4 || bh < 4) { showBanner("That loop missed the picture — draw it over the part you want"); return false; }
+  if (!p.lassoUndo) p.lassoUndo = { img0: p.img0, imgCut: p.imgCut, x: p.x, y: p.y };
+  p.img0 = lassoClip(p.img0, poly, bx, by, bw, bh);
+  if (p.imgCut) p.imgCut = lassoClip(p.imgCut, poly, bx, by, bw, bh);
+  p.imgNeg = p.imgCutNeg = null; p.stSrc = null;
+  p.lassoed = true;
+  /* keep the kept part where it was: move the centre to the crop box's centre */
+  let ox = (bx + bw / 2 - iw / 2) * p.scale, oy = (by + bh / 2 - ih / 2) * p.scale;
+  if (p.flip) ox = -ox;
+  const c = Math.cos(p.rot), s = Math.sin(p.rot);
+  p.x += ox * c - oy * s; p.y += ox * s + oy * c;
+  pbUnlasso.style.display = "";
+  placingRefresh();
+  return true;
+}
 
 /* ---------- GIF source: link or file → decode → sheet → normal placement flow ---------- */
 const gifBar = document.getElementById("gif-bar");
@@ -2638,6 +2901,7 @@ async function beginGif(buf) {
   pbUnderRow.style.display = "";
   pbFlipRow.style.display = "none"; /* sprite sheets aren't mirrored (yet) */
   pbNegRow.style.display = "none"; pbNobgRow.style.display = "none"; pbStRow.style.display = "none";
+  pbLasso.style.display = "none";
   closeGifBar();
   placeBar.style.display = "flex";
   startGifLoop();
@@ -3010,7 +3274,7 @@ async function cloneSelection() {
     const img = await loadImg(src);
     placing = { src, img, x: rx + rw / 2, y: ry + rh / 2, scale: rw / img.width, rot: 0, op: 1 };
     placing.cut = cloneCut(shape, rx, ry, rw, rh);
-    pbCutRow.style.display = "";
+    pbCutRow.style.display = ""; pbLasso.style.display = "none"; /* Clone already lassos; the cut mask is the whole copy */
     pbScale.value = Math.round(placing.scale * 100);
     pbRot.value = 0;
     pbOp.value = 100;
@@ -3194,7 +3458,7 @@ async function subjCut() {
     resetPlaceBar();
     placing = { src, img, x: rx + rw / 2, y: ry + rh / 2, scale: rw / img.width, rot: 0, op: 1 };
     placing.cut = cloneCut(shape, rx, ry, rw, rh);
-    pbCutRow.style.display = "";
+    pbCutRow.style.display = ""; pbLasso.style.display = "none"; /* Clone already lassos; the cut mask is the whole copy */
     pbScale.value = Math.round(placing.scale * 100);
     pbRot.value = 0;
     pbOp.value = 100;
@@ -3533,7 +3797,12 @@ function setTool(t) {
   if (t !== "clone") { closeSubj(); if (genShape === "subject") setShape("rect"); }
   else if (genShape === "subject") openSubjBar();
   document.getElementById("mode-row").style.display = (t === "gen") ? "" : "none";
-  document.getElementById("drip-row").style.display = (t === "brush") ? "" : "none";
+  document.getElementById("drip-row").style.display = (t === "brush" || t === "text") ? "" : "none";
+  if (t === "brush" || t === "text") {
+    /* one Runniness slider, two memories: the brush's and the text's */
+    const v = Math.round((t === "text" ? textDrip : dripAmt) * 100);
+    dripEl.value = v; document.getElementById("drip-val").textContent = v;
+  }
   /* erasers always rub at full strength — no opacity to set */
   document.getElementById("op-row").style.display = isEraser(t) ? "none" : "";
 }
@@ -3607,7 +3876,10 @@ const sizeEl = document.getElementById("size"), opEl = document.getElementById("
 sizeEl.addEventListener("input", () => { size = +sizeEl.value; document.getElementById("size-val").textContent = size; styleTextBox(); });
 opEl.addEventListener("input", () => { opacity = +opEl.value / 100; document.getElementById("op-val").textContent = opEl.value; styleTextBox(); });
 const dripEl = document.getElementById("drip");
-dripEl.addEventListener("input", () => { dripAmt = +dripEl.value / 100; document.getElementById("drip-val").textContent = dripEl.value; });
+dripEl.addEventListener("input", () => {
+  if (tool === "text") textDrip = +dripEl.value / 100; else dripAmt = +dripEl.value / 100;
+  document.getElementById("drip-val").textContent = dripEl.value;
+});
 const flowEl = document.getElementById("flow");
 flowEl.addEventListener("input", () => { airFlow = +flowEl.value / 100; document.getElementById("flow-val").textContent = flowEl.value; });
 
@@ -4078,6 +4350,10 @@ window.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
   if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (placing && !placing.gif && pbLasso.style.display !== "none") {
+    if (k === "l") { setPlaceLasso(!placing.lassoOn); return; }
+    if (e.key === "Escape" && placing.lassoOn) { setPlaceLasso(false); return; }
+  }
   if (k === "p") setTool("brush");
   else if (k === "a") setTool("air");
   else if (k === "s") setTool("smudge");
