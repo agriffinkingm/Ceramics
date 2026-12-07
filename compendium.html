@@ -64,6 +64,8 @@
   }
   #caption.on { opacity: 1; }
   #caption .fate { color: var(--concrete); }
+  #caption .ttl { display: block; font-size: 26px; font-style: normal; margin-bottom: 2px; }
+  .cell .ttl { display: block; font-style: normal; color: var(--bone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* the news story that was the wall's backdrop — its title, in effect */
   #caption .head {
     display: block; margin-top: 3px; max-width: min(62vw, 46em);
@@ -266,7 +268,9 @@ function fate(e) {
   const marks = isFinal
     ? "buffed at " + e.n + " marks"
     : e.n + " marks";
-  return date + " · <span class=\"fate\">" + marks + "</span>";
+  /* a wall saved by hand with a title wears it above the date */
+  const ttl = e.title ? "<span class=\"ttl\">" + esc(e.title) + "</span>" : "";
+  return ttl + date + " · <span class=\"fate\">" + marks + "</span>";
 }
 
 async function srcFor(e) {
@@ -555,7 +559,7 @@ async function load() {
     const v = ch.val();
     if (v.hidden) return; /* curated out — stays in the database, off the wall of fame */
     if (/-(100|1000)$/.test(ch.key)) return; /* the 100- and 1000-mark saves were retired — off the wall of fame, still in the database */
-    entries.push({ key: ch.key, t: v.t || 0, n: v.n || 0, thumb: v.thumb || "", head: v.head || "", url: v.url || "" });
+    entries.push({ key: ch.key, t: v.t || 0, n: v.n || 0, thumb: v.thumb || "", head: v.head || "", url: v.url || "", title: v.title || "" });
   });
   entries.sort((a, b) => a.t - b.t);
   getFull = async (k) => {

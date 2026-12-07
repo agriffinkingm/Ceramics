@@ -415,6 +415,24 @@
   .grip.moving { cursor: grabbing; }
 
   /* ---------- right-click menu (paste a copied image) ---------- */
+  #save-menu {
+    position: fixed; display: none; z-index: 40; width: 230px;
+    background: var(--panel); border: 1px solid var(--panel-border);
+    box-shadow: 0 6px 22px rgba(0,0,0,.55); padding: 6px;
+  }
+  #save-menu input {
+    width: 100%; box-sizing: border-box; margin-bottom: 4px;
+    background: var(--panel-light); border: 1px solid var(--panel-border);
+    color: var(--panel-text); font: inherit; font-size: 12px; padding: 7px 8px; border-radius: 2px; outline: none;
+  }
+  #save-menu input:focus { border-color: var(--hilite); }
+  #save-menu button {
+    display: block; width: 100%; text-align: left; white-space: nowrap;
+    background: transparent; border: 0; color: #fff; font: inherit; font-size: 12px;
+    padding: 7px 10px; cursor: pointer;
+  }
+  #save-menu button:hover { background: #2b6cb0; }
+  #save-menu button:disabled { opacity: .5; cursor: wait; }
   #ctx-menu {
     position: fixed; display: none; z-index: 40;
     background: var(--panel); border: 1px solid var(--panel-border);
@@ -650,7 +668,7 @@
   <div class="tb-section" id="actions-row">
     <button id="undo" disabled title="Undo your last mark (Z)">↩ Undo</button>
     <button id="redo" disabled title="Put back the mark you just undid (⇧Z)">↪ Redo</button>
-    <button id="save" title="Download the wall as a PNG">💾 Save</button>
+    <button id="save" title="Save the wall — into the compendium with a title, or download it as a PNG">💾 Save</button>
     <button id="flatten" title="Hold to merge every layer into a new background for everyone — the marks stop being undoable, and only the Background Eraser can touch them until 3:33"><i class="fill"></i><span>🧱 Flatten</span></button>
     <button id="freshnews" title="Hold to wipe the wall and swap in a different recent news photo for everyone (from the last few days' picks)"><i class="fill"></i><span>🗞 Fresh news</span></button>
     <button id="detonate" title="Hold to wipe the whole wall for everyone — marks, flattened background and today's news photo; bare concrete until 3:33"><i class="fill"></i><span>💣 Detonate</span></button>
@@ -730,6 +748,11 @@
   <button id="gen-cancel">✕</button>
 </div>
 
+<div id="save-menu">
+  <input type="text" id="save-title" maxlength="80" placeholder="title it (optional)…" autocomplete="off">
+  <button type="button" id="save-comp" title="Put the wall as it is right now into the compendium, under this title (Enter)">📸 Save to compendium</button>
+  <button type="button" id="save-png" title="Download the wall as a PNG (just for you)">⬇ Download PNG</button>
+</div>
 <div id="ctx-menu"><button id="ctx-paste">📋 Paste image</button></div>
 <div id="banner"></div>
 <div id="boom"></div>
@@ -757,7 +780,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07f";
+const BUILD = "2026-12-07g";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -4144,8 +4167,43 @@ toolEls.forEach(el => el.addEventListener("click", () => {
   if (el.dataset.tool === "gif") openGifBar();
 }));
 
-/* save: download the whole wall (all three layers over the concrete) as a PNG */
-document.getElementById("save").addEventListener("click", () => {
+/* Save: a little menu — title it and put it in the compendium, or download a PNG */
+const saveMenu = document.getElementById("save-menu"), saveTitle = document.getElementById("save-title");
+const saveComp = document.getElementById("save-comp");
+function closeSaveMenu() { saveMenu.style.display = "none"; }
+document.getElementById("save").addEventListener("click", (e) => {
+  if (saveMenu.style.display === "block") { closeSaveMenu(); return; }
+  const r = e.currentTarget.getBoundingClientRect();
+  saveMenu.style.display = "block";
+  const mw = saveMenu.offsetWidth, mh = saveMenu.offsetHeight;
+  /* beside the toolbox if there's room, else under the button */
+  let x = Math.max(r.right, tbEl.getBoundingClientRect().right) + 8, y = r.top;
+  if (x + mw > window.innerWidth - 6) { x = Math.max(6, Math.min(r.left, window.innerWidth - mw - 6)); y = r.bottom + 6; }
+  if (y + mh > window.innerHeight - 6) y = Math.max(6, r.top - mh - 6);
+  saveMenu.style.left = x + "px"; saveMenu.style.top = y + "px";
+  saveComp.disabled = !fbArchive;
+  saveComp.title = fbArchive ? "Put the wall as it is right now into the compendium, under this title (Enter)" : "the compendium isn't reachable right now";
+  saveTitle.focus();
+});
+window.addEventListener("pointerdown", (e) => {
+  if (saveMenu.style.display === "block" && !saveMenu.contains(e.target) && e.target.id !== "save" && !e.target.closest("#save")) closeSaveMenu();
+}, true);
+saveTitle.addEventListener("keydown", (e) => {
+  e.stopPropagation(); /* typing a title mustn't switch tools */
+  if (e.key === "Enter") saveComp.click();
+  else if (e.key === "Escape") closeSaveMenu();
+});
+saveComp.addEventListener("click", async () => {
+  if (!fbArchive) { showBanner("the compendium isn't reachable right now"); return; }
+  const title = saveTitle.value.trim().slice(0, 80);
+  saveComp.disabled = true;
+  const ok = await captureWall("m" + Date.now(), title);
+  saveComp.disabled = false;
+  if (ok) { saveTitle.value = ""; closeSaveMenu(); }
+});
+document.getElementById("save-png").addEventListener("click", () => { closeSaveMenu(); downloadWall(); });
+/* download the whole wall (all three layers over the concrete) as a PNG */
+function downloadWall() {
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
   const cx = c.getContext("2d");
@@ -4167,7 +4225,7 @@ document.getElementById("save").addEventListener("click", () => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }, "image/png");
-});
+}
 
 const fgEl = document.getElementById("fg"), bgEl = document.getElementById("bg");
 const fgMini = document.getElementById("fg-mini");
@@ -4389,10 +4447,13 @@ function snapshotJpeg(w, h, q) {
   cx.save(); cx.scale(w / W, h / H); drawGifs(cx, false, now); cx.restore();
   return c.toDataURL("image/jpeg", q);
 }
-async function captureWall(tag) {
-  if (!fbArchive) return;
+/* tag: a milestone number, "final", or "m<time>" for a wall saved by hand from the
+   Save menu (title = what they called it; the compendium shows it above the date) */
+async function captureWall(tag, title) {
+  if (!fbArchive) return false;
+  const manual = typeof tag === "string" && tag[0] === "m";
   if (tag !== "final") {
-    if (capBusy) return;
+    if (capBusy) { if (manual) showBanner("the wall is being saved already — try again in a second"); return false; }
     capBusy = true;
   }
   try {
@@ -4406,9 +4467,10 @@ async function captureWall(tag) {
        walls/main/flicks/<tag> until the wall is wiped. Without it the same milestone
        was flicked again every time the count re-crossed it (undo at 100, then another
        mark) and by every open tab that disagreed about the wall's first mark. */
-    if (tag !== "final" && fbClaim && !(await fbClaim(tag, t))) return;
+    if (!manual && tag !== "final" && fbClaim && !(await fbClaim(tag, t))) return false;
     /* the news story behind this wall — the compendium shows it as the wall's title */
     const idx = { t, n, thumb };
+    if (title) idx.title = title;
     if (bgMeta && bgMeta.headline) { idx.head = String(bgMeta.headline).slice(0, 200); if (bgMeta.url) idx.url = bgMeta.url; }
     const full = { t, n, w: 1728, h: 972, img };
     let saved = false;
@@ -4418,11 +4480,14 @@ async function captureWall(tag) {
       catch (err) { saved = false; }
     }
     if (!saved) await fbArchive(era + "-" + tag, full, idx);
-    showBanner(tag === "final"
+    showBanner(manual ? "📸 saved to the compendium" + (title ? " as “" + title + "”" : "")
+      : tag === "final"
       ? "📸 final flick — this wall made the compendium"
       : "📸 " + tag + " marks — flicked into the compendium");
+    return true;
   } catch (err) {
     showBanner("compendium flick failed (" + err.message + ")");
+    return false;
   } finally {
     if (tag !== "final") capBusy = false;
   }
