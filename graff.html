@@ -298,6 +298,7 @@
   }
   #pb-cancel { background: var(--panel-light); border-color: var(--panel-border); }
   #pb-place:disabled { opacity: .5; cursor: wait; }
+  #pb-gdel { background: #5a1f1f; border: 1px solid #7a2a2a; color: #fff; padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px; }
   #pb-route, #pb-unroute { background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text); padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px; }
   #pb-route.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
   #pb-lasso, #pb-unlasso {
@@ -706,6 +707,7 @@
   <button id="pb-unlasso" style="display:none" title="Bring back the whole picture">↺ Whole</button>
   <button id="pb-reroll" style="display:none" title="Generate a different version">🎲 Re-roll</button>
   <button id="pb-place">Place</button>
+  <button id="pb-gdel" style="display:none" title="Take this GIF / video off the wall">🗑 Remove</button>
   <button id="pb-cancel">✕</button>
   <span id="pb-hint">Drag to move · drag a corner to resize · drag just outside a corner to rotate (⇧ snaps to 15°). Once placed it becomes part of the wall.</span>
 </div>
@@ -780,7 +782,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07h";
+const BUILD = "2026-12-07i";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1356,7 +1358,87 @@ function makeGifInst(o, img) {
   mask.width = cmp.width = o.fw; mask.height = cmp.height = o.fh;
   const maskCtx = mask.getContext("2d");
   maskCtx.fillStyle = "#fff"; maskCtx.fillRect(0, 0, o.fw, o.fh);
-  return { o, img, mask, maskCtx, cmp, cmpCtx: cmp.getContext("2d"), idx: -1, t0: performance.now() };
+  return { o, o0: o, img, mask, maskCtx, cmp, cmpCtx: cmp.getContext("2d"), idx: -1, t0: performance.now() };
+}
+/* ---------- editing a placed GIF / video ----------
+   GIFs live on their own layer, so a placed one can be picked up again (▶ tool,
+   click it): move, size, turn, flip, opacity, behind paint, its route — or remove it.
+   The log stays append-only: an edit is a new op { t:"gm", k: key of the original
+   "g" op, x,y,w,h,rot,op, under?, fl?, rt?, del? } that rewrites the instance on
+   replay. Later edits win; undo drops an edit and the wall rebuilds to the one
+   before. Eraser masks are in the GIF's own frame, so they move with it. */
+function sameGif(a, b) {
+  if (a === b) return true;
+  if (!a || !b || a.x !== b.x || a.y !== b.y || a.w !== b.w || a.h !== b.h || a.fw !== b.fw || a.n !== b.n) return false;
+  if (((a.rt && a.rt.ts) || 0) !== ((b.rt && b.rt.ts) || 0)) return false;
+  return a.sheet.length === b.sheet.length && a.sheet === b.sheet;
+}
+function gifKeyOf(inst) {
+  for (const [k, v] of opsByKey) if (v && v.t === "g" && sameGif(inst.o0, v)) return k;
+  return null;
+}
+function applyGifEdit(e) {
+  const tgt = opsByKey.get(e.k);
+  const inst = tgt && gifOps.find(i => sameGif(i.o0, tgt));
+  if (!inst) return;
+  if (e.del) { gifOps.splice(gifOps.indexOf(inst), 1); return; }
+  const n = Object.assign({}, inst.o0, { x: e.x, y: e.y, w: e.w, h: e.h, rot: e.rot, op: e.op });
+  delete n.under; delete n.fl; delete n.rt;
+  if (e.under) n.under = 1;
+  if (e.fl) n.fl = 1;
+  if (e.rt) n.rt = e.rt;
+  inst.o = n;
+}
+/* the GIF under a wall point, top-most first (where it is right now, or its route's start) */
+function gifAt(x, y) {
+  const now = Date.now(), pad = 6 / cam.s;
+  const inBox = (o, px, py, a) => {
+    const dx = x - px, dy = y - py, c = Math.cos(-a), s = Math.sin(-a);
+    const lx = dx * c - dy * s, ly = dx * s + dy * c;
+    return Math.abs(lx) <= o.w / 2 + pad && Math.abs(ly) <= o.h / 2 + pad;
+  };
+  for (let j = gifOps.length - 1; j >= 0; j--) {
+    const o = gifOps[j].o;
+    const [px, py, pa] = gifPose(o, now);
+    if (inBox(o, px, py, (o.rot || 0) + pa)) return gifOps[j];
+    if (o.rt && inBox(o, o.x, o.y, o.rot || 0)) return gifOps[j];
+  }
+  return null;
+}
+function beginGifEdit(inst) {
+  const k = gifKeyOf(inst);
+  if (!k) { showBanner("that one isn't saved to the wall yet — try again in a second"); return false; }
+  const o = inst.o;
+  closeGifBar();
+  placing = {
+    gif: true, edit: k, inst, sheet: o.sheet, img: inst.img,
+    meta: { fw: o.fw, fh: o.fh, n: o.n, cols: o.cols, d: o.d, ow: o.ow, oh: o.oh },
+    x: o.x, y: o.y, scale: o.w / o.fw, rot: o.rot || 0, op: o.op == null ? 1 : o.op,
+    flip: !!o.fl, t0: inst.t0, idx: -1
+  };
+  resetPlaceBar();
+  inst.editing = true; /* after the reset, which clears editing flags */
+  pbScale.value = Math.round(placing.scale * 100);
+  pbRot.value = Math.round(placing.rot * 180 / Math.PI);
+  pbOp.value = Math.round(placing.op * 100);
+  pbUnder.checked = !!o.under;
+  pbFlip.checked = !!o.fl;
+  pbUnderRow.style.display = "";
+  pbNegRow.style.display = "none"; pbStRow.style.display = "none"; pbNobgRow.style.display = "none";
+  pbLasso.style.display = "none";
+  pbRoute.style.display = "";
+  if (o.rt) {
+    placing.route = { p: o.rt.p, ts: Date.now() };
+    pbSp.value = o.rt.sp || 300; pbBf.checked = !!o.rt.bf; pbTurn.checked = !!o.rt.turn;
+    showRouteRows();
+  }
+  pbPlace.textContent = "✓ Done";
+  pbGdel.style.display = "";
+  pbHint.textContent = "Editing — drag to move, corners to size and turn, redraw or drop the route. ✓ Done to keep it.";
+  placeBar.style.display = "flex";
+  startGifLoop();
+  render();
+  return true;
 }
 function gifCompose(inst, i) {
   const o = inst.o, c = inst.cmpCtx;
@@ -1372,6 +1454,7 @@ function drawGifs(ctx, under, now, only) {
     const o = inst.o;
     if (!!o.under !== under) continue;
     if (only && !only(inst)) continue;
+    if (inst.editing) continue; /* its editable copy is drawn instead (placing preview) */
     const i = gifFrame(o, now, inst.t0);
     if (i !== inst.idx) gifCompose(inst, i);
     const [px, py, pa] = gifPose(o, Date.now());
@@ -1727,6 +1810,7 @@ async function replayBgErase() {
   }
 }
 async function applyOp(o) {
+  if (o.t === "gm") { applyGifEdit(o); if (!batch) render(); return; } /* an edit isn't a new mark */
   if (o.t === "f") { floodFill(paintCtx, o.x, o.y, o.c); }
   else if (o.t === "t") {
     /* o.f = graffiti font family (Graff Text tool); o.rot = radians around the anchor */
@@ -2036,7 +2120,11 @@ display.addEventListener("pointerdown", (e) => {
   }
   if (tool === "text") { beginText(e.clientX, e.clientY, x, y, true); return; }
   if (tool === "image") { fileInput.click(); return; }
-  if (tool === "gif") { openGifBar(); return; }
+  if (tool === "gif") {
+    const hit = gifAt(x, y);
+    if (hit && beginGifEdit(hit)) return;
+    openGifBar(); return;
+  }
   if (tool === "picker") { pickColor(x, y); return; }
   if (tool === "clone" && genShape === "subject") {
     subjectClick(e.clientX, e.clientY, e.altKey ? "sub" : e.shiftKey ? "add" : subjMode);
@@ -2562,6 +2650,7 @@ function beginText(cx, cy, wx, wy, graff) {
 const fileInput = document.getElementById("img-file");
 const placeBar = document.getElementById("place-bar");
 const pbPlace = document.getElementById("pb-place");
+const pbGdel = document.getElementById("pb-gdel");
 const pbScale = document.getElementById("pb-scale");
 const pbRot = document.getElementById("pb-rot");
 const pbOp = document.getElementById("pb-op");
@@ -2735,6 +2824,17 @@ document.getElementById("pb-place").addEventListener("click", () => {
       if (pbBf.checked) op.rt.bf = 1;
       if (pbTurn.checked) op.rt.turn = 1;
     }
+    if (p.edit) {
+      /* an edit: only where / how it sits, pointing at the original op */
+      const e = { t: "gm", k: p.edit, x: op.x, y: op.y, w: op.w, h: op.h, rot: op.rot, op: op.op };
+      if (op.under) e.under = 1;
+      if (op.fl) e.fl = 1;
+      if (op.rt) e.rt = op.rt;
+      placing = null;
+      resetPlaceBar();
+      enqueue(e); publish(e);
+      return;
+    }
     placing = null;
     resetPlaceBar();
     enqueue(op); publish(op);
@@ -2781,6 +2881,9 @@ function resetPlaceBar() {
   pbToneRow.style.display = "none";
   pbHint.textContent = pbHintText;
   pbPlace.disabled = false;
+  pbPlace.textContent = "Place";
+  pbGdel.style.display = "none";
+  for (const i of gifOps) i.editing = false;
   pbRoute.style.display = "none"; pbRoute.classList.remove("on");
   pbUnroute.style.display = pbSpRow.style.display = pbBfRow.style.display = pbTurnRow.style.display = "none";
   pbLasso.style.display = ""; pbLasso.classList.remove("on");
@@ -2790,6 +2893,14 @@ document.getElementById("pb-cancel").addEventListener("click", () => {
   placing = null;
   resetPlaceBar();
   render();
+});
+pbGdel.addEventListener("click", () => {
+  const p = placing;
+  if (!p || !p.edit) return;
+  const e = { t: "gm", k: p.edit, del: 1 };
+  placing = null;
+  resetPlaceBar();
+  enqueue(e); publish(e);
 });
 
 /* ---------- Lasso on the place bar: keep just part of the picture ----------
