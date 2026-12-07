@@ -393,7 +393,7 @@ function arm() {
    picks up where that wall left off, and whatever is on the live wall now is cleared.
    Two clicks: the first arms it, the second does it. */
 const reviveBtn = document.getElementById("revive");
-const MILESTONES = [100, 222, 333, 444, 500, 555, 666, 777, 888, 999, 1000];
+const MILESTONES = [222, 333, 444, 500, 555, 666, 777, 888, 999];
 let revive = null;             /* (entry, fullImg) => Promise — set once the archive is reachable */
 let armed = false, armTimer = null;
 function disarm() {
@@ -498,7 +498,7 @@ window.addEventListener("keydown", (e) => {
 
 function emptyRoom() {
   cardMsg.innerHTML = "Nothing has survived yet. Walls enter the compendium at " +
-    "100 marks — <a href=\"graff.html\">go make one live that long</a>.";
+    "222 marks — <a href=\"graff.html\">go make one live that long</a>.";
 }
 function darkRoom(err) {
   cardMsg.textContent = "Couldn't reach the archive (" + err + "). Refresh to try again.";
@@ -525,6 +525,7 @@ async function load() {
   snap.forEach((ch) => {
     const v = ch.val();
     if (v.hidden) return; /* curated out — stays in the database, off the wall of fame */
+    if (/-(100|1000)$/.test(ch.key)) return; /* the 100- and 1000-mark saves were retired — off the wall of fame, still in the database */
     entries.push({ key: ch.key, t: v.t || 0, n: v.n || 0, thumb: v.thumb || "", head: v.head || "", url: v.url || "" });
   });
   entries.sort((a, b) => a.t - b.t);
