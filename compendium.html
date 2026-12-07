@@ -312,7 +312,7 @@ function routeAt(rt, ms) {
     c = { cum, len: cum[cum.length - 1] };
     routeCache.set(rt, c);
   }
-  if (!(c.len > 0) || p.length < 4) return [p[0] || 0, p[1] || 0, 0];
+  if (!(c.len > 0) || p.length < 4) return [p[0] || 0, p[1] || 0, 0, 0];
   let d = Math.max(0, (ms - (rt.ts || 0)) / 1000 * (rt.sp || 200)), back = false;
   if (rt.bf) { d %= 2 * c.len; if (d > c.len) { d = 2 * c.len - d; back = true; } }
   else d %= c.len;
@@ -322,7 +322,7 @@ function routeAt(rt, ms) {
   const x0 = p[lo * 2], y0 = p[lo * 2 + 1], x1 = p[hi * 2], y1 = p[hi * 2 + 1];
   let a = Math.atan2(y1 - y0, x1 - x0);
   if (back) a += Math.PI;
-  return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, a];
+  return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, a, d / c.len];
 }
 /* one full trip along a route, in ms (there and back for back-and-forth) */
 function routeLoopMs(rt) {
@@ -366,9 +366,13 @@ async function playGifs(li, g) {
       if (!!m.under !== under) continue;
       ctx.save();
       ctx.scale(cv.width / W, cv.height / H);
-      let x = m.x, y = m.y, a = 0;
-      if (q.rt) { const r = routeAt(q.rt, Date.now()); x += r[0]; y += r[1]; if (q.rt.turn) a = r[2]; }
+      let x = m.x, y = m.y, a = 0, k = 1;
+      if (q.rt) {
+        const r = routeAt(q.rt, Date.now()); x += r[0]; y += r[1]; if (q.rt.turn) a = r[2];
+        if (q.rt.es && q.rt.es !== 1) k = 1 + (q.rt.es - 1) * r[3]; /* size along the route */
+      }
       ctx.translate(x, y); ctx.rotate((m.rot || 0) + a);
+      if (k !== 1) ctx.scale(k, k);
       if (m.fl) ctx.scale(-1, 1);
       ctx.globalAlpha = m.op == null ? 1 : m.op;
       ctx.drawImage(q.cmp, -m.w / 2, -m.h / 2, m.w, m.h);

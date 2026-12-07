@@ -701,6 +701,7 @@
   <button id="pb-route" style="display:none" title="Instead of standing still, it travels: drag a path on the wall and the GIF / video moves along it, over and over">〰 Route</button>
   <label id="pb-sp-row" style="display:none" title="How fast it travels along the route">Speed <input type="range" id="pb-sp" min="20" max="1500" value="300"></label>
   <label id="pb-bf-row" style="display:none" title="Go to the end and come back, instead of jumping back to the start"><input type="checkbox" id="pb-bf"> Back &amp; forth</label>
+  <label id="pb-es-row" style="display:none" title="How big it is by the end of the route — under 100 and it runs off into the distance, over 100 and it comes at you">End size <input type="range" id="pb-es" min="5" max="300" value="100"> <span id="pb-es-val">100%</span></label>
   <label id="pb-turn-row" style="display:none" title="Point it the way it's going (like a car on a road)"><input type="checkbox" id="pb-turn"> Turn with route</label>
   <button id="pb-unroute" style="display:none" title="Drop the route — it stands still again">✕ Route</button>
   <button id="pb-lasso" title="Draw a loop round the part of the picture you want — the rest is dropped (L)">⌒ Lasso</button>
@@ -782,7 +783,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07i";
+const BUILD = "2026-12-07j";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1392,16 +1393,16 @@ function applyGifEdit(e) {
 /* the GIF under a wall point, top-most first (where it is right now, or its route's start) */
 function gifAt(x, y) {
   const now = Date.now(), pad = 6 / cam.s;
-  const inBox = (o, px, py, a) => {
+  const inBox = (o, px, py, a, k) => {
     const dx = x - px, dy = y - py, c = Math.cos(-a), s = Math.sin(-a);
     const lx = dx * c - dy * s, ly = dx * s + dy * c;
-    return Math.abs(lx) <= o.w / 2 + pad && Math.abs(ly) <= o.h / 2 + pad;
+    return Math.abs(lx) <= o.w * k / 2 + pad && Math.abs(ly) <= o.h * k / 2 + pad;
   };
   for (let j = gifOps.length - 1; j >= 0; j--) {
     const o = gifOps[j].o;
-    const [px, py, pa] = gifPose(o, now);
-    if (inBox(o, px, py, (o.rot || 0) + pa)) return gifOps[j];
-    if (o.rt && inBox(o, o.x, o.y, o.rot || 0)) return gifOps[j];
+    const [px, py, pa, pk] = gifPose(o, now);
+    if (inBox(o, px, py, (o.rot || 0) + pa, pk)) return gifOps[j];
+    if (o.rt && inBox(o, o.x, o.y, o.rot || 0, 1)) return gifOps[j];
   }
   return null;
 }
@@ -1430,6 +1431,7 @@ function beginGifEdit(inst) {
   if (o.rt) {
     placing.route = { p: o.rt.p, ts: Date.now() };
     pbSp.value = o.rt.sp || 300; pbBf.checked = !!o.rt.bf; pbTurn.checked = !!o.rt.turn;
+    setEs(Math.round((o.rt.es || 1) * 100));
     showRouteRows();
   }
   pbPlace.textContent = "✓ Done";
@@ -1457,10 +1459,11 @@ function drawGifs(ctx, under, now, only) {
     if (inst.editing) continue; /* its editable copy is drawn instead (placing preview) */
     const i = gifFrame(o, now, inst.t0);
     if (i !== inst.idx) gifCompose(inst, i);
-    const [px, py, pa] = gifPose(o, Date.now());
+    const [px, py, pa, pk] = gifPose(o, Date.now());
     ctx.save();
     ctx.translate(px, py);
     ctx.rotate((o.rot || 0) + pa);
+    if (pk !== 1) ctx.scale(pk, pk);
     if (o.fl) ctx.scale(-1, 1);
     ctx.globalAlpha = o.op == null ? 1 : o.op;
     ctx.drawImage(inst.cmp, -o.w / 2, -o.h / 2, o.w, o.h);
@@ -1518,7 +1521,7 @@ function routeAt(rt, ms) {
     c = { cum, len: cum[cum.length - 1] };
     routeCache.set(rt, c);
   }
-  if (!(c.len > 0) || p.length < 4) return [p[0] || 0, p[1] || 0, 0];
+  if (!(c.len > 0) || p.length < 4) return [p[0] || 0, p[1] || 0, 0, 0];
   let d = Math.max(0, (ms - (rt.ts || 0)) / 1000 * (rt.sp || 200)), back = false;
   if (rt.bf) { d %= 2 * c.len; if (d > c.len) { d = 2 * c.len - d; back = true; } }
   else d %= c.len;
@@ -1528,13 +1531,15 @@ function routeAt(rt, ms) {
   const x0 = p[lo * 2], y0 = p[lo * 2 + 1], x1 = p[hi * 2], y1 = p[hi * 2 + 1];
   let a = Math.atan2(y1 - y0, x1 - x0);
   if (back) a += Math.PI;
-  return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, a];
+  return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, a, d / c.len];
 }
-/* where a (possibly travelling) GIF op sits right now: [x, y, extra rotation] */
+/* size along the route: rt.es = size at the end (1 = same all the way), f = 0…1 along */
+function routeScale(rt, f) { return rt.es && rt.es !== 1 ? 1 + (rt.es - 1) * f : 1; }
+/* where a (possibly travelling) GIF op sits right now: [x, y, extra rotation, size factor] */
 function gifPose(o, ms) {
-  if (!o.rt) return [o.x, o.y, 0];
-  const [dx, dy, a] = routeAt(o.rt, ms);
-  return [o.x + dx, o.y + dy, o.rt.turn ? a : 0];
+  if (!o.rt) return [o.x, o.y, 0, 1];
+  const [dx, dy, a, f] = routeAt(o.rt, ms);
+  return [o.x + dx, o.y + dy, o.rt.turn ? a : 0, routeScale(o.rt, f)];
 }
 
 /* ---------- GIF decoder → sprite sheet (runs only on the uploader's machine) ---------- */
@@ -2746,11 +2751,13 @@ function drawPlacing(ctx) {
     ctx.setLineDash([10 / cam.s, 8 / cam.s]); ctx.strokeStyle = "#4a90d9"; ctx.stroke();
     ctx.restore();
     if (p.route) {
-      const rt = { p: p.route.p, sp: +pbSp.value, ts: p.route.ts, bf: pbBf.checked, turn: pbTurn.checked };
-      const [dx, dy, a] = routeAt(rt, Date.now());
+      const rt = { p: p.route.p, sp: +pbSp.value, ts: p.route.ts, bf: pbBf.checked, turn: pbTurn.checked, es: +pbEs.value / 100 };
+      const [dx, dy, a, f] = routeAt(rt, Date.now());
+      const k = routeScale(rt, f);
       ctx.save();
       ctx.translate(p.x + dx, p.y + dy);
       ctx.rotate(p.rot + (rt.turn ? a : 0));
+      if (k !== 1) ctx.scale(k, k);
       if (p.flip) ctx.scale(-1, 1);
       ctx.globalAlpha = p.op * 0.7;
       sheetFrame(ctx, p.img, p.meta, p.idx < 0 ? 0 : p.idx, -w / 2, -h / 2, w, h);
@@ -2823,6 +2830,7 @@ document.getElementById("pb-place").addEventListener("click", () => {
       op.rt = { p: p.route.p, sp: +pbSp.value, ts: Date.now() };
       if (pbBf.checked) op.rt.bf = 1;
       if (pbTurn.checked) op.rt.turn = 1;
+      if (+pbEs.value !== 100) op.rt.es = +pbEs.value / 100;
     }
     if (p.edit) {
       /* an edit: only where / how it sits, pointing at the original op */
@@ -2885,7 +2893,8 @@ function resetPlaceBar() {
   pbGdel.style.display = "none";
   for (const i of gifOps) i.editing = false;
   pbRoute.style.display = "none"; pbRoute.classList.remove("on");
-  pbUnroute.style.display = pbSpRow.style.display = pbBfRow.style.display = pbTurnRow.style.display = "none";
+  pbUnroute.style.display = pbSpRow.style.display = pbBfRow.style.display = pbTurnRow.style.display = pbEsRow.style.display = "none";
+  setEs(100);
   pbLasso.style.display = ""; pbLasso.classList.remove("on");
   pbUnlasso.style.display = "none";
 }
@@ -2981,6 +2990,9 @@ function finishPlaceLasso(pts) {
 const pbRoute = document.getElementById("pb-route"), pbUnroute = document.getElementById("pb-unroute");
 const pbSp = document.getElementById("pb-sp"), pbBf = document.getElementById("pb-bf"), pbTurn = document.getElementById("pb-turn");
 const pbSpRow = document.getElementById("pb-sp-row"), pbBfRow = document.getElementById("pb-bf-row"), pbTurnRow = document.getElementById("pb-turn-row");
+const pbEs = document.getElementById("pb-es"), pbEsRow = document.getElementById("pb-es-row"), pbEsVal = document.getElementById("pb-es-val");
+pbEs.addEventListener("input", () => { pbEsVal.textContent = pbEs.value + "%"; render(); });
+function setEs(v) { pbEs.value = v; pbEsVal.textContent = v + "%"; }
 const routeHint = "Route: drag the path you want it to travel. It starts where you start dragging. Esc stops.";
 function setRouteMode(on) {
   const p = placing;
@@ -2993,7 +3005,7 @@ function setRouteMode(on) {
 }
 function showRouteRows() {
   const has = !!(placing && placing.route);
-  pbUnroute.style.display = pbSpRow.style.display = pbBfRow.style.display = pbTurnRow.style.display = has ? "" : "none";
+  pbUnroute.style.display = pbSpRow.style.display = pbBfRow.style.display = pbTurnRow.style.display = pbEsRow.style.display = has ? "" : "none";
 }
 pbRoute.addEventListener("click", () => { if (placing) setRouteMode(!placing.routeOn); });
 pbUnroute.addEventListener("click", () => { if (!placing) return; placing.route = null; showRouteRows(); setRouteMode(false); });
@@ -4541,7 +4553,7 @@ function snapshotGifs(w, h) {
       sheet: o.sheet, fw: o.fw, fh: o.fh, n: o.n, cols: o.cols, d: o.d || [100] };
     if (o.under) r.under = 1;
     if (o.fl) r.fl = 1;
-    if (o.rt) r.rt = { p: o.rt.p, sp: o.rt.sp, ts: o.rt.ts, bf: o.rt.bf || 0, turn: o.rt.turn || 0 };
+    if (o.rt) r.rt = { p: o.rt.p, sp: o.rt.sp, ts: o.rt.ts, bf: o.rt.bf || 0, turn: o.rt.turn || 0, es: o.rt.es || 1 };
     /* rubbed with the GIF Eraser? then its mask goes along */
     const a = inst.maskCtx.getImageData(0, 0, o.fw, o.fh).data;
     for (let i = 3; i < a.length; i += 4) if (a[i] < 255) { r.mask = inst.mask.toDataURL("image/png"); break; }
