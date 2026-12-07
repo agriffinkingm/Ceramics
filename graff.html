@@ -86,6 +86,9 @@
     padding: 6px;
     background: var(--panel-dark);
   }
+  /* the Hand is only on touch screens (on a computer, space-drag pans) */
+  .tool.touch-only { display: none; }
+  @media (hover: none) and (pointer: coarse) { .tool.touch-only { display: flex; } }
   .tool {
     aspect-ratio: 1;
     display: flex; align-items: center; justify-content: center;
@@ -540,8 +543,8 @@
     <div class="tool active" data-tool="brush" title="Brush — Paint (P) lays colour, Smudge (S) drags what's already there; tap again to flip between them; both use the same tips. Runniness above 0 makes the paint drip (W) · hold ⇧ for a straight line, ⇧+Ctrl keeps it dead level or upright">
       <svg viewBox="0 0 24 24"><path d="M20 4c-4 1-8 5-10 9l2 2c4-2 8-6 9-10l-1-1z"/><path d="M9 14c-3 0-4 2-4 5 3 0 5-1 5-4"/></svg>
     </div>
-    <div class="tool" data-tool="air" title="Airbrush (A) — spray can">
-      <svg viewBox="0 0 24 24"><rect x="8" y="8" width="7" height="13" rx="1"/><path d="M10 8V6h3v2"/><path d="M11 4h1"/><path d="M18 5l2-1M18 8h3M18 11l2 1"/></svg>
+    <div class="tool touch-only" data-tool="hand" title="Hand — drag to look around the wall (two fingers pinch to zoom)">
+      <svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v7"/><path d="M14 11V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.6-2.2L4.3 14.6a1.5 1.5 0 0 1 2.3-1.9L8 14.5"/></svg>
     </div>
     <div class="tool" data-tool="erase" title="Eraser (E) — rubs out whichever layers are ticked under Erases: paint, photos, AI images, GIFs, the backdrop. Uses the same tips as the brush">
       <svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L10 19H6l-2.5-2.5a1.4 1.4 0 0 1 0-2L14.5 4.5z"/><path d="M9 10l5 5"/><path d="M10 19h10"/></svg>
@@ -569,7 +572,7 @@
   <div class="tb-section" id="opts-section">
     <div class="tb-label" id="tool-name">Paintbrush</div>
     <div id="fg-mini" title="Color — tap to choose"></div>
-    <div class="slider-row">
+    <div class="slider-row" id="size-row">
       <div class="sr-head"><span>Size</span><span class="sr-val" id="size-val">12</span></div>
       <input type="range" id="size" min="1" max="400" value="12">
     </div>
@@ -622,6 +625,7 @@
       <div class="seg" id="brush-seg">
         <button type="button" data-bm="brush" class="on" title="Lay down colour (P)">🖌 Paint</button>
         <button type="button" data-bm="smudge" title="Drag the paint that's already on the wall (S)">💧 Smudge</button>
+        <button type="button" data-bm="air" title="Spray can — soft airbrushed paint (A)">💨 Spray</button>
       </div>
     </div>
     <div class="slider-row" id="smudge-row">
@@ -783,7 +787,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07k";
+const BUILD = "2026-12-07l";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -2118,7 +2122,7 @@ display.addEventListener("pointerdown", (e) => {
     }
     dragging = true; dragOff = [placing.x - x, placing.y - y]; return;
   }
-  if (spaceHeld) {
+  if (spaceHeld || tool === "hand") {
     pan = { sx: e.clientX, sy: e.clientY, cx: cam.x, cy: cam.y };
     display.classList.add("panning");
     return;
@@ -4251,18 +4255,19 @@ genInput.addEventListener("keydown", (e) => {
 });
 
 /* ---------- toolbox wiring ---------- */
-const TOOL_NAMES = { brush: "Paintbrush", air: "Airbrush", smudge: "Smudge", text: "Text", image: "Image", gif: "GIF / video", gen: "AI Fill", clone: "Clone", erase: "Eraser", picker: "Color Picker" };
+const TOOL_NAMES = { hand: "Hand", brush: "Paintbrush", air: "Spray", smudge: "Smudge", text: "Text", image: "Image", gif: "GIF / video", gen: "AI Fill", clone: "Clone", erase: "Eraser", picker: "Color Picker" };
 const toolEls = document.querySelectorAll(".tool");
-/* Paint and Smudge share one button: brushMode remembers which one it last was */
+/* Paint, Smudge and Spray share one button: brushMode remembers which one it last was */
 let brushMode = "brush";
-const isBrush = (t) => t === "brush" || t === "smudge";
+const isBrush = (t) => t === "brush" || t === "smudge" || t === "air";
+const BRUSH_CYCLE = { brush: "smudge", smudge: "air", air: "brush" };
 function setTool(t) {
   tool = t;
   if (isBrush(t)) brushMode = t;
   if (t !== "gen" && t !== "clone" && !genBusy && (rectSel || fillPrev)) closeGen();
   if (t !== "gif") closeGifBar();
   if (t !== "text" && textBox) { textBox.remove(); textBox = null; }
-  toolEls.forEach(el => el.classList.toggle("active", el.dataset.tool === t || (el.dataset.tool === "brush" && t === "smudge")));
+  toolEls.forEach(el => el.classList.toggle("active", el.dataset.tool === t || (el.dataset.tool === "brush" && isBrush(t))));
   document.getElementById("brush-row").style.display = isBrush(t) ? "" : "none";
   document.querySelectorAll("#brush-seg button").forEach(b => b.classList.toggle("on", b.dataset.bm === t));
   document.getElementById("tool-name").textContent = TOOL_NAMES[t];
@@ -4270,7 +4275,7 @@ function setTool(t) {
   document.getElementById("rot-row").style.display = (t === "text") ? "" : "none";
   document.getElementById("flow-row").style.display = (t === "air") ? "" : "none";
   /* Paint and Smudge share the tips; Swirl only means something when smearing */
-  document.getElementById("smudge-row").style.display = (isBrush(t) || t === "erase") ? "" : "none";
+  document.getElementById("smudge-row").style.display = (t === "brush" || t === "smudge" || t === "erase") ? "" : "none";
   document.getElementById("sm-swirl").style.display = (t === "smudge") ? "" : "none";
   if (t !== "smudge" && smudgeTip === "swirl") setTip("soft");
   document.getElementById("erase-row").style.display = (t === "erase") ? "" : "none";
@@ -4287,9 +4292,13 @@ function setTool(t) {
     dripEl.value = v; document.getElementById("drip-val").textContent = v;
   }
   /* erasers always rub at full strength — no opacity to set */
-  document.getElementById("op-row").style.display = isEraser(t) ? "none" : "";
+  document.getElementById("op-row").style.display = (isEraser(t) || t === "hand") ? "none" : "";
+  document.getElementById("size-row").style.display = (t === "hand") ? "none" : "";
+  display.classList.toggle("hand", t === "hand");
 }
 document.querySelectorAll("#brush-seg button").forEach(b => b.addEventListener("click", () => setTool(b.dataset.bm)));
+/* phones / tablets open on the Hand, so a first touch looks around instead of painting */
+if (window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches) setTool("hand");
 /* Eraser layers: any mix; the choice is remembered on this device */
 const eraseBtns = document.querySelectorAll("#erase-seg button");
 function showEraseLy() { eraseBtns.forEach(b => b.classList.toggle("on", eraseLy.includes(b.dataset.ly))); }
@@ -4303,7 +4312,7 @@ showEraseLy();
 toolEls.forEach(el => el.addEventListener("click", () => {
   let t = el.dataset.tool;
   /* the brush button: first tap goes back to whichever mode it was in, a second tap flips it */
-  if (t === "brush") t = isBrush(tool) ? (tool === "brush" ? "smudge" : "brush") : brushMode;
+  if (t === "brush") t = isBrush(tool) ? BRUSH_CYCLE[tool] : brushMode;
   setTool(t);
   if (t === "image" && !placing) { stencilNext = false; fileInput.click(); }
   if (el.dataset.tool === "gif") openGifBar();
