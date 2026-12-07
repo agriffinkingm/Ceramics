@@ -130,6 +130,7 @@
   #news-row .nr-src { flex: none; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
 
   #actions-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  #flat-keep-row { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--panel-dim); cursor: pointer; user-select: none; }
   #actions-row > button { flex: 1 1 42%; white-space: nowrap; padding-left: 4px; padding-right: 4px; }
 
   /* flatten: hold it down like detonate — bakes every layer into the background */
@@ -676,6 +677,7 @@
     <button id="flatten" title="Hold to merge every layer into a new background for everyone — the marks stop being undoable, and only the Background Eraser can touch them until 3:33"><i class="fill"></i><span>🧱 Flatten</span></button>
     <button id="freshnews" title="Hold to wipe the wall and swap in a different recent news photo for everyone (from the last few days' picks)"><i class="fill"></i><span>🗞 Fresh news</span></button>
     <button id="detonate" title="Hold to wipe the whole wall for everyone — marks, flattened background and today's news photo; bare concrete until 3:33"><i class="fill"></i><span>💣 Detonate</span></button>
+    <label id="flat-keep-row" title="When you Flatten, GIFs and videos stay alive on top instead of freezing into the background — still playing, still travelling their routes, still editable"><input type="checkbox" id="flat-keep"> Flatten keeps GIFs / videos moving</label>
   </div>
 
   <div id="tb-foot">
@@ -786,7 +788,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07n";
+const BUILD = "2026-12-07o";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -4714,7 +4716,37 @@ holdToFire(detBtn, () => detonate());
    03:33 turnover clears it so each day starts from that day's news photo. */
 const flatBtn = document.getElementById("flatten");
 let fbFlat = null, fbBase = null, flatMeta = null, flatBusy = false;
-function wallComposite(withConcrete) {
+const flatKeep = document.getElementById("flat-keep");
+try { flatKeep.checked = localStorage.getItem("graff.flatKeep") === "1"; } catch (err) {}
+flatKeep.addEventListener("change", () => { try { localStorage.setItem("graff.flatKeep", flatKeep.checked ? "1" : "0"); } catch (err) {} });
+/* a GIF that survives a flatten goes back up as a fresh op: where it is now (edits
+   applied, route and timing kept), with anything the Eraser rubbed off it cut into
+   its frames so the holes survive too */
+async function gifKeepOp(inst) {
+  const o = Object.assign({}, inst.o);
+  const a = inst.maskCtx.getImageData(0, 0, o.fw, o.fh).data;
+  let rubbed = false;
+  for (let i = 3; i < a.length; i += 4) if (a[i] < 255) { rubbed = true; break; }
+  if (rubbed) {
+    const c = document.createElement("canvas");
+    c.width = inst.img.width; c.height = inst.img.height;
+    const cx = c.getContext("2d");
+    for (let i = 0; i < o.n; i++) {
+      const x = (i % o.cols) * o.fw, y = Math.floor(i / o.cols) * o.fh;
+      cx.save();
+      cx.beginPath(); cx.rect(x, y, o.fw, o.fh); cx.clip();
+      cx.drawImage(inst.mask, x, y);
+      cx.globalCompositeOperation = "source-in";
+      cx.drawImage(inst.img, 0, 0);
+      cx.restore();
+    }
+    let src = c.toDataURL("image/webp", 0.85);
+    if (src.indexOf("data:image/webp") !== 0) src = c.toDataURL("image/png");
+    o.sheet = src;
+  }
+  return o;
+}
+function wallComposite(withConcrete, noGifs) {
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
   const cx = c.getContext("2d");
@@ -4723,9 +4755,9 @@ function wallComposite(withConcrete) {
   cx.drawImage(bgCv, 0, 0);
   cx.drawImage(photoCv, 0, 0);
   cx.drawImage(aiCv, 0, 0);
-  drawGifs(cx, true, now);
+  if (!noGifs) drawGifs(cx, true, now);
   cx.drawImage(paintCv, 0, 0);
-  drawGifs(cx, false, now);
+  if (!noGifs) drawGifs(cx, false, now);
   return c;
 }
 async function flatten() {
@@ -4737,16 +4769,21 @@ async function flatten() {
   try {
     /* keep transparency (bare concrete stays bare) where the browser can encode
        webp; otherwise a jpeg over flat concrete colour */
-    let src = wallComposite(false).toDataURL("image/webp", 0.82);
-    if (src.indexOf("data:image/webp") !== 0) src = wallComposite(true).toDataURL("image/jpeg", 0.85);
-    if (src.length > 6e6) src = wallComposite(true).toDataURL("image/jpeg", 0.7);
+    const keep = flatKeep.checked && gifOps.length ? gifOps.slice() : [];
+    const noG = keep.length > 0;
+    let src = wallComposite(false, noG).toDataURL("image/webp", 0.82);
+    if (src.indexOf("data:image/webp") !== 0) src = wallComposite(true, noG).toDataURL("image/jpeg", 0.85);
+    if (src.length > 6e6) src = wallComposite(true, noG).toDataURL("image/jpeg", 0.7);
+    const keepOps = [];
+    for (const inst of keep) keepOps.push(await gifKeepOp(inst));
     const total = totalMarks() + 1; /* flattening is itself a mark */
     const meta = { id: "flat-" + Date.now(), img: src, t: Date.now(), n: total, day: wallDay() };
     /* a flattened wall keeps its story (compendium title) */
     if (bgMeta && bgMeta.headline) { meta.headline = bgMeta.headline; if (bgMeta.url) meta.url = bgMeta.url; }
     await fbFlat(meta);
-    await fbBase(total); /* the marks are baked in, not gone — the counter carries on */
-    flatBase = total;
+    /* kept GIFs go back up as ops, which count as marks again — take them off the base so the total doesn't jump */
+    await fbBase(total - keepOps.length); /* the marks are baked in, not gone — the counter carries on */
+    flatBase = total - keepOps.length;
     /* the log is now baked in — clear it for everyone (the flat node arrived first) */
     opsByKey.clear();
     appliedKeys.clear();
@@ -4761,8 +4798,12 @@ async function flatten() {
     updateCount();
     msPrev = total - 1; checkMilestone(); /* the flatten mark can itself cross a milestone */
     await fbClear();
+    /* the moving pictures go back up on top, still moving */
+    for (const op of keepOps) { enqueue(op); publish(op); }
     render();
-    showBanner("🧱 flattened — it's all background now (Background Eraser still works on it)");
+    showBanner(keepOps.length
+      ? "🧱 flattened — " + keepOps.length + (keepOps.length === 1 ? " GIF / video kept moving on top" : " GIFs / videos kept moving on top")
+      : "🧱 flattened — it's all background now (Background Eraser still works on it)");
   } catch (err) {
     showBanner("flatten failed (" + err.message + ")");
   }
