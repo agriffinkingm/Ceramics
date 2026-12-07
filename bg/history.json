@@ -572,5 +572,12 @@
   "url": "https://dailypost.ng/2026/12/05/plateau-killings-declare-a-state-of-emergency-enough-of-the-plea-nigerians-erupt-over-silence-in-fresh-deaths/",
   "outlet": "dailypost.ng",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-08",
+  "headline": "Two dead as Russia pummels Kyiv with ballistic missiles",
+  "url": "https://www.eastlondonadvertiser.co.uk/news/national/26791517.two-dead-russia-pummels-kyiv-ballistic-missiles/",
+  "outlet": "eastlondonadvertiser.co.uk",
+  "method": "crop-fallback"
  }
 ]

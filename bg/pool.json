@@ -1,32 +1,5 @@
 [
  {
-  "id": "2026-12-04",
-  "image": "pool-2026-12-04.jpg",
-  "headline": "Susquehanna River water to be blended into Baltimore region drinking supply , DPW says",
-  "url": "https://foxbaltimore.com/news/local/susquehanna-river-water-to-be-blended-into-baltimore-regions-drinking-supply-dpw-says",
-  "outlet": "foxbaltimore.com",
-  "t": "2026-12-03T09:25:53+00:00",
-  "hash": 7812830724095
- },
- {
-  "id": "2026-12-04-b",
-  "image": "pool-2026-12-04-b.jpg",
-  "headline": "Crazy  November record heat was so far above normal",
-  "url": "https://www.dailyadvertiser.com.au/story/9402675/crazy-november-record-heat-was-so-far-above-normal/",
-  "outlet": "dailyadvertiser.com.au",
-  "t": "2026-12-03T09:25:53+00:00",
-  "hash": 18446744069414584320
- },
- {
-  "id": "2026-12-04-c",
-  "image": "pool-2026-12-04-c.jpg",
-  "headline": "Baltimore DPW increases Susquehanna River blending amid drought",
-  "url": "https://www.wbaltv.com/article/baltimore-susquehanna-water-blend-drought/74593207",
-  "outlet": "wbaltv.com",
-  "t": "2026-12-03T09:25:53+00:00",
-  "hash": 8242466927172322051
- },
- {
   "id": "2026-12-04-0257-0",
   "image": "pool-2026-12-04-0257-0.jpg",
   "headline": "Facing realities of living in Okanagan desert climate",
@@ -166,5 +139,32 @@
   "t": "2026-12-06T20:31:57+00:00",
   "vista": 8.0,
   "hash": 4048789084179464191
+ },
+ {
+  "id": "2026-12-08",
+  "image": "pool-2026-12-08.jpg",
+  "headline": "Two dead as Russia pummels Kyiv with ballistic missiles",
+  "url": "https://www.eastlondonadvertiser.co.uk/news/national/26791517.two-dead-russia-pummels-kyiv-ballistic-missiles/",
+  "outlet": "eastlondonadvertiser.co.uk",
+  "t": "2026-12-07T20:07:40+00:00",
+  "hash": 17941462269288251392
+ },
+ {
+  "id": "2026-12-08-b",
+  "image": "pool-2026-12-08-b.jpg",
+  "headline": "Indian Firm Patents Collaborative Autonomy System for Drone Swarms",
+  "url": "https://idrw.org/sooryauday-uav-swarm-collaborative-autonomy-patent/",
+  "outlet": "idrw.org",
+  "t": "2026-12-07T20:07:40+00:00",
+  "hash": 17696874551747744524
+ },
+ {
+  "id": "2026-12-08-c",
+  "image": "pool-2026-12-08-c.jpg",
+  "headline": "Fire destroys hanger at Branch County Memorial Airport",
+  "url": "https://wtvbam.com/2026/12/06/1008348/",
+  "outlet": "wtvbam.com",
+  "t": "2026-12-07T20:07:40+00:00",
+  "hash": 56242011817103236
  }
 ]
