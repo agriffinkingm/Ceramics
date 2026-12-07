@@ -639,7 +639,6 @@
       <div class="seg" id="smudge-seg2">
         <button type="button" data-sm="bristle" title="Separate hairs — streaky, combed marks">Bristle</button>
         <button type="button" data-sm="fan" title="Fan brush — lots of fine hairs spread along an arc">Fan</button>
-        <button type="button" data-sm="splay" title="Starts as a point and the hairs open out as you drag">Splay</button>
         <button type="button" data-sm="dry" title="Dry brush — uneven hairs, some of them bald">Dry</button>
         <button type="button" data-sm="comb" title="A few even teeth — clean parallel tracks">Comb</button>
       </div>
@@ -787,7 +786,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07l";
+const BUILD = "2026-12-07m";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -2009,7 +2008,7 @@ function plCursor(g) {
 let rectSel = null, genBusy = false, fillPrev = null, genDrag = null;
 /* AI Fill selection shape: freehand lasso or a dragged rectangle (toolbox toggle) */
 let genShape = "rect";
-let smudgeTip = ""; /* "" (round) | soft | flat | swirl | bristle | fan | splay | dry | comb */
+let smudgeTip = ""; /* "" (round) | soft | flat | swirl | bristle | fan | dry | comb — "splay" has no button any more (Dec 7) but old marks made with it still replay */
 const smudgeBtns = document.querySelectorAll("#smudge-seg button, #smudge-seg2 button");
 function setTip(sh) {
   smudgeTip = sh;
