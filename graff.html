@@ -297,6 +297,7 @@
     cursor: pointer; font: inherit; border-radius: 2px; background: var(--hilite);
   }
   #pb-cancel { background: var(--panel-light); border-color: var(--panel-border); }
+  #pb-place:disabled { opacity: .5; cursor: wait; }
   #pb-lasso, #pb-unlasso {
     background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text);
     padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px;
@@ -749,7 +750,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07b";
+const BUILD = "2026-12-07c";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -2399,6 +2400,7 @@ function beginText(cx, cy, wx, wy, graff) {
 /* ---------- image upload + placement ---------- */
 const fileInput = document.getElementById("img-file");
 const placeBar = document.getElementById("place-bar");
+const pbPlace = document.getElementById("pb-place");
 const pbScale = document.getElementById("pb-scale");
 const pbRot = document.getElementById("pb-rot");
 const pbOp = document.getElementById("pb-op");
@@ -2591,6 +2593,7 @@ function resetPlaceBar() {
   pbInvertRow.style.display = "none";
   pbToneRow.style.display = "none";
   pbHint.textContent = pbHintText;
+  pbPlace.disabled = false;
   pbLasso.style.display = ""; pbLasso.classList.remove("on");
   pbUnlasso.style.display = "none";
 }
@@ -2781,6 +2784,99 @@ function bgCutDone(m) {
   p.imgCut = c;
   if (pbNobg.checked) { p.nobg = true; placingRefresh(); }
 }
+/* ---------- "No background" for a GIF: the same remover, run on every frame ----------
+   Each frame is cut out in turn (the model is the slow part — a few seconds a frame
+   on most machines, so a long GIF takes a while; the bar counts the frames). The cut
+   frames go back into a sheet of the same layout, so the op, the eraser masks and the
+   compendium all work unchanged — the sheet just has see-through pixels now.
+   Unticking stops it and puts the original back; Place waits until it's done. */
+const gifCutJobs = new Map();
+let gifCutSeq = 0;
+function gifCutMsg(m) {
+  const j = gifCutJobs.get(m.id);
+  if (m.type === "status") { j.status(m.msg); return; }
+  gifCutJobs.delete(m.id);
+  if (m.type === "error") j.reject(new Error(m.msg)); else j.resolve(m);
+}
+function cutFrameAlpha(data, w, h, status) {
+  return new Promise((resolve, reject) => {
+    const id = "gc" + (++gifCutSeq);
+    gifCutJobs.set(id, { resolve, reject, status });
+    try { subjWorkerUp().postMessage({ type: "cutout", id, w, h, data }, [data]); }
+    catch (err) { gifCutJobs.delete(id); reject(err); }
+  });
+}
+async function gifCutAll(p) {
+  const tok = p.gcTok = (p.gcTok || 0) + 1;
+  const live = () => placing === p && p.gcTok === tok && p.nobg;
+  const m = p.meta, src = p.img0;
+  const out = document.createElement("canvas");
+  out.width = src.width; out.height = src.height;
+  const ox = out.getContext("2d");
+  const fr = document.createElement("canvas"); fr.width = m.fw; fr.height = m.fh;
+  const fx = fr.getContext("2d", { willReadFrequently: true });
+  const mk = document.createElement("canvas"); mk.width = m.fw; mk.height = m.fh;
+  const mx = mk.getContext("2d");
+  let first = true, kept = 0;
+  for (let i = 0; i < m.n; i++) {
+    fx.clearRect(0, 0, m.fw, m.fh);
+    sheetFrame(fx, src, m, i, 0, 0, m.fw, m.fh);
+    const data = fx.getImageData(0, 0, m.fw, m.fh).data.buffer;
+    const r = await cutFrameAlpha(data, m.fw, m.fh, (msg) => { if (first && live()) pbHint.textContent = msg; });
+    if (!live()) return;
+    first = false;
+    pbHint.textContent = "removing the background… frame " + (i + 1) + " of " + m.n;
+    const a = new Uint8ClampedArray(r.alpha), id = new ImageData(r.w, r.h), d = id.data;
+    for (let k = 0; k < a.length; k++) { d[k * 4 + 3] = a[k]; if (a[k] > 127) kept++; }
+    mx.clearRect(0, 0, m.fw, m.fh);
+    mx.putImageData(id, 0, 0);
+    /* the frame (the raw one, so the sheet keeps full colour) masked by its matte */
+    fx.clearRect(0, 0, m.fw, m.fh);
+    sheetFrame(fx, src, m, i, 0, 0, m.fw, m.fh);
+    fx.globalCompositeOperation = "destination-in";
+    fx.drawImage(mk, 0, 0, m.fw, m.fh);
+    fx.globalCompositeOperation = "source-over";
+    ox.drawImage(fr, (i % m.cols) * m.fw, Math.floor(i / m.cols) * m.fh);
+  }
+  if (kept < m.n * m.fw * m.fh * 0.003) throw new Error("couldn't find a subject in that GIF");
+  let sheet = null;
+  for (const q of [0.8, 0.65, 0.5, 0.38]) {
+    sheet = out.toDataURL("image/webp", q);
+    if (sheet.indexOf("data:image/webp") !== 0) sheet = out.toDataURL("image/png");
+    if (sheet.length <= GIF_MAXBYTES) break;
+  }
+  if (sheet.length > GIF_MAXBYTES) throw new Error("the cut-out GIF is too big for the wall — try a shorter or smaller one");
+  const img = await loadImg(sheet);
+  if (!live()) return;
+  p.sheetCut = sheet; p.imgCutG = img;
+  p.sheet = sheet; p.img = img; p.idx = -1;
+  render();
+}
+pbNobg.addEventListener("change", async () => {
+  const p = placing;
+  if (!p || !p.gif) return;
+  if (!p.img0) { p.img0 = p.img; p.sheet0 = p.sheet; }
+  p.nobg = pbNobg.checked;
+  if (!p.nobg) {
+    p.gcTok = (p.gcTok || 0) + 1; /* stop a cut that's still running */
+    p.img = p.img0; p.sheet = p.sheet0; p.idx = -1;
+    pbPlace.disabled = false; pbHint.textContent = placeHint();
+    render();
+    return;
+  }
+  if (p.sheetCut) { p.img = p.imgCutG; p.sheet = p.sheetCut; p.idx = -1; render(); return; }
+  pbPlace.disabled = true;
+  pbHint.textContent = "removing the background… (each frame in turn)";
+  try {
+    await gifCutAll(p);
+  } catch (err) {
+    if (placing === p && p.nobg) {
+      pbNobg.checked = false; p.nobg = false;
+      showBanner("Couldn't remove the GIF's background (" + err.message + ")");
+    }
+  }
+  if (placing === p) { pbPlace.disabled = false; pbHint.textContent = placeHint(); }
+});
 pbNobg.addEventListener("change", () => {
   const p = placing;
   if (!p || p.gif) return;
@@ -2903,7 +2999,7 @@ async function beginGif(buf) {
   pbUnder.checked = false;
   resetPlaceBar();
   pbUnderRow.style.display = "";
-  pbNegRow.style.display = "none"; pbNobgRow.style.display = "none"; pbStRow.style.display = "none";
+  pbNegRow.style.display = "none"; pbStRow.style.display = "none"; /* No background stays: it runs frame by frame */
   pbLasso.style.display = "none";
   closeGifBar();
   placeBar.style.display = "flex";
@@ -3330,7 +3426,7 @@ function subjWorkerUp() {
   subjWorker = new Worker("graff-subject.js?v=" + BUILD, { type: "module" });
   subjWorker.onmessage = (e) => {
     const m = e.data;
-    if (m.bg) { bgCutDone(m); return; } /* "No background" on the place bar */
+    if (m.bg) { if (gifCutJobs.has(m.id)) gifCutMsg(m); else bgCutDone(m); return; } /* "No background" on the place bar */
     if (!subj || m.id !== subj.id) return; /* an answer for a selection that's gone */
     if (m.type === "status") subjMsg.textContent = m.msg;
     else if (m.type === "ready") { subj.ready = true; subjSend(); }
@@ -3341,6 +3437,7 @@ function subjWorkerUp() {
     subjWorker = null;
     if (subj) subjFail("couldn't start");
     if (placing && placing.bgBusy) bgCutDone({ type: "error", id: placing.bgId, msg: "couldn't start" });
+    for (const [id, j] of gifCutJobs) { gifCutJobs.delete(id); j.reject(new Error("couldn't start")); }
   };
   return subjWorker;
 }
