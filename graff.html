@@ -534,7 +534,7 @@
     <div class="tool" data-tool="gen" title="AI Fill (G) — box or lasso an area (⇧-drag adds regions), describe what appears there (leave empty to remove). Fill: Blend in = content-aware, Imagine = made up from the prompt">
       <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 14l.9 2.3L22 17l-2.1.7L19 20l-.9-2.3L16 17l2.1-.7L19 14z"/><path d="M5 15l.7 1.8L7.5 17.5l-1.8.7L5 20l-.7-1.8L2.5 17.5l1.8-.7L5 15z"/></svg>
     </div>
-    <div class="tool" data-tool="gif" title="GIF (M) — paste a GIF link or pick a file; it animates on its own layer">
+    <div class="tool" data-tool="gif" title="GIF / video (M) — search GIPHY, paste a link, or pick a GIF or video file (mp4, webm, mov); it animates on its own layer">
       <svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="'Segoe UI', Cantarell, system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing=".5" fill="currentColor" stroke="none">GIF</text></svg>
     </div>
     <div class="tool" data-tool="clone" title="Clone (C) — box or lasso a bit of the wall, then drop a copy anywhere (scale, rotate, flip, invert, fade)">
@@ -685,7 +685,7 @@
   <span id="pb-hint">Drag to move · drag a corner to resize · drag just outside a corner to rotate (⇧ snaps to 15°). Once placed it becomes part of the wall.</span>
 </div>
 
-<input type="file" id="gif-input" accept="image/gif,.gif" style="display:none">
+<input type="file" id="gif-input" accept="image/gif,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" style="display:none">
 <div id="gif-bar">
   <span class="grip" title="drag this bar out of the way">⠿</span>
   <input type="text" id="gif-q" placeholder="search GIPHY…" maxlength="100" autocomplete="off">
@@ -694,10 +694,10 @@
   <button id="gif-cancel">✕</button>
   <div id="gif-grid"></div>
   <div id="gif-row2">
-    <input type="text" id="gif-url" placeholder="…or paste a GIF link (Giphy / Tenor media link, any .gif URL)">
+    <input type="text" id="gif-url" placeholder="…or paste a GIF or video link (Giphy / Tenor media link, any .gif / .mp4 URL)">
     <button id="gif-load">Load</button>
   </div>
-  <span id="gif-hint"><span>Click a GIF to drop it on the wall. GIFs get their own animated layer; big ones are shrunk to fit.</span><span id="gif-credit">Powered by GIPHY</span></span>
+  <span id="gif-hint"><span>Click a GIF to drop it on the wall, or 📁 File for your own GIF or video (videos become GIFs: first 20 s, no sound). Big ones are shrunk to fit.</span><span id="gif-credit">Powered by GIPHY</span></span>
 </div>
 
 <div id="subj-bar">
@@ -750,7 +750,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07c";
+const BUILD = "2026-12-07d";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1530,7 +1530,11 @@ async function gifToSheet(buf) {
     } else if (f.disposal === 3 && saved) { buf4.set(saved); saved = null; }
     if ((i & 7) === 7) await new Promise(r => setTimeout(r, 0)); /* keep the UI breathing */
   }
-  /* encode; shrink until it fits the op budget */
+  const fit = fitSheet(sheet, L, s, layout, n);
+  return { sheet: fit.src, n0, meta: { fw: fit.L.fw, fh: fit.L.fh, n, cols: fit.L.cols, d: delays, ow: W0, oh: H0 } };
+}
+/* encode a frame sheet; shrink it until it fits the op budget (shared by GIFs + videos) */
+function fitSheet(sheet, L, s, layout, n) {
   const enc = (c) => {
     let src = c.toDataURL("image/webp", 0.8);
     if (src.indexOf("data:image/webp") !== 0) src = c.toDataURL("image/png");
@@ -1540,7 +1544,7 @@ async function gifToSheet(buf) {
   while (src.length > GIF_MAXBYTES) {
     s *= 0.8;
     const L2 = layout(s);
-    if (L2.fw < 24 || L2.fh < 24) throw new Error("too big to fit the wall — try a shorter or smaller GIF");
+    if (L2.fw < 24 || L2.fh < 24) throw new Error("too big to fit the wall — try a shorter or smaller clip");
     const c2 = document.createElement("canvas");
     c2.width = L2.cols * L2.fw; c2.height = L2.rows * L2.fh;
     const x2 = c2.getContext("2d");
@@ -1550,8 +1554,80 @@ async function gifToSheet(buf) {
     sheet = c2; L = L2;
     src = enc(sheet);
   }
-  return { sheet: src, n0, meta: { fw: L.fw, fh: L.fh, n, cols: L.cols, d: delays, ow: W0, oh: H0 } };
+  return { src, L };
 }
+/* ---------- videos (mp4, webm, mov…) become GIFs ----------
+   The uploader's browser plays the clip in a hidden <video>, grabs evenly spaced
+   frames (≤ 12 a second, ≤ GIF_MAXF in all, the first VID_MAXSEC seconds) and packs
+   them into the same sheet a GIF makes — so from here on it IS a GIF: same op,
+   Flip, No background, Behind paint, the Eraser and the compendium all just work.
+   No sound. Which formats open is up to the browser (mp4/webm everywhere; .mov
+   with HEVC only where the system can decode it). */
+const VID_MAXSEC = 20, VID_FPS = 12;
+function vidEvent(v, ev, ms) {
+  return new Promise((res, rej) => {
+    const ok = () => { done(); res(); }, bad = () => { done(); rej(new Error("this browser can't play that video format — try an mp4")); };
+    const t = setTimeout(() => { done(); rej(new Error("the video took too long to load")); }, ms);
+    const done = () => { clearTimeout(t); v.removeEventListener(ev, ok); v.removeEventListener("error", bad); };
+    v.addEventListener(ev, ok); v.addEventListener("error", bad);
+  });
+}
+async function videoToSheet(blob, status) {
+  const url = URL.createObjectURL(blob);
+  const v = document.createElement("video");
+  v.muted = true; v.playsInline = true; v.preload = "auto";
+  try {
+    const meta = vidEvent(v, "loadeddata", 20000);
+    v.src = url;
+    await meta;
+    let dur = v.duration;
+    if (!isFinite(dur) || dur <= 0) {
+      /* some webm files don't say how long they are until you seek past the end */
+      const sk = vidEvent(v, "seeked", 10000);
+      v.currentTime = 1e7; await sk;
+      dur = v.duration;
+      if (!isFinite(dur) || dur <= 0) dur = v.currentTime || 1;
+    }
+    const W0 = v.videoWidth, H0 = v.videoHeight;
+    if (!W0 || !H0) throw new Error("that video has no picture");
+    const use = Math.min(dur, VID_MAXSEC);
+    const fps = Math.min(VID_FPS, GIF_MAXF / use);
+    const n = Math.max(1, Math.min(GIF_MAXF, Math.round(use * fps)));
+    const step = use / n;
+    let s = Math.min(1, GIF_MAXSIDE / Math.max(W0, H0), Math.sqrt(GIF_PX / (n * W0 * H0)));
+    const layout = (sc) => {
+      const fw = Math.max(1, Math.round(W0 * sc)), fh = Math.max(1, Math.round(H0 * sc));
+      const cols = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * fh / fw)) || 1));
+      return { fw, fh, cols, rows: Math.ceil(n / cols) };
+    };
+    const L = layout(s);
+    const sheet = document.createElement("canvas");
+    sheet.width = L.cols * L.fw; sheet.height = L.rows * L.fh;
+    const sx = sheet.getContext("2d");
+    for (let i = 0; i < n; i++) {
+      const t = Math.min(dur - 0.001, i * step + 0.001);
+      if (Math.abs(v.currentTime - t) > 0.0005) {
+        const sk = vidEvent(v, "seeked", 10000);
+        v.currentTime = t; await sk;
+      }
+      sx.drawImage(v, (i % L.cols) * L.fw, Math.floor(i / L.cols) * L.fh, L.fw, L.fh);
+      if (status) status("turning the video into frames… " + (i + 1) + " of " + n);
+    }
+    const fit = fitSheet(sheet, L, s, layout, n);
+    const d = new Array(n).fill(Math.max(20, Math.round(step * 1000)));
+    return { sheet: fit.src, n0: n, cut: dur > VID_MAXSEC + 0.05 ? Math.round(dur) : 0,
+             meta: { fw: fit.L.fw, fh: fit.L.fh, n, cols: fit.L.cols, d, ow: W0, oh: H0 } };
+  } finally {
+    v.removeAttribute("src"); v.load();
+    URL.revokeObjectURL(url);
+  }
+}
+/* GIF or video? GIF files start "GIF8"; anything else goes to the video path */
+function isGifBytes(buf) {
+  const b = new Uint8Array(buf, 0, Math.min(4, buf.byteLength));
+  return b.length === 4 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38;
+}
+function isClipType(t) { return !!t && (t === "image/gif" || t.indexOf("video/") === 0); }
 
 /* ---------- ordered async apply queue (images decode async; order must hold) ---------- */
 let chain = Promise.resolve();
@@ -2985,8 +3061,12 @@ function gifSrcUrl(u) {
     throw new Error("that's a Tenor page — right-click the GIF there and copy the image address instead");
   return url.href;
 }
-async function beginGif(buf) {
-  const { sheet, meta, n0 } = await gifToSheet(buf);
+async function beginGif(buf, type) {
+  const vid = !isGifBytes(buf);
+  const { sheet, meta, n0, cut } = vid
+    ? await videoToSheet(new Blob([buf], { type: (type && type.indexOf("video/") === 0) ? type : "video/mp4" }),
+                         (m) => { gifLoad.textContent = "framing…"; showBanner(m); })
+    : await gifToSheet(buf);
   const img = await loadImg(sheet);
   /* open at the GIF's own size (capped to a third of the wall), centred in view */
   const s0 = Math.min(3, meta.ow / meta.fw, (W * 0.3) / meta.fw, (H * 0.3) / meta.fh);
@@ -3005,18 +3085,22 @@ async function beginGif(buf) {
   placeBar.style.display = "flex";
   startGifLoop();
   render();
-  if (meta.n < n0) showBanner("long GIF — kept " + meta.n + " of " + n0 + " frames (timing preserved)");
+  if (vid) showBanner(cut ? "long video — kept the first " + VID_MAXSEC + " s of " + cut + " s, as " + meta.n + " frames (no sound)"
+                          : "video → " + meta.n + " frames (no sound)");
+  else if (meta.n < n0) showBanner("long GIF — kept " + meta.n + " of " + n0 + " frames (timing preserved)");
 }
-async function gifFromBuffer(buf) {
+async function gifFromBuffer(buf, type) {
   if (gifBusy) return;
   gifBusy = true;
   gifLoad.disabled = gifFileBtn.disabled = gifSearchBtn.disabled = true;
   gifLoad.textContent = "decoding…";
+  const gif = isGifBytes(buf);
   try {
-    if (buf.byteLength > 12e6) throw new Error("over 12MB — pick a smaller GIF");
-    await beginGif(buf);
+    if (gif && buf.byteLength > 12e6) throw new Error("over 12MB — pick a smaller GIF");
+    if (!gif && buf.byteLength > 150e6) throw new Error("over 150MB — trim the video first");
+    await beginGif(buf, type);
   } catch (err) {
-    showBanner("GIF failed (" + err.message + ")");
+    showBanner((gif ? "GIF" : "Video") + " failed (" + err.message + ")");
   }
   gifLoad.textContent = "Load";
   gifLoad.disabled = gifFileBtn.disabled = gifSearchBtn.disabled = false;
@@ -3031,19 +3115,20 @@ async function loadGifUrl(direct) {
   gifLoad.disabled = gifFileBtn.disabled = gifSearchBtn.disabled = true;
   gifLoad.textContent = "fetching…";
   gifBar.style.cursor = "wait";
-  let buf = null;
+  let buf = null, ctype = "";
   try {
     const r = await fetch(src, { mode: "cors" });
     if (!r.ok) throw new Error("HTTP " + r.status);
+    ctype = (r.headers.get("content-type") || "").split(";")[0].trim();
     buf = await r.arrayBuffer();
   } catch (err) {
-    showBanner("couldn't fetch that link (" + err.message + ") — that site may not allow it; download the GIF and use 📁 File");
+    showBanner("couldn't fetch that link (" + err.message + ") — that site may not allow it; download it and use 📁 File");
   }
   gifLoad.textContent = "Load";
   gifLoad.disabled = gifFileBtn.disabled = gifSearchBtn.disabled = false;
   gifBar.style.cursor = "";
   gifBusy = false;
-  if (buf) { gifUrl.value = ""; await gifFromBuffer(buf); }
+  if (buf) { gifUrl.value = ""; await gifFromBuffer(buf, ctype); }
 }
 gifLoad.addEventListener("click", () => loadGifUrl());
 gifUrl.addEventListener("keydown", (e) => {
@@ -3057,7 +3142,7 @@ gifInput.addEventListener("change", async () => {
   const f = gifInput.files[0];
   gifInput.value = "";
   if (!f) return;
-  try { await gifFromBuffer(await f.arrayBuffer()); }
+  try { await gifFromBuffer(await f.arrayBuffer(), f.type); }
   catch (err) { showBanner("Couldn't read that file (" + err.message + ")"); }
 });
 /* pasting a GIF link anywhere while the GIF tool is up loads it */
@@ -3066,9 +3151,10 @@ window.addEventListener("paste", (e) => {
   if (document.activeElement === gifUrl) return; /* the link input handles its own paste */
   const items = e.clipboardData && e.clipboardData.items;
   if (items) for (const it of items) {
-    if (it.kind === "file" && it.type === "image/gif") {
+    if (it.kind === "file" && isClipType(it.type)) {
       e.preventDefault();
-      it.getAsFile().arrayBuffer().then(gifFromBuffer);
+      const f = it.getAsFile();
+      f.arrayBuffer().then((b) => gifFromBuffer(b, f.type));
       return;
     }
   }
@@ -3096,8 +3182,8 @@ function pasteBusy() {
 }
 async function pasteBlob(blob, at) {
   if (pasteBusy()) return;
-  if (blob.type === "image/gif") {
-    await gifFromBuffer(await blob.arrayBuffer());
+  if (isClipType(blob.type)) {
+    await gifFromBuffer(await blob.arrayBuffer(), blob.type);
     if (placing && placing.gif && at) { placing.x = at[0]; placing.y = at[1]; render(); }
     return;
   }
@@ -3147,7 +3233,7 @@ window.addEventListener("paste", (e) => {
   const items = e.clipboardData && e.clipboardData.items;
   if (!items) return;
   for (const it of items) {
-    if (it.kind === "file" && it.type.startsWith("image/")) {
+    if (it.kind === "file" && (it.type.startsWith("image/") || it.type.startsWith("video/"))) {
       const f = it.getAsFile();
       if (!f) continue;
       e.preventDefault();
