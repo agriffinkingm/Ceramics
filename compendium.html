@@ -324,6 +324,15 @@ function routeAt(rt, ms) {
   if (back) a += Math.PI;
   return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, a];
 }
+/* one full trip along a route, in ms (there and back for back-and-forth) */
+function routeLoopMs(rt) {
+  const p = rt.p || [];
+  let len = 0;
+  for (let i = 2; i < p.length; i += 2) len += Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]);
+  return len / (rt.sp || 200) * 1000 * (rt.bf ? 2 : 1);
+}
+const ROUTE_MAX_MS = 5 * 60 * 1000; /* a crawling route still lets the show move on eventually */
+let holdMs = HOLD_MS;               /* how long the wall on screen hangs (longer for travelling GIFs) */
 const players = [null, null];  /* one per layer */
 function stopGifs(li) { if (players[li]) { cancelAnimationFrame(players[li].raf); players[li] = null; } }
 async function playGifs(li, g) {
@@ -343,6 +352,14 @@ async function playGifs(li, g) {
   cv.width = base.naturalWidth || 1728; cv.height = base.naturalHeight || 972;
   const W = g.W || 3456, H = g.H || 1944, t0 = performance.now();
   const p = { raf: 0 };
+  /* travelling GIFs set off from the start of their route as the wall comes up,
+     so the slide can show each whole trip (the hold waits for the longest one) */
+  const start = Date.now();
+  let longest = 0;
+  for (const q of gifs) if (q.m.rt) {
+    q.rt = Object.assign({}, q.m.rt, { ts: start });
+    longest = Math.max(longest, routeLoopMs(q.rt));
+  }
   const paint = (under) => {
     for (const q of gifs) {
       const m = q.m;
@@ -350,7 +367,7 @@ async function playGifs(li, g) {
       ctx.save();
       ctx.scale(cv.width / W, cv.height / H);
       let x = m.x, y = m.y, a = 0;
-      if (m.rt) { const r = routeAt(m.rt, Date.now()); x += r[0]; y += r[1]; if (m.rt.turn) a = r[2]; }
+      if (q.rt) { const r = routeAt(q.rt, Date.now()); x += r[0]; y += r[1]; if (q.rt.turn) a = r[2]; }
       ctx.translate(x, y); ctx.rotate((m.rot || 0) + a);
       if (m.fl) ctx.scale(-1, 1);
       ctx.globalAlpha = m.op == null ? 1 : m.op;
@@ -383,6 +400,7 @@ async function playGifs(li, g) {
   };
   players[li] = p;
   tick(performance.now());
+  return longest;
 }
 /* the picture or canvas a layer is showing */
 const face = (li) => layers[li].querySelector(layers[li].classList.contains("live") ? "canvas" : "img");
@@ -395,11 +413,13 @@ async function show(i, dir = 1) {
   const img = layers[back].querySelector("img");
   img.src = await srcFor(e);
   await (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
-  let live = false;
+  let live = false, trip = 0;
   if (fullGifs.has(e.key)) {
-    try { await playGifs(back, fullGifs.get(e.key)); live = true; }
+    try { trip = await playGifs(back, fullGifs.get(e.key)); live = true; }
     catch (err) { stopGifs(back); } /* the still picture is already in place */
   } else stopGifs(back);
+  /* hang long enough for the longest route to run its whole trip once */
+  holdMs = trip > 0 ? Math.max(HOLD_MS, Math.min(ROUTE_MAX_MS, trip + 800)) : HOLD_MS;
   layers[back].classList.toggle("live", live);
   layers[back].classList.add("on");
   layers[front].classList.remove("on");
@@ -418,7 +438,7 @@ async function show(i, dir = 1) {
 
 function arm() {
   clearTimeout(timer);
-  if (!paused && !gridOpen) timer = setTimeout(() => show(idx + 1), HOLD_MS);
+  if (!paused && !gridOpen) timer = setTimeout(() => show(idx + 1), holdMs);
 }
 
 /* ---- revivify: the wall on screen goes back up on the live graff wall ----
