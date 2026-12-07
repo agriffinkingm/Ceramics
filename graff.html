@@ -298,6 +298,8 @@
   }
   #pb-cancel { background: var(--panel-light); border-color: var(--panel-border); }
   #pb-place:disabled { opacity: .5; cursor: wait; }
+  #pb-route, #pb-unroute { background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text); padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px; }
+  #pb-route.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
   #pb-lasso, #pb-unlasso {
     background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text);
     padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px;
@@ -677,6 +679,11 @@
   <label id="pb-thresh-row" style="display:none">Cut <input type="range" id="pb-thresh" min="5" max="95" value="50"></label>
   <label id="pb-invert-row" style="display:none" title="Paint the light parts instead of the dark parts"><input type="checkbox" id="pb-invert"> Invert</label>
   <label id="pb-tone-row" style="display:none" title="Greyscale instead of a hard cut: darker = more paint, Cut shifts the curve"><input type="checkbox" id="pb-tone"> Tone</label>
+  <button id="pb-route" style="display:none" title="Instead of standing still, it travels: drag a path on the wall and the GIF / video moves along it, over and over">〰 Route</button>
+  <label id="pb-sp-row" style="display:none" title="How fast it travels along the route">Speed <input type="range" id="pb-sp" min="20" max="1500" value="300"></label>
+  <label id="pb-bf-row" style="display:none" title="Go to the end and come back, instead of jumping back to the start"><input type="checkbox" id="pb-bf"> Back &amp; forth</label>
+  <label id="pb-turn-row" style="display:none" title="Point it the way it's going (like a car on a road)"><input type="checkbox" id="pb-turn"> Turn with route</label>
+  <button id="pb-unroute" style="display:none" title="Drop the route — it stands still again">✕ Route</button>
   <button id="pb-lasso" title="Draw a loop round the part of the picture you want — the rest is dropped (L)">⌒ Lasso</button>
   <button id="pb-unlasso" style="display:none" title="Bring back the whole picture">↺ Whole</button>
   <button id="pb-reroll" style="display:none" title="Generate a different version">🎲 Re-roll</button>
@@ -750,7 +757,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07d";
+const BUILD = "2026-12-07e";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1344,9 +1351,10 @@ function drawGifs(ctx, under, now, only) {
     if (only && !only(inst)) continue;
     const i = gifFrame(o, now, inst.t0);
     if (i !== inst.idx) gifCompose(inst, i);
+    const [px, py, pa] = gifPose(o, Date.now());
     ctx.save();
-    ctx.translate(o.x, o.y);
-    ctx.rotate(o.rot || 0);
+    ctx.translate(px, py);
+    ctx.rotate((o.rot || 0) + pa);
     if (o.fl) ctx.scale(-1, 1);
     ctx.globalAlpha = o.op == null ? 1 : o.op;
     ctx.drawImage(inst.cmp, -o.w / 2, -o.h / 2, o.w, o.h);
@@ -1358,6 +1366,7 @@ function drawGifs(ctx, under, now, only) {
 function gifEraseAll(fn) {
   for (const inst of gifOps) {
     const o = inst.o, c = inst.maskCtx;
+    if (o.rt) continue; /* a travelling GIF never sits still under the eraser — undo removes it */
     c.save();
     c.globalCompositeOperation = "destination-out";
     c.fillStyle = "#000"; c.strokeStyle = "#000";
@@ -1380,11 +1389,47 @@ function gifTick(now) {
   if (!batch) {
     for (const inst of gifOps) if (gifFrame(inst.o, now, inst.t0) !== inst.idx) { dirty = true; break; }
     if (!dirty && placing && placing.gif && gifFrame(placing.meta, now, placing.t0) !== placing.idx) dirty = true;
-    if (dirty) render();
+    /* travelling GIFs move every frame — redraw at ~30 fps while any are on the wall */
+    if (!dirty && now - (gifTick.last || 0) > 33 && (gifOps.some(i => i.o.rt) || (placing && placing.route))) dirty = true;
+    if (dirty) { gifTick.last = now; render(); }
   }
   gifRaf = requestAnimationFrame(gifTick);
 }
 function startGifLoop() { if (!gifRaf) gifRaf = requestAnimationFrame(gifTick); }
+/* ---------- routes: a GIF / video that travels ----------
+   op.rt = { p:[dx,dy,…] offsets from (o.x,o.y), the first pair 0,0; sp = wall px per
+   second; ts = when it was placed (Date.now()); bf:1 = back and forth (else it jumps
+   back to the start); turn:1 = point along the route }. Position comes from the wall
+   clock, so everyone watching sees it in the same place. Old builds ignore rt and
+   show it parked at the start. compendium.html has a copy of routeAt — keep in step. */
+const routeCache = new WeakMap();
+function routeAt(rt, ms) {
+  let c = routeCache.get(rt);
+  const p = rt.p;
+  if (!c) {
+    const cum = [0];
+    for (let i = 2; i < p.length; i += 2) cum.push(cum[cum.length - 1] + Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]));
+    c = { cum, len: cum[cum.length - 1] };
+    routeCache.set(rt, c);
+  }
+  if (!(c.len > 0) || p.length < 4) return [p[0] || 0, p[1] || 0, 0];
+  let d = Math.max(0, (ms - (rt.ts || 0)) / 1000 * (rt.sp || 200)), back = false;
+  if (rt.bf) { d %= 2 * c.len; if (d > c.len) { d = 2 * c.len - d; back = true; } }
+  else d %= c.len;
+  let lo = 0, hi = c.cum.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (c.cum[m] <= d) lo = m; else hi = m; }
+  const seg = (c.cum[hi] - c.cum[lo]) || 1, t = (d - c.cum[lo]) / seg;
+  const x0 = p[lo * 2], y0 = p[lo * 2 + 1], x1 = p[hi * 2], y1 = p[hi * 2 + 1];
+  let a = Math.atan2(y1 - y0, x1 - x0);
+  if (back) a += Math.PI;
+  return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, a];
+}
+/* where a (possibly travelling) GIF op sits right now: [x, y, extra rotation] */
+function gifPose(o, ms) {
+  if (!o.rt) return [o.x, o.y, 0];
+  const [dx, dy, a] = routeAt(o.rt, ms);
+  return [o.x + dx, o.y + dy, o.rt.turn ? a : 0];
+}
 
 /* ---------- GIF decoder → sprite sheet (runs only on the uploader's machine) ---------- */
 function parseGif(buf) {
@@ -1924,12 +1969,18 @@ display.addEventListener("pointerdown", (e) => {
     dragging = false;
     rotating = null; scaling = null;
     genDrag = null;
-    if (placing) placing.lassoPts = null;
+    if (placing) { placing.lassoPts = null; placing.routePts = null; }
     startPinch();
     return;
   }
   if (activePts.size > 2) return;
   const [x, y] = toWall(e);
+  if (placing && placing.routeOn) {
+    const [rx, ry] = toWallRaw(e);
+    placing.routePts = [rx, ry];
+    render();
+    return;
+  }
   if (placing && placing.lassoOn) {
     const [rx, ry] = toWallRaw(e);
     placing.lassoPts = [rx, ry];
@@ -2018,6 +2069,12 @@ display.addEventListener("pointermove", (e) => {
     render();
     return;
   }
+  if (placing && placing.routePts) {
+    const [rx, ry] = toWallRaw(e);
+    const a = placing.routePts, n = a.length;
+    if (Math.hypot(rx - a[n - 2], ry - a[n - 1]) * cam.s >= 4) { a.push(rx, ry); render(); }
+    return;
+  }
   if (placing && placing.lassoPts) {
     const [rx, ry] = toWallRaw(e);
     const a = placing.lassoPts, n = a.length;
@@ -2054,7 +2111,7 @@ display.addEventListener("pointermove", (e) => {
     render();
     return;
   }
-  if (placing && !dragging && e.pointerType === "mouse" && !activePts.size && !placing.lassoOn) {
+  if (placing && !dragging && e.pointerType === "mouse" && !activePts.size && !placing.lassoOn && !placing.routeOn) {
     const [rx, ry] = toWallRaw(e);
     plCursor(placingGrab(rx, ry, "mouse") || (placingInside(rx, ry) ? { kind: "move" } : null));
   }
@@ -2200,6 +2257,11 @@ function pointerEnd(e) {
     dragging = false;
     rotating = null; scaling = null;
     genDrag = null;
+    if (placing && placing.routePts) {
+      const pts = placing.routePts;
+      placing.routePts = null;
+      if (finishRoute(pts)) setRouteMode(false); else render();
+    }
     if (placing && placing.lassoPts) {
       const pts = placing.lassoPts;
       placing.lassoPts = null;
@@ -2562,6 +2624,27 @@ function drawPlacing(ctx) {
     ctx.strokeRect(sx * w / 2 - hs / 2, sy * h / 2 - hs / 2, hs, hs);
   }
   ctx.restore();
+  if (p.gif && (p.route || p.routePts)) {
+    /* the route as a dashed line, and a faded copy travelling it right now */
+    const pts = p.routePts || p.route.p.map((v, i) => v + (i % 2 ? p.y : p.x));
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]);
+    ctx.lineWidth = 3 / cam.s; ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.stroke();
+    ctx.setLineDash([10 / cam.s, 8 / cam.s]); ctx.strokeStyle = "#4a90d9"; ctx.stroke();
+    ctx.restore();
+    if (p.route) {
+      const rt = { p: p.route.p, sp: +pbSp.value, ts: p.route.ts, bf: pbBf.checked, turn: pbTurn.checked };
+      const [dx, dy, a] = routeAt(rt, Date.now());
+      ctx.save();
+      ctx.translate(p.x + dx, p.y + dy);
+      ctx.rotate(p.rot + (rt.turn ? a : 0));
+      if (p.flip) ctx.scale(-1, 1);
+      ctx.globalAlpha = p.op * 0.7;
+      sheetFrame(ctx, p.img, p.meta, p.idx < 0 ? 0 : p.idx, -w / 2, -h / 2, w, h);
+      ctx.restore();
+    }
+  }
   if (p.lassoPts && p.lassoPts.length >= 4) {
     const a = p.lassoPts;
     ctx.save();
@@ -2624,6 +2707,11 @@ document.getElementById("pb-place").addEventListener("click", () => {
     };
     if (pbUnder.checked) op.under = 1;
     if (p.flip) op.fl = 1;
+    if (p.route) {
+      op.rt = { p: p.route.p, sp: +pbSp.value, ts: Date.now() };
+      if (pbBf.checked) op.rt.bf = 1;
+      if (pbTurn.checked) op.rt.turn = 1;
+    }
     placing = null;
     resetPlaceBar();
     enqueue(op); publish(op);
@@ -2670,6 +2758,8 @@ function resetPlaceBar() {
   pbToneRow.style.display = "none";
   pbHint.textContent = pbHintText;
   pbPlace.disabled = false;
+  pbRoute.style.display = "none"; pbRoute.classList.remove("on");
+  pbUnroute.style.display = pbSpRow.style.display = pbBfRow.style.display = pbTurnRow.style.display = "none";
   pbLasso.style.display = ""; pbLasso.classList.remove("on");
   pbUnlasso.style.display = "none";
 }
@@ -2750,6 +2840,47 @@ function finishPlaceLasso(pts) {
   p.x += ox * c - oy * s; p.y += ox * s + oy * c;
   pbUnlasso.style.display = "";
   placingRefresh();
+  return true;
+}
+
+/* ---------- Route on the place bar (GIFs / videos) ---------- */
+const pbRoute = document.getElementById("pb-route"), pbUnroute = document.getElementById("pb-unroute");
+const pbSp = document.getElementById("pb-sp"), pbBf = document.getElementById("pb-bf"), pbTurn = document.getElementById("pb-turn");
+const pbSpRow = document.getElementById("pb-sp-row"), pbBfRow = document.getElementById("pb-bf-row"), pbTurnRow = document.getElementById("pb-turn-row");
+const routeHint = "Route: drag the path you want it to travel. It starts where you start dragging. Esc stops.";
+function setRouteMode(on) {
+  const p = placing;
+  if (!p || !p.gif) return;
+  p.routeOn = on; p.routePts = null;
+  pbRoute.classList.toggle("on", on);
+  pbHint.textContent = on ? routeHint : (p.route ? "It travels the dashed line (the faded copy shows it moving). Drag it to shift the whole route." : placeHint());
+  display.style.cursor = on ? "crosshair" : "";
+  render();
+}
+function showRouteRows() {
+  const has = !!(placing && placing.route);
+  pbUnroute.style.display = pbSpRow.style.display = pbBfRow.style.display = pbTurnRow.style.display = has ? "" : "none";
+}
+pbRoute.addEventListener("click", () => { if (placing) setRouteMode(!placing.routeOn); });
+pbUnroute.addEventListener("click", () => { if (!placing) return; placing.route = null; showRouteRows(); setRouteMode(false); });
+[pbSp, pbBf, pbTurn].forEach(el => el.addEventListener("input", render));
+pbBf.addEventListener("change", render); pbTurn.addEventListener("change", render);
+/* pts = the drawn path in wall coordinates */
+function finishRoute(pts) {
+  const p = placing;
+  if (!p || pts.length < 4) return false;
+  let len = 0;
+  for (let i = 2; i < pts.length; i += 2) len += Math.hypot(pts[i] - pts[i - 2], pts[i + 1] - pts[i - 1]);
+  if (len < 30) { showBanner("drag a longer path for it to travel"); return false; }
+  /* thin it to at most ~300 points */
+  const k = Math.max(1, Math.ceil(pts.length / 2 / 300));
+  const x0 = pts[0], y0 = pts[1], q = [];
+  for (let i = 0; i < pts.length; i += 2 * k) q.push(Math.round(pts[i] - x0), Math.round(pts[i + 1] - y0));
+  const n = pts.length;
+  if ((n / 2 - 1) % k) q.push(Math.round(pts[n - 2] - x0), Math.round(pts[n - 1] - y0)); /* keep the end */
+  p.route = { p: q, ts: Date.now() };
+  p.x = x0; p.y = y0;
+  showRouteRows();
   return true;
 }
 
@@ -3081,6 +3212,7 @@ async function beginGif(buf, type) {
   pbUnderRow.style.display = "";
   pbNegRow.style.display = "none"; pbStRow.style.display = "none"; /* No background stays: it runs frame by frame */
   pbLasso.style.display = "none";
+  pbRoute.style.display = "";
   closeGifBar();
   placeBar.style.display = "flex";
   startGifLoop();
@@ -4234,6 +4366,7 @@ function snapshotGifs(w, h) {
       sheet: o.sheet, fw: o.fw, fh: o.fh, n: o.n, cols: o.cols, d: o.d || [100] };
     if (o.under) r.under = 1;
     if (o.fl) r.fl = 1;
+    if (o.rt) r.rt = { p: o.rt.p, sp: o.rt.sp, ts: o.rt.ts, bf: o.rt.bf || 0, turn: o.rt.turn || 0 };
     /* rubbed with the GIF Eraser? then its mask goes along */
     const a = inst.maskCtx.getImageData(0, 0, o.fw, o.fh).data;
     for (let i = 3; i < a.length; i += 4) if (a[i] < 255) { r.mask = inst.mask.toDataURL("image/png"); break; }
@@ -4537,6 +4670,7 @@ window.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
   if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (placing && placing.gif && placing.routeOn && e.key === "Escape") { setRouteMode(false); return; }
   if (placing && !placing.gif && pbLasso.style.display !== "none") {
     if (k === "l") { setPlaceLasso(!placing.lassoOn); return; }
     if (e.key === "Escape" && placing.lassoOn) { setPlaceLasso(false); return; }

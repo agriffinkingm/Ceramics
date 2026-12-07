@@ -297,6 +297,29 @@ function gifFrame(m, t) {
   for (let i = 0; i < m.d.length; i++) { if (t < m.d[i]) return i; t -= m.d[i]; }
   return 0;
 }
+/* travelling GIFs — a copy of graff.html's routeAt (keep in step) */
+const routeCache = new WeakMap();
+function routeAt(rt, ms) {
+  let c = routeCache.get(rt);
+  const p = rt.p;
+  if (!c) {
+    const cum = [0];
+    for (let i = 2; i < p.length; i += 2) cum.push(cum[cum.length - 1] + Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]));
+    c = { cum, len: cum[cum.length - 1] };
+    routeCache.set(rt, c);
+  }
+  if (!(c.len > 0) || p.length < 4) return [p[0] || 0, p[1] || 0, 0];
+  let d = Math.max(0, (ms - (rt.ts || 0)) / 1000 * (rt.sp || 200)), back = false;
+  if (rt.bf) { d %= 2 * c.len; if (d > c.len) { d = 2 * c.len - d; back = true; } }
+  else d %= c.len;
+  let lo = 0, hi = c.cum.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (c.cum[m] <= d) lo = m; else hi = m; }
+  const seg = (c.cum[hi] - c.cum[lo]) || 1, t = (d - c.cum[lo]) / seg;
+  const x0 = p[lo * 2], y0 = p[lo * 2 + 1], x1 = p[hi * 2], y1 = p[hi * 2 + 1];
+  let a = Math.atan2(y1 - y0, x1 - x0);
+  if (back) a += Math.PI;
+  return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, a];
+}
 const players = [null, null];  /* one per layer */
 function stopGifs(li) { if (players[li]) { cancelAnimationFrame(players[li].raf); players[li] = null; } }
 async function playGifs(li, g) {
@@ -322,15 +345,20 @@ async function playGifs(li, g) {
       if (!!m.under !== under) continue;
       ctx.save();
       ctx.scale(cv.width / W, cv.height / H);
-      ctx.translate(m.x, m.y); ctx.rotate(m.rot || 0);
+      let x = m.x, y = m.y, a = 0;
+      if (m.rt) { const r = routeAt(m.rt, Date.now()); x += r[0]; y += r[1]; if (m.rt.turn) a = r[2]; }
+      ctx.translate(x, y); ctx.rotate((m.rot || 0) + a);
       if (m.fl) ctx.scale(-1, 1);
       ctx.globalAlpha = m.op == null ? 1 : m.op;
       ctx.drawImage(q.cmp, -m.w / 2, -m.h / 2, m.w, m.h);
       ctx.restore();
     }
   };
+  const travels = gifs.some(q => q.m.rt);
+  let lastMove = 0;
   const tick = (now) => {
-    let moved = false;
+    let moved = travels && now - lastMove > 33;
+    if (moved) lastMove = now;
     for (const q of gifs) {
       const m = q.m, i = gifFrame(m, now - t0);
       if (i === q.idx) continue;
