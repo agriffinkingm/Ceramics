@@ -780,7 +780,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07g";
+const BUILD = "2026-12-07h";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -3152,6 +3152,12 @@ async function giphySearch(q) {
   if (!GIPHY_KEY) { gridMsg("GIPHY search needs a key — add <code>GIPHY_KEY</code> in graff.html (developers.giphy.com). Paste a link or use 📁 File meanwhile."); return; }
   if (q === gifLastQ) return;
   gifLastQ = q;
+  if (!q) {
+    /* nothing typed = nothing shown: no wall of trending GIFs, just the way in */
+    ++gifSeq;
+    gifGrid.innerHTML = ""; gifGrid.classList.remove("open");
+    return;
+  }
   const seq = ++gifSeq;
   gridMsg(q ? "searching “" + q.replace(/</g, "&lt;") + "”…" : "loading trending…");
   const url = q
@@ -3199,7 +3205,7 @@ function openGifBar() {
   if (placing || gifBusy) return;
   gifBar.style.display = "flex";
   gifQ.focus();
-  if (!gifGrid.classList.contains("open")) giphySearch(gifQ.value); /* trending on first open */
+  /* opens quiet: GIPHY results only once you type a search */
 }
 function closeGifBar() { gifBar.style.display = "none"; clearTimeout(gifSearchTimer); }
 function gifSrcUrl(u) {
