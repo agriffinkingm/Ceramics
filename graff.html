@@ -783,7 +783,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07j";
+const BUILD = "2026-12-07k";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -2187,7 +2187,20 @@ display.addEventListener("pointermove", (e) => {
   }
   if (placing && placing.routePts) {
     const [rx, ry] = toWallRaw(e);
-    const a = placing.routePts, n = a.length;
+    const a = placing.routePts;
+    if (e.shiftKey) {
+      /* ⇧ = a straight run from where ⇧ went down (Ctrl/⌘ also locks it level or upright);
+         let go of ⇧ and the path carries on freehand from the end of the straight bit */
+      if (placing.routeAnchor == null) placing.routeAnchor = a.length;
+      const k = placing.routeAnchor, x0 = a[k - 2], y0 = a[k - 1];
+      const [sx, sy] = axisSnap(e, x0, y0, [rx, ry]);
+      a.length = k;
+      if (Math.hypot(sx - x0, sy - y0) * cam.s >= 1) a.push(sx, sy);
+      render();
+      return;
+    }
+    placing.routeAnchor = null;
+    const n = a.length;
     if (Math.hypot(rx - a[n - 2], ry - a[n - 1]) * cam.s >= 4) { a.push(rx, ry); render(); }
     return;
   }
@@ -2375,7 +2388,7 @@ function pointerEnd(e) {
     genDrag = null;
     if (placing && placing.routePts) {
       const pts = placing.routePts;
-      placing.routePts = null;
+      placing.routePts = null; placing.routeAnchor = null;
       if (finishRoute(pts)) setRouteMode(false); else render();
     }
     if (placing && placing.lassoPts) {
@@ -2993,7 +3006,7 @@ const pbSpRow = document.getElementById("pb-sp-row"), pbBfRow = document.getElem
 const pbEs = document.getElementById("pb-es"), pbEsRow = document.getElementById("pb-es-row"), pbEsVal = document.getElementById("pb-es-val");
 pbEs.addEventListener("input", () => { pbEsVal.textContent = pbEs.value + "%"; render(); });
 function setEs(v) { pbEs.value = v; pbEsVal.textContent = v + "%"; }
-const routeHint = "Route: drag the path you want it to travel. It starts where you start dragging. Esc stops.";
+const routeHint = "Route: drag the path you want it to travel. It starts where you start dragging. Hold ⇧ for a straight line (⇧+Ctrl/⌘ keeps it level or upright). Esc stops.";
 function setRouteMode(on) {
   const p = placing;
   if (!p || !p.gif) return;
