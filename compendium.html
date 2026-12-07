@@ -323,6 +323,7 @@ async function playGifs(li, g) {
       ctx.save();
       ctx.scale(cv.width / W, cv.height / H);
       ctx.translate(m.x, m.y); ctx.rotate(m.rot || 0);
+      if (m.fl) ctx.scale(-1, 1);
       ctx.globalAlpha = m.op == null ? 1 : m.op;
       ctx.drawImage(q.cmp, -m.w / 2, -m.h / 2, m.w, m.h);
       ctx.restore();

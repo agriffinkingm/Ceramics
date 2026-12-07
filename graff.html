@@ -749,7 +749,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07a";
+const BUILD = "2026-12-07b";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1299,7 +1299,8 @@ function loadImg(src) {
    A GIF can't be drawn animated by drawImage (browsers give you frame 0), so the
    uploader's browser decodes it ONCE (decoder below), packs the frames into a
    sprite sheet (webp/png data URL) and publishes a "g" op:
-     { t:"g", x,y,w,h, rot, op, sheet, fw, fh, n, cols, d:[ms…], ow, oh, under? }
+     { t:"g", x,y,w,h, rot, op, sheet, fw, fh, n, cols, d:[ms…], ow, oh, under?, fl? }
+   fl:1 = mirrored left-right (in the GIF's own frame, after the turn) — Dec 2026
    Every viewer just loads the sheet and plays it — one image per GIF, no decoder,
    no per-frame memory. Each live GIF is an instance holding its own alpha MASK
    (frame-sized, starts opaque); the GIF Eraser rubs destination-out into that
@@ -1345,6 +1346,7 @@ function drawGifs(ctx, under, now, only) {
     ctx.save();
     ctx.translate(o.x, o.y);
     ctx.rotate(o.rot || 0);
+    if (o.fl) ctx.scale(-1, 1);
     ctx.globalAlpha = o.op == null ? 1 : o.op;
     ctx.drawImage(inst.cmp, -o.w / 2, -o.h / 2, o.w, o.h);
     ctx.restore();
@@ -1360,6 +1362,7 @@ function gifEraseAll(fn) {
     c.fillStyle = "#000"; c.strokeStyle = "#000";
     c.translate(o.fw / 2, o.fh / 2);
     c.scale(o.fw / o.w, o.fh / o.h);
+    if (o.fl) c.scale(-1, 1); /* mirrored GIF: the eraser lands where you see it */
     c.rotate(-(o.rot || 0));
     c.translate(-o.x, -o.y);
     fn(c);
@@ -2542,6 +2545,7 @@ document.getElementById("pb-place").addEventListener("click", () => {
       ow: p.meta.ow, oh: p.meta.oh
     };
     if (pbUnder.checked) op.under = 1;
+    if (p.flip) op.fl = 1;
     placing = null;
     resetPlaceBar();
     enqueue(op); publish(op);
@@ -2805,7 +2809,7 @@ pbNobg.addEventListener("change", () => {
     bgCutDone({ type: "error", id: p.bgId, msg: "couldn't start" });
   }
 });
-pbFlip.addEventListener("change", () => { if (placing && !placing.gif) { placing.flip = pbFlip.checked; render(); } });
+pbFlip.addEventListener("change", () => { if (placing) { placing.flip = pbFlip.checked; render(); } });
 let gifBusy = false;
 /* ---------- GIPHY search: type, pick, it drops straight into placement ----------
    Public-page key like the Pollinations one — Giphy's free tier is rate-limited
@@ -2899,7 +2903,6 @@ async function beginGif(buf) {
   pbUnder.checked = false;
   resetPlaceBar();
   pbUnderRow.style.display = "";
-  pbFlipRow.style.display = "none"; /* sprite sheets aren't mirrored (yet) */
   pbNegRow.style.display = "none"; pbNobgRow.style.display = "none"; pbStRow.style.display = "none";
   pbLasso.style.display = "none";
   closeGifBar();
@@ -4047,6 +4050,7 @@ function snapshotGifs(w, h) {
     const r = { x: Math.round(o.x), y: Math.round(o.y), w: Math.round(o.w), h: Math.round(o.h), rot: o.rot || 0, op: o.op == null ? 1 : o.op,
       sheet: o.sheet, fw: o.fw, fh: o.fh, n: o.n, cols: o.cols, d: o.d || [100] };
     if (o.under) r.under = 1;
+    if (o.fl) r.fl = 1;
     /* rubbed with the GIF Eraser? then its mask goes along */
     const a = inst.maskCtx.getImageData(0, 0, o.fw, o.fh).data;
     for (let i = 3; i < a.length; i += 4) if (a[i] < 255) { r.mask = inst.mask.toDataURL("image/png"); break; }
