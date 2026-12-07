@@ -786,7 +786,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07m";
+const BUILD = "2026-12-07n";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -4890,6 +4890,8 @@ window.addEventListener("keydown", (e) => {
     if (k === "l") { setPlaceLasso(!placing.lassoOn); return; }
     if (e.key === "Escape" && placing.lassoOn) { setPlaceLasso(false); return; }
   }
+  /* Esc backs out of a GIF / video you're placing or editing — nothing is placed or changed */
+  if (placing && placing.gif && e.key === "Escape") { document.getElementById("pb-cancel").click(); return; }
   if (k === "p") setTool("brush");
   else if (k === "a") setTool("air");
   else if (k === "s") setTool("smudge");
