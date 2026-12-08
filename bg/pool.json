@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-04-0257-0",
-  "image": "pool-2026-12-04-0257-0.jpg",
-  "headline": "Facing realities of living in Okanagan desert climate",
-  "url": "https://kelownacapnews.com/2026/12/03/facing-realities-of-living-in-okanagan-desert-climate/",
-  "outlet": "kelownacapnews.com",
-  "t": "2026-12-04T07:57:43+00:00",
-  "vista": 7.0,
-  "hash": 258759147327
- },
- {
-  "id": "2026-12-05",
-  "image": "pool-2026-12-05.jpg",
-  "headline": "The Failure of Global Elites",
-  "url": "https://www.resilience.org/stories/2026-12-04/the-failure-of-global-elites/",
-  "outlet": "resilience.org",
-  "t": "2026-12-04T15:18:35+00:00",
-  "hash": 4294967295
- },
- {
-  "id": "2026-12-05-b",
-  "image": "pool-2026-12-05-b.jpg",
-  "headline": "Damaged Methuen , Massachusetts home to be demolished after gas leak , explosion",
-  "url": "https://cedarnews.net/newstasks/1234799/explosion-damaged-methuen-massachusetts-home-demolished-gas/",
-  "outlet": "cedarnews.net",
-  "t": "2026-12-04T15:18:35+00:00",
-  "hash": 72393097682411007
- },
- {
   "id": "2026-12-05-c",
   "image": "pool-2026-12-05-c.jpg",
   "headline": "Explosion at South Elementary construction site in West Fargo injures 1 , starts small roof fire",
@@ -166,5 +138,32 @@
   "outlet": "wtvbam.com",
   "t": "2026-12-07T20:07:40+00:00",
   "hash": 56242011817103236
+ },
+ {
+  "id": "2026-12-09",
+  "image": "pool-2026-12-09.jpg",
+  "headline": "Lake Powell water level rises 25 feet from record low",
+  "url": "https://tucson.com/news/state-regional/government-politics/article_dde08604-fae7-41f4-b3f4-bf3b4e96da56.html",
+  "outlet": "tucson.com",
+  "t": "2026-12-08T18:15:51+00:00",
+  "hash": 903507062393027744
+ },
+ {
+  "id": "2026-12-09-b",
+  "image": "pool-2026-12-09-b.jpg",
+  "headline": "Hawaiian Electric to conduct quarterly aerial line inspections on Big Island : Big Island Now",
+  "url": "https://bigislandnow.com/2026/12/07/hawaiian-electric-to-conduct-quarterly-aerial-line-inspections-on-big-island/",
+  "outlet": "bigislandnow.com",
+  "t": "2026-12-08T18:15:51+00:00",
+  "hash": 7275838960247406399
+ },
+ {
+  "id": "2026-12-09-c",
+  "image": "pool-2026-12-09-c.jpg",
+  "headline": "A . I . Agents Need Managers , Too . Companies Havent Budgeted for Them",
+  "url": "https://observer.com/2026/12/why-companies-need-a-new-kind-of-manager-to-run-ai-agents/",
+  "outlet": "observer.com",
+  "t": "2026-12-08T18:15:51+00:00",
+  "hash": 9160040302613831196
  }
 ]

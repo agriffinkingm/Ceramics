@@ -579,5 +579,12 @@
   "url": "https://www.eastlondonadvertiser.co.uk/news/national/26791517.two-dead-russia-pummels-kyiv-ballistic-missiles/",
   "outlet": "eastlondonadvertiser.co.uk",
   "method": "crop-fallback"
+ },
+ {
+  "id": "2026-12-09",
+  "headline": "Lake Powell water level rises 25 feet from record low",
+  "url": "https://tucson.com/news/state-regional/government-politics/article_dde08604-fae7-41f4-b3f4-bf3b4e96da56.html",
+  "outlet": "tucson.com",
+  "method": "crop"
  }
 ]
