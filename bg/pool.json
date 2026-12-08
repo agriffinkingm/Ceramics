@@ -1,24 +1,5 @@
 [
  {
-  "id": "2026-12-05-c",
-  "image": "pool-2026-12-05-c.jpg",
-  "headline": "Explosion at South Elementary construction site in West Fargo injures 1 , starts small roof fire",
-  "url": "https://www.kfyrtv.com/2026/12/03/explosion-south-elementary-construction-site-west-fargo-injures-1-starts-small-roof-fire/",
-  "outlet": "kfyrtv.com",
-  "t": "2026-12-04T15:18:35+00:00",
-  "hash": 15118149085175
- },
- {
-  "id": "2026-12-05-0239-0",
-  "image": "pool-2026-12-05-0239-0.jpg",
-  "headline": "State weather authorities report an uneventful 2026 Atlantic hurricane season with only 10 storms",
-  "url": "https://riviera-maya-news.com/state-weather-authorities-report-an-uneventful-2026-atlantic-hurricane-season-with-only-10-storms/2026.html",
-  "outlet": "riviera-maya-news.com",
-  "t": "2026-12-05T07:39:55+00:00",
-  "vista": 9.0,
-  "hash": 902058587382548229
- },
- {
   "id": "2026-12-06",
   "image": "pool-2026-12-06.jpg",
   "headline": "M4 . 3 earthquake strikes near Ju\u00e1rez , Mexico",
@@ -165,5 +146,25 @@
   "outlet": "observer.com",
   "t": "2026-12-08T18:15:51+00:00",
   "hash": 9160040302613831196
+ },
+ {
+  "id": "2026-12-08-1403-0",
+  "image": "pool-2026-12-08-1403-0.jpg",
+  "headline": "Pocket veto : How a single governor can sink a federal conservation deal years in the making",
+  "url": "https://baxterbulletin.com/syndicated/pocket-veto-how-a-single-governor-can-sink-a-federal-conservation-deal-years-in-the-making",
+  "outlet": "baxterbulletin.com",
+  "t": "2026-12-08T19:03:46+00:00",
+  "vista": 9.0,
+  "hash": 264915602439423
+ },
+ {
+  "id": "2026-12-08-1403-1",
+  "image": "pool-2026-12-08-1403-1.jpg",
+  "headline": "Developing El Ni\u00f1o season could mean saturated hillsides and more landslides",
+  "url": "https://www.sbsun.com/2026/12/08/developing-el-nino-season-could-mean-saturated-hillsides-and-more-landslides/",
+  "outlet": "sbsun.com",
+  "t": "2026-12-08T19:03:46+00:00",
+  "vista": 8.0,
+  "hash": 4177150244674040599
  }
 ]
