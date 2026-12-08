@@ -1,23 +1,5 @@
 [
  {
-  "id": "2026-12-06",
-  "image": "pool-2026-12-06.jpg",
-  "headline": "M4 . 3 earthquake strikes near Ju\u00e1rez , Mexico",
-  "url": "https://cedarnews.net/newstasks/1239790/m4-3-earthquake-strikes-near-juarez-mexico/",
-  "outlet": "cedarnews.net",
-  "t": "2026-12-05T15:56:41+00:00",
-  "hash": 72057594037927680
- },
- {
-  "id": "2026-12-06-b",
-  "image": "pool-2026-12-06-b.jpg",
-  "headline": "East Devon came within weeks of water cuts , councillor says",
-  "url": "https://www.midweekherald.co.uk/news/26791546.east-devon-came-within-weeks-water-cuts-councillor-says/",
-  "outlet": "midweekherald.co.uk",
-  "t": "2026-12-05T15:56:41+00:00",
-  "hash": 14162708322278570110
- },
- {
   "id": "2026-12-06-c",
   "image": "pool-2026-12-06-c.jpg",
   "headline": "Costs are high for Sudan voluntary food kitchens , but a lifeline for many | Humanitarian Crises News",
@@ -166,5 +148,25 @@
   "t": "2026-12-08T19:03:46+00:00",
   "vista": 8.0,
   "hash": 4177150244674040599
+ },
+ {
+  "id": "2026-12-08-1453-0",
+  "image": "pool-2026-12-08-1453-0.jpg",
+  "headline": "Community space and orchard near Cheddar Reservoir approved",
+  "url": "https://www.somersetcountygazette.co.uk/news/26797410.community-space-orchard-near-cheddar-reservoir-approved/",
+  "outlet": "somersetcountygazette.co.uk",
+  "t": "2026-12-08T19:53:00+00:00",
+  "vista": 9.0,
+  "hash": 18446462598980436223
+ },
+ {
+  "id": "2026-12-08-1453-1",
+  "image": "pool-2026-12-08-1453-1.jpg",
+  "headline": "Finding Your Balance In Phuket",
+  "url": "https://www.femina.in/travel/international/finding-your-balance-in-phuket-292093.html",
+  "outlet": "femina.in",
+  "t": "2026-12-08T19:53:00+00:00",
+  "vista": 9.0,
+  "hash": 8086230929338761215
  }
 ]
