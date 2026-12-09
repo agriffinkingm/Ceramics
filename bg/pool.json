@@ -1,34 +1,5 @@
 [
  {
-  "id": "2026-12-06-c",
-  "image": "pool-2026-12-06-c.jpg",
-  "headline": "Costs are high for Sudan voluntary food kitchens , but a lifeline for many | Humanitarian Crises News",
-  "url": "https://www.aljazeera.com/features/2026/12/5/costs-are-high-for-sudans-voluntary-food-kitchens-but-a-lifeline-for-many",
-  "outlet": "aljazeera.com",
-  "t": "2026-12-05T15:56:41+00:00",
-  "hash": 868647232721592079
- },
- {
-  "id": "2026-12-05-1139-0",
-  "image": "pool-2026-12-05-1139-0.jpg",
-  "headline": "Drowned in sticky syrup : the horrifying story of the Boston Molasses Disaster",
-  "url": "https://www.historyextra.com/membership/drowned-in-sticky-syrup-the-horrifying-story-of-the-boston-molasses-disaster/",
-  "outlet": "historyextra.com",
-  "t": "2026-12-05T16:39:27+00:00",
-  "vista": 8.0,
-  "hash": 16214379761190039807
- },
- {
-  "id": "2026-12-05-1529-0",
-  "image": "pool-2026-12-05-1529-0.jpg",
-  "headline": "Calendar swap would help offset flood days Broward students might return from winter break early",
-  "url": "https://cedarnews.net/newstasks/1239793/calendar-swap-would-help-offset-flood-days/",
-  "outlet": "cedarnews.net",
-  "t": "2026-12-05T20:29:38+00:00",
-  "vista": 9.0,
-  "hash": 135232749567
- },
- {
   "id": "2026-12-06-0227-0",
   "image": "pool-2026-12-06-0227-0.jpg",
   "headline": "Satellite study reveals accelerated sinking of several African coastal cities",
@@ -168,5 +139,32 @@
   "t": "2026-12-08T19:53:00+00:00",
   "vista": 9.0,
   "hash": 8086230929338761215
+ },
+ {
+  "id": "2026-12-10",
+  "image": "pool-2026-12-10.jpg",
+  "headline": "S\u00e3o Paulo Court Limits Pepper Spray on Homeless People",
+  "url": "https://www.riotimesonline.com/sao-paulo-court-limits-pepper-spray-homeless/",
+  "outlet": "riotimesonline.com",
+  "t": "2026-12-09T20:47:20+00:00",
+  "hash": 2377973460525121535
+ },
+ {
+  "id": "2026-12-10-b",
+  "image": "pool-2026-12-10-b.jpg",
+  "headline": "Lancaster , Pa . building collapse shuts down road",
+  "url": "https://www.wgal.com/article/pa-lancaster-building-collapse/74627628",
+  "outlet": "wgal.com",
+  "t": "2026-12-09T20:47:20+00:00",
+  "hash": 18392550791053280768
+ },
+ {
+  "id": "2026-12-10-c",
+  "image": "pool-2026-12-10-c.jpg",
+  "headline": "Rocket man - Taipei Times",
+  "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/09/2003869122",
+  "outlet": "taipeitimes.com",
+  "t": "2026-12-09T20:47:20+00:00",
+  "hash": 31395153285233689
  }
 ]
