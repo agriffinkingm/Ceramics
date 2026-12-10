@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-06-0227-0",
-  "image": "pool-2026-12-06-0227-0.jpg",
-  "headline": "Satellite study reveals accelerated sinking of several African coastal cities",
-  "url": "https://kenya-today.com/report-satellite-study-reveals-accelerated-sinking-of-several-african-coastal-cities-34647/",
-  "outlet": "kenya-today.com",
-  "t": "2026-12-06T07:27:56+00:00",
-  "vista": 9.0,
-  "hash": 16777215
- },
- {
-  "id": "2026-12-07",
-  "image": "pool-2026-12-07.jpg",
-  "headline": "Plateau killings :  Declare state of emergency  - Nigerians erupt",
-  "url": "https://dailypost.ng/2026/12/05/plateau-killings-declare-a-state-of-emergency-enough-of-the-plea-nigerians-erupt-over-silence-in-fresh-deaths/",
-  "outlet": "dailypost.ng",
-  "t": "2026-12-06T15:57:32+00:00",
-  "hash": 3491619556509352960
- },
- {
-  "id": "2026-12-07-b",
-  "image": "pool-2026-12-07-b.jpg",
-  "headline": "Somalia : A Misunderstood Statecraft Or Misunderstood Federalism ? - OpEd",
-  "url": "https://www.eurasiareview.com/06122026-somalia-a-misunderstood-statecraft-or-misunderstood-federalism-oped/",
-  "outlet": "eurasiareview.com",
-  "t": "2026-12-06T15:57:32+00:00",
-  "hash": 686161329524768767
- },
- {
   "id": "2026-12-07-c",
   "image": "pool-2026-12-07-c.jpg",
   "headline": "Elon Musk SpaceX Just Gave Bloom Energy Investors 4 . 3 Billion Reasons to Be Optimistic",
@@ -166,5 +138,32 @@
   "outlet": "taipeitimes.com",
   "t": "2026-12-09T20:47:20+00:00",
   "hash": 31395153285233689
+ },
+ {
+  "id": "2026-12-11",
+  "image": "pool-2026-12-11.jpg",
+  "headline": "US Air Force needs multiple large combat drone designs for different missions , general says",
+  "url": "https://www.defensenews.com/industry/techwatch/2026/12/09/us-air-force-needs-multiple-large-combat-drone-designs-for-different-missions-general-says/",
+  "outlet": "defensenews.com",
+  "t": "2026-12-10T14:25:57+00:00",
+  "hash": 341165203455
+ },
+ {
+  "id": "2026-12-11-b",
+  "image": "pool-2026-12-11-b.jpg",
+  "headline": "Inside the secret concrete bunkers built to hide Hitler mobile command train",
+  "url": "https://kesq.com/entertainment/cnn-style/2026/12/09/inside-the-secret-concrete-bunkers-built-to-hide-hitlers-mobile-command-train/",
+  "outlet": "kesq.com",
+  "t": "2026-12-10T14:25:57+00:00",
+  "hash": 1159703399415872766
+ },
+ {
+  "id": "2026-12-11-c",
+  "image": "pool-2026-12-11-c.jpg",
+  "headline": "Woman tossed baby to neighbors below , then jumped to escape South Carolina apartment fire , officials say",
+  "url": "https://www.wqad.com/article/news/nation-world/woman-tossed-baby-from-balcony-south-carolina-apartment-fire/507-85a39e30-1c78-4c9f-af60-862755aef60c",
+  "outlet": "wqad.com",
+  "t": "2026-12-10T14:25:57+00:00",
+  "hash": 553866162159
  }
 ]

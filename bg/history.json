@@ -593,5 +593,12 @@
   "url": "https://www.riotimesonline.com/sao-paulo-court-limits-pepper-spray-homeless/",
   "outlet": "riotimesonline.com",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-11",
+  "headline": "US Air Force needs multiple large combat drone designs for different missions , general says",
+  "url": "https://www.defensenews.com/industry/techwatch/2026/12/09/us-air-force-needs-multiple-large-combat-drone-designs-for-different-missions-general-says/",
+  "outlet": "defensenews.com",
+  "method": "outpaint"
  }
 ]
