@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-07-c",
-  "image": "pool-2026-12-07-c.jpg",
-  "headline": "Elon Musk SpaceX Just Gave Bloom Energy Investors 4 . 3 Billion Reasons to Be Optimistic",
-  "url": "https://www.fool.com/investing/2026/12/05/elon-musk-spacex-just-gave-bloom-energy-investors-4-3-billion-reasons-to-be-optimistic/",
-  "outlet": "fool.com",
-  "t": "2026-12-06T15:57:32+00:00",
-  "hash": 16495152836519018046
- },
- {
   "id": "2026-12-06-1531-0",
   "image": "pool-2026-12-06-1531-0.jpg",
   "headline": "There a Little - Known Way to Cruise for Less and It Might Be the Best Way to Travel",
@@ -165,5 +156,15 @@
   "outlet": "wqad.com",
   "t": "2026-12-10T14:25:57+00:00",
   "hash": 553866162159
+ },
+ {
+  "id": "2026-12-10-1942-0",
+  "image": "pool-2026-12-10-1942-0.jpg",
+  "headline": "Fyre Festival announces 2027 comeback in Fiji",
+  "url": "https://www.fox4news.com/news/fyre-festival-announces-2027-comeback-fiji",
+  "outlet": "fox4news.com",
+  "t": "2026-12-11T00:42:05+00:00",
+  "vista": 10.0,
+  "hash": 63324160226789375
  }
 ]
