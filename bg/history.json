@@ -600,5 +600,12 @@
   "url": "https://www.defensenews.com/industry/techwatch/2026/12/09/us-air-force-needs-multiple-large-combat-drone-designs-for-different-missions-general-says/",
   "outlet": "defensenews.com",
   "method": "outpaint"
+ },
+ {
+  "id": "2026-12-12",
+  "headline": "15 favourite holiday destinations picked by travel writers | Central Western Daily",
+  "url": "https://www.centralwesterndaily.com.au/story/9406164/15-favourite-holiday-destinations-picked-by-travel-writers/",
+  "outlet": "centralwesterndaily.com.au",
+  "method": "crop-flat"
  }
 ]

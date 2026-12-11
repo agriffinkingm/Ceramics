@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-06-1531-0",
-  "image": "pool-2026-12-06-1531-0.jpg",
-  "headline": "There a Little - Known Way to Cruise for Less and It Might Be the Best Way to Travel",
-  "url": "https://www.aol.com/articles/little-known-way-cruise-less-125900000.html",
-  "outlet": "aol.com",
-  "t": "2026-12-06T20:31:57+00:00",
-  "vista": 8.0,
-  "hash": 4048789084179464191
- },
- {
-  "id": "2026-12-08",
-  "image": "pool-2026-12-08.jpg",
-  "headline": "Two dead as Russia pummels Kyiv with ballistic missiles",
-  "url": "https://www.eastlondonadvertiser.co.uk/news/national/26791517.two-dead-russia-pummels-kyiv-ballistic-missiles/",
-  "outlet": "eastlondonadvertiser.co.uk",
-  "t": "2026-12-07T20:07:40+00:00",
-  "hash": 17941462269288251392
- },
- {
-  "id": "2026-12-08-b",
-  "image": "pool-2026-12-08-b.jpg",
-  "headline": "Indian Firm Patents Collaborative Autonomy System for Drone Swarms",
-  "url": "https://idrw.org/sooryauday-uav-swarm-collaborative-autonomy-patent/",
-  "outlet": "idrw.org",
-  "t": "2026-12-07T20:07:40+00:00",
-  "hash": 17696874551747744524
- },
- {
   "id": "2026-12-08-c",
   "image": "pool-2026-12-08-c.jpg",
   "headline": "Fire destroys hanger at Branch County Memorial Airport",
@@ -166,5 +138,32 @@
   "t": "2026-12-11T00:42:05+00:00",
   "vista": 10.0,
   "hash": 63324160226789375
+ },
+ {
+  "id": "2026-12-12",
+  "image": "pool-2026-12-12.jpg",
+  "headline": "15 favourite holiday destinations picked by travel writers | Central Western Daily",
+  "url": "https://www.centralwesterndaily.com.au/story/9406164/15-favourite-holiday-destinations-picked-by-travel-writers/",
+  "outlet": "centralwesterndaily.com.au",
+  "t": "2026-12-11T09:14:19+00:00",
+  "hash": 35871566856191
+ },
+ {
+  "id": "2026-12-12-b",
+  "image": "pool-2026-12-12-b.jpg",
+  "headline": "Why El Ni\u00f1o hits Europe differently from rest of the world",
+  "url": "https://www.aol.co.uk/articles/why-el-ni-o-hits-142222000.html",
+  "outlet": "aol.co.uk",
+  "t": "2026-12-11T09:14:19+00:00",
+  "hash": 6858989501830723838
+ },
+ {
+  "id": "2026-12-12-c",
+  "image": "pool-2026-12-12-c.jpg",
+  "headline": "Where is the snow ? Wisconsin sees unusually warm temperatures heading into winter",
+  "url": "https://www.wuwm.com/no-snow-wisconsin-sees-unusually-warm-temperatures-heading-into-winter",
+  "outlet": "wuwm.com",
+  "t": "2026-12-11T09:14:19+00:00",
+  "hash": 7728490610687
  }
 ]

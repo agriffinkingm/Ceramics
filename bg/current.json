@@ -1,11 +1,11 @@
 {
- "id": "2026-12-11",
- "image": "current.jpg?v=2026-12-11",
- "activeAt": "2026-12-11T03:33:00-05:00",
- "headline": "US Air Force needs multiple large combat drone designs for different missions , general says",
- "url": "https://www.defensenews.com/industry/techwatch/2026/12/09/us-air-force-needs-multiple-large-combat-drone-designs-for-different-missions-general-says/",
- "outlet": "defensenews.com",
+ "id": "2026-12-12",
+ "image": "current.jpg?v=2026-12-12",
+ "activeAt": "2026-12-12T03:33:00-05:00",
+ "headline": "15 favourite holiday destinations picked by travel writers | Central Western Daily",
+ "url": "https://www.centralwesterndaily.com.au/story/9406164/15-favourite-holiday-destinations-picked-by-travel-writers/",
+ "outlet": "centralwesterndaily.com.au",
  "seendate": "20261209T234500Z",
- "method": "outpaint",
- "generated": "2026-12-10T14:25:57+00:00"
+ "method": "crop-flat",
+ "generated": "2026-12-11T09:14:19+00:00"
 }
