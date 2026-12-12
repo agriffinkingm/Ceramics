@@ -494,6 +494,7 @@
             <ul class="nav-links">
     <li><a href="#ceramics" class="nav-link">ceramics</a></li>
     <li><a href="#2d" class="nav-link">2d</a></li>
+    <li><a href="#aobjects" class="nav-link">Aobjects</a></li>
     <li><a href="graff.html">graff</a></li>
     <li><a href="#games" class="nav-link">games</a></li>
 </ul>
@@ -618,7 +619,7 @@
         { video: 'videos/serpent-disco-tower.mp4', poster: 'images/serpent-disco-tower.jpg', title: 'serpent disco', href: '#serpent-disco', fit: true },
         { src: 'images/me-1.jpg', alt: 'Griffin holding a white cup with red drips, decal of himself crowned and enthroned as a king of cups', title: 'ceramics', href: '#ceramics' },
         { src: 'images/me-6.jpg', alt: 'Painting of a crowned golden griffin with spread wings on a rock in the sea, gold coins and a copper pot beside it', title: 'AI slop', href: '#ai' },
-        { src: 'images/aobject-1.jpg', alt: 'Tall accreted found-object sculpture on clear resin blocks', title: 'sculptures', href: '#sculptures' },
+        { src: 'images/aobject-1.jpg', alt: 'Tall accreted found-object sculpture on clear resin blocks', title: 'Aobjects', href: '#aobjects' },
         { src: 'images/me-2.jpg', alt: 'Griffin sitting cross-legged on a wood floor with a boxer across his lap, holding a fiddle leaf fig in a celadon pot in front of his face', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
         { src: 'images/drawing-7.jpg', alt: 'Pencil and white chalk on toned paper: a horned man on a unicycle facing a tall curly-horned beast with a forked tail', title: 'drawings', href: '#drawings' },
         { graff: true, title: 'compendium', href: 'compendium.html' },
@@ -1576,8 +1577,8 @@
 })();
 </script>
 
-        <!-- Sculptures Section -->
-        <section id="sculptures-section">
+        <!-- Aobjects Section -->
+        <section id="aobjects-section">
             <div class="gallery-grid" id="suGrid"></div>
             <div class="sp-box" id="suBox" role="dialog" aria-modal="true">
                 <div class="sp-stage" id="suStage">
@@ -1597,7 +1598,7 @@
 <script>
 (function () {
     // One entry per piece: first photo is the grid cover
-    var SCULPTURES = [
+    var AOBJECTS = [
         {
             title: 'Aobject Oabject',
             meta: '2022',
@@ -1632,7 +1633,7 @@
     var grid = document.getElementById('suGrid'), box = document.getElementById('suBox'),
         img = document.getElementById('suImg'), piece = null, idx = 0;
     document.body.appendChild(box); // keep the viewer clear of the section's fade-in transform
-    SCULPTURES.forEach(function (p, pi) {
+    AOBJECTS.forEach(function (p, pi) {
         var b = document.createElement('button');
         b.className = 'gallery-item sp-item';
         b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div><div class="sp-m"></div></div>';
@@ -1652,7 +1653,7 @@
         piece.photos.forEach(function (ph, k) { if (Math.abs(k - idx) === 1) new Image().src = ph[0]; });
     }
     function open(pi) {
-        piece = SCULPTURES[pi];
+        piece = AOBJECTS[pi];
         document.getElementById('suT').textContent = piece.title;
         document.getElementById('suM').textContent = piece.meta;
         document.getElementById('suD').textContent = piece.text;
@@ -3406,11 +3407,11 @@ else init();
     'of-me': document.getElementById('of-me-section'),
     'ai': document.getElementById('ai-section'),
     'collages': document.getElementById('collages-section'),
-    'sculptures': document.getElementById('sculptures-section')
+    'aobjects': document.getElementById('aobjects-section')
 };
 
-        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', drawings: '2d', portraits: '2d', 'of-me': '2d', ai: '2d', collages: '2d', sculptures: 'sculptures' };
-        const ALIAS = { '2d': 'drawings', tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
+        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', drawings: '2d', portraits: '2d', 'of-me': '2d', ai: '2d', collages: '2d', aobjects: 'aobjects' };
+        const ALIAS = { sculptures: 'aobjects', '2d': 'drawings', tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles'), sub2 = document.getElementById('sub2d');
         const SUBPARENT = { pets: 'tiles', griffins: 'tiles', 'serpent-disco': 'tiles' };
         function show(key, scroll) {
