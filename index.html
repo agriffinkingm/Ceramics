@@ -414,10 +414,10 @@
 .me-ghess { background: url('images/timur/wood.jpg') center/cover; }
 .me-ghess img { width: 62%; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); transition: transform 0.6s ease; }
 .me-ghess:hover img { transform: scale(1.06); }
-#ptrGrid, #omGrid { display: block; columns: 3; column-gap: 2rem; }
-#ptrGrid .gallery-item, #omGrid .gallery-item { aspect-ratio: auto; background: none; break-inside: avoid; margin-bottom: 2rem; }
-#ptrGrid .gallery-item img, #omGrid .gallery-item img { height: auto; }
-@media (max-width: 900px) { #ptrGrid, #omGrid { columns: 1; } }
+#omGrid { display: block; columns: 3; column-gap: 2rem; }
+#omGrid .gallery-item { aspect-ratio: auto; background: none; break-inside: avoid; margin-bottom: 2rem; }
+#omGrid .gallery-item img { height: auto; }
+@media (max-width: 900px) { #omGrid { columns: 1; } }
 .me-text { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; text-decoration: none; background: var(--clay-warm); padding: 1.5rem; transition: background .3s ease; }
 .me-text h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 2rem; color: var(--stone); margin-bottom: .4rem; }
 .me-text p { font-size: .85rem; color: var(--clay-dark); font-weight: 300; }
@@ -514,7 +514,6 @@
         </div>
         <div class="sub-nav" id="sub2d" hidden>
             <a href="#sketchbook" class="sub-link">sketchbook</a>
-            <a href="#portraits" class="sub-link">portraits</a>
             <a href="#of-me" class="sub-link">of me</a>
             <a href="compendium.html">compendium</a>
             <a href="#collages" class="sub-link">collages</a>
@@ -620,7 +619,7 @@
         { src: 'images/hoya-1.jpg', alt: 'Two-leaf hoya cutting in a small thrown pot glazed speckled blue over a dusky band', title: 'planted', href: '#planted' },
         { video: 'videos/yuna-2-thumb.mp4', poster: 'images/yuna-2.jpg', title: 'animated', href: '#animated', fit: true },
         { src: 'images/thrown-4.jpg', alt: 'Thrown moon jar in a glossy speckled blue-grey glaze breaking dark at the rim', title: 'thrown', href: '#thrown' },
-        { src: 'images/portrait-me.jpg', alt: 'Sepia ink wash self-portrait: a young man with curly hair', title: 'portraits', href: '#portraits' },
+        { src: 'images/portrait-me.jpg', alt: 'Sepia ink wash self-portrait: a young man with curly hair', title: 'sketchbook', href: '#sketchbook' },
         { src: 'images/boxthing-1.jpg', alt: 'Slipcast form', title: 'slipcast', href: '#slipcast' },
         { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' },
         { art: 'ghess', label: 'ghess', href: 'ghess.html' },
@@ -1084,7 +1083,16 @@
         { src: 'images/drawing-30.jpg', alt: 'Pencil drawing on lilac paper: a heavyset tusked figure with zigzag hair and round glasses, a creature perched on his shoulder', plant: '2022' },
         { src: 'images/drawing-31.jpg', alt: 'Pencil drawing: a long-nosed nude figure with bared teeth walking ahead of a horse-headed nude reaching toward him, a snail at its foot', plant: '2022' },
         { src: 'images/drawing-19.jpg', alt: 'Ink drawing: a horned ogre face with a nose ring and tusks, dense hatching', plant: '2021' },
-        { src: 'images/drawing-25.jpg', alt: 'Pencil and charcoal: a dark horned devil and a pale long-nosed man standing nude in yellow grass', plant: '2020' }
+        { src: 'images/drawing-25.jpg', alt: 'Pencil and charcoal: a dark horned devil and a pale long-nosed man standing nude in yellow grass', plant: '2020' },
+        { src: 'images/portrait-me.jpg', alt: 'Sepia ink wash self-portrait: a young man with curly hair, head and shoulders', plant: 'me, 2016' },
+        { src: 'images/drawing-24.jpg', alt: 'Sepia and white painted portrait of a young man with curly hair', plant: 'me, 2016' },
+        { src: 'images/drawing-21.jpg', alt: 'Sepia ink wash portrait of a man in a suit, held up in a room with guitars', plant: 'trump, 2016' },
+        { src: 'images/portrait-slavoj.jpg', alt: 'Painted grey and sepia portrait of Slavoj Zizek, close up, heavy brows and beard', plant: 'slavoj, 2016' },
+        { src: 'images/portrait-carlos.jpg', alt: 'Pencil portrait of a bearded man in a knit beanie and a button-up shirt', plant: 'carlos, 2025' },
+        { src: 'images/drawing-23.jpg', alt: 'Pencil portrait of a man in glasses, shirt and tie', plant: 'stephen, 2016' },
+        { src: 'images/drawing-22.jpg', alt: 'Pencil portrait of a young woman with long hair looking off to the side', plant: 'rene, 2016' },
+        { src: 'images/drawing-16.jpg', alt: 'Pencil portrait study of a woman looking down, heavy hatching', plant: 'grace' },
+        { src: 'images/drawing-20.jpg', alt: 'Ballpoint drawing of a dog lying with its head down', plant: 'franny, 2017' }
     ];
     var grid = document.getElementById('drGrid'), box = document.getElementById('drBox'),
         img = document.getElementById('drImg'), idx = -1;
@@ -1115,83 +1123,6 @@
     document.getElementById('drClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
     img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
     document.getElementById('drStage').addEventListener('click', close);
-    document.addEventListener('keydown', function (e) {
-        if (idx < 0) return;
-        if (e.key === 'ArrowRight') show(idx + 1);
-        else if (e.key === 'ArrowLeft') show(idx - 1);
-        else if (e.key === 'Escape') close();
-    });
-    var sx = null, sy = 0;
-    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-    box.addEventListener('touchend', function (e) {
-        if (sx === null || idx < 0) return;
-        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
-        sx = null;
-    });
-})();
-</script>
-
-        <!-- Portraits Section -->
-        <section id="portraits-section">
-            <div class="gallery-grid" id="ptrGrid"></div>
-            <div class="sp-box" id="ptrBox" role="dialog" aria-modal="true">
-                <div class="sp-stage" id="ptrStage">
-                    <img id="ptrImg" alt="" draggable="false">
-                    <button class="sp-btn sp-prev" id="ptrPrev" aria-label="Previous photo">&lsaquo;</button>
-                    <button class="sp-btn sp-next" id="ptrNext" aria-label="Next photo">&rsaquo;</button>
-                    <button class="sp-btn sp-close" id="ptrClose" aria-label="Close">&times;</button>
-                </div>
-                <div class="sp-cap">
-                    <div class="sp-t" id="ptrT"></div>
-                    <div class="sp-n" id="ptrN"></div>
-                </div>
-            </div>
-        </section>
-<script>
-(function () {
-    // Drawings: one entry per drawing; plant = optional caption
-    // Portraits: plant = caption (who, year)
-    var PORTRAITS = [
-        { src: 'images/portrait-me.jpg', alt: 'Sepia ink wash self-portrait: a young man with curly hair, head and shoulders', plant: 'me, 2016' },
-        { src: 'images/drawing-24.jpg', alt: 'Sepia and white painted portrait of a young man with curly hair', plant: 'me, 2016' },
-        { src: 'images/drawing-21.jpg', alt: 'Sepia ink wash portrait of a man in a suit, held up in a room with guitars', plant: 'trump, 2016' },
-        { src: 'images/portrait-slavoj.jpg', alt: 'Painted grey and sepia portrait of Slavoj Zizek, close up, heavy brows and beard', plant: 'slavoj, 2016' },
-        { src: 'images/portrait-carlos.jpg', alt: 'Pencil portrait of a bearded man in a knit beanie and a button-up shirt', plant: 'carlos, 2025' },
-        { src: 'images/drawing-23.jpg', alt: 'Pencil portrait of a man in glasses, shirt and tie', plant: 'stephen, 2016' },
-        { src: 'images/drawing-22.jpg', alt: 'Pencil portrait of a young woman with long hair looking off to the side', plant: 'rene, 2016' },
-        { src: 'images/drawing-16.jpg', alt: 'Pencil portrait study of a woman looking down, heavy hatching', plant: 'grace' },
-        { src: 'images/drawing-20.jpg', alt: 'Ballpoint drawing of a dog lying with its head down', plant: 'franny, 2017' }
-    ];
-    var grid = document.getElementById('ptrGrid'), box = document.getElementById('ptrBox'),
-        img = document.getElementById('ptrImg'), idx = -1;
-    document.body.appendChild(box);
-    PORTRAITS.forEach(function (p, i) {
-        var b = document.createElement('button');
-        b.className = 'gallery-item sp-item';
-        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
-        b.querySelector('img').src = p.src;
-        b.querySelector('img').alt = p.alt;
-        b.querySelector('.sp-t').textContent = p.plant;
-        b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
-        grid.appendChild(b);
-    });
-    function show(i) {
-        var n = PORTRAITS.length;
-        idx = (i + n) % n;
-        img.src = PORTRAITS[idx].src;
-        img.alt = PORTRAITS[idx].alt;
-        document.getElementById('ptrT').textContent = PORTRAITS[idx].plant;
-        document.getElementById('ptrN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
-        document.getElementById('ptrPrev').style.display = n > 1 ? '' : 'none';
-        document.getElementById('ptrNext').style.display = n > 1 ? '' : 'none';
-    }
-    function close() { box.classList.remove('on'); document.body.style.overflow = ''; idx = -1; }
-    document.getElementById('ptrPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
-    document.getElementById('ptrNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
-    document.getElementById('ptrClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
-    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
-    document.getElementById('ptrStage').addEventListener('click', close);
     document.addEventListener('keydown', function (e) {
         if (idx < 0) return;
         if (e.key === 'ArrowRight') show(idx + 1);
@@ -3313,14 +3244,13 @@ else init();
     /* music (songs, daw, fingerstrument) is hidden for now — its sections are still in the page, just unreachable */
     'games': document.getElementById('games-section'),
     'sketchbook': document.getElementById('sketchbook-section'),
-    'portraits': document.getElementById('portraits-section'),
     'of-me': document.getElementById('of-me-section'),
     'collages': document.getElementById('collages-section'),
     'aobjects': document.getElementById('aobjects-section')
 };
 
-        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', sketchbook: '2d', portraits: '2d', 'of-me': '2d', collages: '2d', aobjects: 'aobjects' };
-        const ALIAS = { sculptures: 'aobjects', drawings: 'sketchbook', '2d': 'sketchbook', tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
+        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', sketchbook: '2d', 'of-me': '2d', collages: '2d', aobjects: 'aobjects' };
+        const ALIAS = { portraits: 'sketchbook', sculptures: 'aobjects', drawings: 'sketchbook', '2d': 'sketchbook', tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles'), sub2 = document.getElementById('sub2d');
         const SUBPARENT = { pets: 'tiles', griffins: 'tiles', 'serpent-disco': 'tiles' };
         function show(key, scroll) {
