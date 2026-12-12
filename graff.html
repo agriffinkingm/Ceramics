@@ -232,6 +232,19 @@
   #swap:hover, #reset:hover { color: #fff; }
   #fg-input { position: absolute; opacity: 0; width: 0; height: 0; }
   #fg-mini { display: none; } /* single color tile — phones only */
+  /* eyedropper: lives with the colour, not in the toolbox */
+  .eyedrop {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 26px; padding: 0; cursor: pointer;
+    background: var(--panel-light); border: 1px solid var(--panel-border); border-radius: 3px; color: var(--panel-text);
+  }
+  .eyedrop svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .eyedrop:hover { color: #fff; }
+  .eyedrop.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
+  #eyedrop { margin-top: -2px; }
+  #eyedrop-mini { display: none; }
+  #pb-col-row { display: inline-flex; align-items: center; gap: 4px; }
+  #pb-col { display: inline-block; width: 24px; height: 24px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); cursor: pointer; }
   #tb-home { display: none; color: var(--panel-dim); text-decoration: none; font-size: 15px; padding: 4px 8px; margin: -4px 0 -4px -6px; }
 
   .palette {
@@ -557,7 +570,8 @@
     /* options: colour + size inline; the rest behind ⚙ */
     #opts-section { padding: 5px 10px; gap: 8px; }
     #opts-section .sr-head { margin-bottom: 0; font-size: 10px; }
-    #toolbox:not(.opts-open) #opts-section > *:not(#fg-mini):not(#size-row):not(#opts-more) { display: none !important; }
+    #toolbox:not(.opts-open) #opts-section > *:not(#fg-mini):not(#size-row):not(#opts-more):not(#eyedrop-mini) { display: none !important; }
+    #eyedrop-mini { display: inline-flex; flex: none; width: 30px; height: 28px; border-radius: 8px; background: rgba(255,255,255,.08); border: none; }
     #toolbox.no-opts #opts-section { display: none; }
     #opts-more { display: inline-flex; }
     #fg-mini { width: 28px; height: 28px; }
@@ -617,14 +631,12 @@
     <div class="tool" data-tool="clone" title="Clone (C) — box or lasso a bit of the wall, then drop a copy anywhere (scale, rotate, flip, invert, fade)">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="12" rx="1"/><path d="M9 9h12v12H9z"/><path d="M15 9v6H9"/></svg>
     </div>
-    <div class="tool" data-tool="picker" title="Color Picker (O)">
-      <svg viewBox="0 0 24 24"><path d="M17 3l4 4-3 3-4-4 3-3z"/><path d="M15 6L5 16l-1 4 4-1L18 9"/></svg>
-    </div>
   </div>
 
   <div class="tb-section" id="opts-section">
     <div class="tb-label" id="tool-name">Paintbrush</div>
     <div id="fg-mini" title="Color — tap to choose"></div>
+    <button type="button" class="eyedrop" id="eyedrop-mini" title="Pick a colour off the wall — tap the wall once"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-3 3-4-4 3-3z"/><path d="M15 6L5 16l-1 4 4-1L18 9"/></svg></button>
     <button type="button" id="opts-more" title="More options for this tool">⚙</button>
     <div class="slider-row" id="size-row">
       <div class="sr-head"><span>Size</span><span class="sr-val" id="size-val">12</span></div>
@@ -706,12 +718,15 @@
   <div class="tb-section" id="color-section">
     <div class="tb-label">Color</div>
     <div style="display:flex; gap:10px; align-items:flex-start;">
+      <div style="display:flex; flex-direction:column; align-items:flex-start;">
       <div id="swatches">
         <div class="swatch" id="fg" title="Foreground — click to choose"></div>
         <div class="swatch" id="bg" title="Background"></div>
         <button id="swap" title="Swap colors (X)">⇄</button>
         <button id="reset" title="Default colors (D)">▪▫</button>
         <input type="color" id="fg-input">
+      </div>
+      <button type="button" class="eyedrop" id="eyedrop" title="Pick a colour off the wall (O) — tap the wall once"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-3 3-4-4 3-3z"/><path d="M15 6L5 16l-1 4 4-1L18 9"/></svg></button>
       </div>
       <div class="palette" id="palette" style="flex:1;"></div>
     </div>
@@ -750,6 +765,7 @@
   <label id="pb-neg-row" title="Invert the colours (negative)"><input type="checkbox" id="pb-neg"> Invert</label>
   <label id="pb-nobg-row" title="Cut the subject out and drop the background (runs in your browser; the first time downloads a ~45MB model)"><input type="checkbox" id="pb-nobg"> No background</label>
   <label id="pb-st-row" title="Turn the picture into a cutout in your current colour — dark parts become paint"><input type="checkbox" id="pb-st"> Stencil</label>
+  <span id="pb-col-row" style="display:none"><span id="pb-col" title="Stencil colour — tap to choose"></span><button type="button" class="eyedrop" id="pb-eyedrop" title="Pick the stencil colour off the wall — tap the wall once"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-3 3-4-4 3-3z"/><path d="M15 6L5 16l-1 4 4-1L18 9"/></svg></button></span>
   <label id="pb-cut-row" style="display:none" title="Move instead of copy: when you Place, the spot you copied from is wiped down to bare concrete"><input type="checkbox" id="pb-cut"> Delete original</label>
   <label id="pb-under-row" title="Put the GIF under the paint layer so spray can cover it"><input type="checkbox" id="pb-under"> Behind paint</label>
   <label id="pb-thresh-row" style="display:none">Cut <input type="range" id="pb-thresh" min="5" max="95" value="50"></label>
@@ -846,7 +862,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-11b";
+const BUILD = "2026-12-11c";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -2157,6 +2173,14 @@ display.addEventListener("pointerdown", (e) => {
   }
   if (activePts.size > 2) return;
   const [x, y] = toWall(e);
+  if (placing && placing.pickNext) {
+    /* stencil colour off the wall */
+    const [rx, ry] = toWallRaw(e);
+    placing.pickNext = false; pbEyedrop.classList.remove("on");
+    pickColor(rx, ry);
+    pbHint.textContent = placeHint();
+    return;
+  }
   if (placing && placing.routeOn) {
     const [rx, ry] = toWallRaw(e);
     placing.routePts = [rx, ry];
@@ -2200,7 +2224,11 @@ display.addEventListener("pointerdown", (e) => {
     if (hit && beginGifEdit(hit)) return;
     openGifBar(); return;
   }
-  if (tool === "picker") { pickColor(x, y); return; }
+  if (tool === "picker") {
+    pickColor(x, y);
+    if (pickBack) { const t = pickBack; pickBack = null; setTool(t); } /* the eyedropper is one tap */
+    return;
+  }
   if (tool === "clone" && genShape === "subject") {
     subjectClick(e.clientX, e.clientY, e.altKey ? "sub" : e.shiftKey ? "add" : subjMode);
     return;
@@ -2973,6 +3001,8 @@ function resetPlaceBar() {
   pbHint.textContent = pbHintText;
   pbPlace.disabled = false;
   pbPlace.textContent = "Place";
+  document.getElementById("pb-col-row").style.display = "none";
+  document.getElementById("pb-eyedrop").classList.remove("on");
   pbGdel.style.display = "none";
   for (const i of gifOps) i.editing = false;
   pbRoute.style.display = "none"; pbRoute.classList.remove("on");
@@ -4059,11 +4089,20 @@ function setStencil(on) {
   if (on) { pbThresh.value = 50; pbInvert.checked = false; pbTone.checked = false; }
   pbThreshRow.style.display = pbInvertRow.style.display = pbToneRow.style.display = on ? "" : "none";
   pbNegRow.style.display = on ? "none" : ""; /* one Invert at a time */
+  document.getElementById("pb-col-row").style.display = on ? "" : "none";
   if (!p.bgBusy) pbHint.textContent = placeHint();
   try { placingRefresh(); }
   catch (err) { p.st = false; pbSt.checked = false; setStencil(false); showBanner("Couldn't read that picture's pixels"); }
 }
 pbSt.addEventListener("change", () => setStencil(pbSt.checked));
+document.getElementById("pb-col").addEventListener("click", () => fgInput.click());
+const pbEyedrop = document.getElementById("pb-eyedrop");
+pbEyedrop.addEventListener("click", () => {
+  if (!placing) return;
+  placing.pickNext = !placing.pickNext;
+  pbEyedrop.classList.toggle("on", placing.pickNext);
+  pbHint.textContent = placing.pickNext ? "Tap the wall to pick the stencil colour." : placeHint();
+});
 const pbThreshRow = document.getElementById("pb-thresh-row");
 const pbThresh = document.getElementById("pb-thresh");
 const pbInvertRow = document.getElementById("pb-invert-row");
@@ -4362,6 +4401,8 @@ function setTool(t) {
   document.getElementById("size-row").style.display = (t === "hand") ? "none" : "";
   display.classList.toggle("hand", t === "hand");
   document.getElementById("toolbox").classList.toggle("no-opts", t === "hand");
+  document.querySelectorAll("#eyedrop, #eyedrop-mini").forEach(b => b.classList.toggle("on", t === "picker"));
+  if (t !== "picker") pickBack = null;
 }
 document.querySelectorAll("#brush-seg button").forEach(b => b.addEventListener("click", () => setTool(b.dataset.bm)));
 /* phones / tablets open on the Hand, so a first touch looks around instead of painting */
@@ -4447,8 +4488,18 @@ function downloadWall() {
 
 const fgEl = document.getElementById("fg"), bgEl = document.getElementById("bg");
 const fgMini = document.getElementById("fg-mini");
+/* eyedropper buttons (toolbox colour section, phone colour row): pick once, then back to the tool you were on */
+var pickBack = null; /* var: setTool runs at load on phones, before this line */
+function eyedrop() {
+  if (tool === "picker") { const t = pickBack || "brush"; pickBack = null; setTool(t); return; }
+  pickBack = tool === "hand" ? "brush" : tool;
+  setTool("picker");
+  showBanner("tap the wall to pick a colour");
+}
+document.getElementById("eyedrop").addEventListener("click", eyedrop);
+document.getElementById("eyedrop-mini").addEventListener("click", eyedrop);
 const fgInput = document.getElementById("fg-input");
-function setFg(c) { fg = c; fgEl.style.background = c; fgMini.style.background = c; refreshStencil(); styleTextBox(); }
+function setFg(c) { fg = c; fgEl.style.background = c; fgMini.style.background = c; const pc = document.getElementById("pb-col"); if (pc) pc.style.background = c; refreshStencil(); styleTextBox(); }
 function setBg(c) { bg = c; bgEl.style.background = c; }
 setFg(DEFAULT_FG); setBg(DEFAULT_BG);
 fgEl.addEventListener("click", () => fgInput.click());
