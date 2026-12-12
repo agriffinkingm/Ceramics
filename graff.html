@@ -130,7 +130,17 @@
   #news-row .nr-src { flex: none; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
 
   #actions-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  #flat-keep-row { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--panel-dim); cursor: pointer; user-select: none; }
+  #flat-menu {
+    position: fixed; display: none; z-index: 45; width: 250px;
+    background: var(--panel); border: 1px solid var(--panel-border);
+    box-shadow: 0 6px 22px rgba(0,0,0,.55); padding: 6px;
+  }
+  #flat-menu .fm-head { font-size: 11px; color: var(--panel-dim); padding: 4px 8px 6px; }
+  #flat-menu button {
+    display: block; width: 100%; text-align: left; background: transparent; border: 0;
+    color: #fff; font: inherit; font-size: 12px; padding: 8px 10px; cursor: pointer;
+  }
+  #flat-menu button:hover { background: #2b6cb0; }
   #actions-row > button { flex: 1 1 42%; white-space: nowrap; padding-left: 4px; padding-right: 4px; }
 
   /* flatten: hold it down like detonate — bakes every layer into the background */
@@ -458,8 +468,19 @@
     display: none;
   }
 
-  /* ---------- iPhone / small screens: dock the toolbox at the bottom ---------- */
-  @media (max-width: 640px) {
+  /* title-strip mini buttons and ⚙ exist only in the phone layout */
+  .tb-mini, #opts-more { display: none; }
+  .tb-mini, #opts-more {
+    align-items: center; justify-content: center;
+    background: rgba(255,255,255,.08); border: none; color: var(--panel-text);
+    font: inherit; font-size: 15px; min-width: 34px; height: 30px; border-radius: 8px; cursor: pointer; padding: 0 8px;
+  }
+  .tb-mini:disabled { opacity: .35; }
+  .tb-mini.on, #opts-more.on { background: var(--hilite); color: #fff; }
+  #opts-more { flex: none; height: 28px; min-width: 30px; font-size: 14px; }
+  /* ---------- phones (upright or sideways) / small screens: a slim dock at the bottom ----------
+     keep this query in step with PHONE_Q in the script */
+  @media (max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 520px) {
     #toolbox {
       top: auto; left: 10px; right: 10px;
       bottom: calc(10px + env(safe-area-inset-bottom));
@@ -521,7 +542,34 @@
     }
     #tb-foot { display: none; }
     #banner { bottom: auto; top: calc(60px + env(safe-area-inset-top)); }
+
+    /* slim: never taller than the screen, never wider than it needs */
+    #toolbox {
+      left: 50%; right: auto; transform: translateX(-50%);
+      width: min(600px, calc(100vw - 20px));
+      max-height: calc(100dvh - 20px - env(safe-area-inset-bottom)); overflow-y: auto;
+    }
+    #tb-title { padding: 5px 8px 5px 12px; gap: 4px; }
+    .tb-mini { display: inline-flex; }
+    .tool { height: 34px; }
+    /* the news headline is just for the desktop */
+    #news-row { display: none !important; }
+    /* options: colour + size inline; the rest behind ⚙ */
+    #opts-section { padding: 5px 10px; gap: 8px; }
+    #opts-section .sr-head { margin-bottom: 0; font-size: 10px; }
+    #toolbox:not(.opts-open) #opts-section > *:not(#fg-mini):not(#size-row):not(#opts-more) { display: none !important; }
+    #toolbox.no-opts #opts-section { display: none; }
+    #opts-more { display: inline-flex; }
+    #fg-mini { width: 28px; height: 28px; }
+    /* Save / Flatten / Fresh news / Detonate behind ⋯ (Undo / Redo live in the title strip) */
+    #actions-row { display: none; }
+    #toolbox.more-open #actions-row { display: flex; flex-wrap: nowrap; gap: 5px; }
+    #toolbox.more-open #actions-row > button { flex: 1 1 0; min-width: 0; padding: 8px 4px; font-size: 11px; white-space: nowrap; }
+    #actions-row #undo, #actions-row #redo { display: none; }
+    /* the long how-to line on the place bar costs a lot of screen on a phone */
+    #pb-hint { display: none; }
   }
+
   @media (prefers-reduced-motion: reduce) {
     .chip:hover { transform: none; }
   }
@@ -537,6 +585,10 @@
     <a id="tb-home" href="index.html" title="back to the studio">←</a>
     <div class="dot" id="conn-dot" title="connection"></div>
     <span id="tb-tool">Paintbrush</span>
+    <span style="flex:1"></span>
+    <button class="tb-mini" id="tb-undo" disabled title="Undo">↶</button>
+    <button class="tb-mini" id="tb-redo" disabled title="Redo">↷</button>
+    <button class="tb-mini" id="tb-more" title="Save, Flatten, Fresh news, Detonate">⋯</button>
     <button id="tb-collapse" title="collapse">▾</button>
   </div>
 
@@ -573,6 +625,7 @@
   <div class="tb-section" id="opts-section">
     <div class="tb-label" id="tool-name">Paintbrush</div>
     <div id="fg-mini" title="Color — tap to choose"></div>
+    <button type="button" id="opts-more" title="More options for this tool">⚙</button>
     <div class="slider-row" id="size-row">
       <div class="sr-head"><span>Size</span><span class="sr-val" id="size-val">12</span></div>
       <input type="range" id="size" min="1" max="400" value="12">
@@ -677,7 +730,6 @@
     <button id="flatten" title="Hold to merge every layer into a new background for everyone — the marks stop being undoable, and only the Background Eraser can touch them until 3:33"><i class="fill"></i><span>🧱 Flatten</span></button>
     <button id="freshnews" title="Hold to wipe the wall and swap in a different recent news photo for everyone (from the last few days' picks)"><i class="fill"></i><span>🗞 Fresh news</span></button>
     <button id="detonate" title="Hold to wipe the whole wall for everyone — marks, flattened background and today's news photo; bare concrete until 3:33"><i class="fill"></i><span>💣 Detonate</span></button>
-    <label id="flat-keep-row" title="When you Flatten, GIFs and videos stay alive on top instead of freezing into the background — still playing, still travelling their routes, still editable"><input type="checkbox" id="flat-keep"> Flatten keeps GIFs / videos moving</label>
   </div>
 
   <div id="tb-foot">
@@ -756,6 +808,12 @@
   <button id="gen-cancel">✕</button>
 </div>
 
+<div id="flat-menu">
+  <div class="fm-head">There are GIFs / videos on the wall —</div>
+  <button type="button" id="flat-keep-go" title="Paint, photos and AI images go into the background; GIFs and videos stay alive on top — playing, travelling their routes, editable">🎞 Keep them moving</button>
+  <button type="button" id="flat-all-go" title="Everything, GIFs and videos too (frozen on their current frame), goes into the background">🧱 Flatten them too</button>
+  <button type="button" id="flat-cancel">✕ Cancel</button>
+</div>
 <div id="save-menu">
   <input type="text" id="save-title" maxlength="80" placeholder="title it (optional)…" autocomplete="off">
   <button type="button" id="save-comp" title="Put the wall as it is right now into the compendium, under this title (Enter)">📸 Save to compendium</button>
@@ -788,7 +846,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-07o";
+const BUILD = "2026-12-11a";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -2157,7 +2215,7 @@ display.addEventListener("pointerdown", (e) => {
       rectSel = { paths: [], cur: [x, y], drag: true };
     }
     /* get the toolbox out of the way while lassoing + generating on phones */
-    if (window.innerWidth <= 640 && !tbEl.classList.contains("collapsed")) {
+    if (phoneLayout() && !tbEl.classList.contains("collapsed")) {
       tbAutoHid = true; setTbCollapsed(true);
     }
     render();
@@ -4296,6 +4354,7 @@ function setTool(t) {
   document.getElementById("op-row").style.display = (isEraser(t) || t === "hand") ? "none" : "";
   document.getElementById("size-row").style.display = (t === "hand") ? "none" : "";
   display.classList.toggle("hand", t === "hand");
+  document.getElementById("toolbox").classList.toggle("no-opts", t === "hand");
 }
 document.querySelectorAll("#brush-seg button").forEach(b => b.addEventListener("click", () => setTool(b.dataset.bm)));
 /* phones / tablets open on the Hand, so a first touch looks around instead of painting */
@@ -4412,6 +4471,9 @@ const flowEl = document.getElementById("flow");
 flowEl.addEventListener("input", () => { airFlow = +flowEl.value / 100; document.getElementById("flow-val").textContent = flowEl.value; });
 
 const tbEl = document.getElementById("toolbox");
+/* keep in step with the @media query on the phone layout */
+const PHONE_Q = "(max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 520px)";
+const phoneLayout = () => !!(window.matchMedia && matchMedia(PHONE_Q).matches);
 const tbArrow = document.getElementById("tb-collapse");
 let tbAutoHid = false; /* toolbox was auto-collapsed by the gen tool, restore after */
 function setTbCollapsed(v) {
@@ -4427,12 +4489,23 @@ tbArrow.addEventListener("click", (e) => {
   setTbCollapsed(!tbEl.classList.contains("collapsed"));
 });
 /* on phones the whole title strip toggles the toolbox */
-document.getElementById("tb-title").addEventListener("click", () => {
-  if (window.innerWidth > 640) return;
+document.getElementById("tb-title").addEventListener("click", (e) => {
+  if (!phoneLayout() || e.target.closest(".tb-mini")) return;
   tbAutoHid = false;
   setTbCollapsed(!tbEl.classList.contains("collapsed"));
 });
 document.getElementById("tb-home").addEventListener("click", (e) => e.stopPropagation());
+/* phone title strip: undo / redo / ⋯ (Save, Flatten, Fresh news, Detonate); ⚙ shows the rest of a tool's options */
+const tbUndo = document.getElementById("tb-undo"), tbRedo = document.getElementById("tb-redo"), tbMore = document.getElementById("tb-more");
+tbUndo.addEventListener("click", (e) => { e.stopPropagation(); undo(); });
+tbRedo.addEventListener("click", (e) => { e.stopPropagation(); redo(); });
+tbMore.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (tbEl.classList.contains("collapsed")) setTbCollapsed(false);
+  tbMore.classList.toggle("on", tbEl.classList.toggle("more-open"));
+});
+const optsMore = document.getElementById("opts-more");
+optsMore.addEventListener("click", () => optsMore.classList.toggle("on", tbEl.classList.toggle("opts-open")));
 
 /* the placement / AI / GIF bars: drag by the ⠿ grip. First drag converts the
    centred layout (left:50% + translate) into plain left/top; the bar keeps its
@@ -4500,6 +4573,8 @@ let redoing = false;
 function refreshUndo() {
   undoBtn.disabled = ownKeys.length === 0 || !fbRemove;
   redoBtn.disabled = redoOps.length === 0 || !fbRemove;
+  const tu = document.getElementById("tb-undo"), tr = document.getElementById("tb-redo");
+  if (tu) { tu.disabled = undoBtn.disabled; tr.disabled = redoBtn.disabled; }
 }
 async function undo() {
   if (!ownKeys.length || !fbRemove) return;
@@ -4716,9 +4791,23 @@ holdToFire(detBtn, () => detonate());
    03:33 turnover clears it so each day starts from that day's news photo. */
 const flatBtn = document.getElementById("flatten");
 let fbFlat = null, fbBase = null, flatMeta = null, flatBusy = false;
-const flatKeep = document.getElementById("flat-keep");
-try { flatKeep.checked = localStorage.getItem("graff.flatKeep") === "1"; } catch (err) {}
-flatKeep.addEventListener("change", () => { try { localStorage.setItem("graff.flatKeep", flatKeep.checked ? "1" : "0"); } catch (err) {} });
+/* Flatten asks, only when there are GIFs / videos on the wall, whether they stay moving */
+const flatMenu = document.getElementById("flat-menu");
+function closeFlatMenu() { flatMenu.style.display = "none"; }
+function askFlatten() {
+  if (!gifOps.length) { flatten(false); return; }
+  const r = flatBtn.getBoundingClientRect();
+  flatMenu.style.display = "block";
+  const mw = flatMenu.offsetWidth, mh = flatMenu.offsetHeight;
+  let x = Math.min(Math.max(6, r.left), window.innerWidth - mw - 6), y = r.top - mh - 6;
+  if (y < 6) y = Math.min(window.innerHeight - mh - 6, r.bottom + 6);
+  flatMenu.style.left = x + "px"; flatMenu.style.top = y + "px";
+}
+document.getElementById("flat-keep-go").addEventListener("click", () => { closeFlatMenu(); flatten(true); });
+document.getElementById("flat-all-go").addEventListener("click", () => { closeFlatMenu(); flatten(false); });
+document.getElementById("flat-cancel").addEventListener("click", closeFlatMenu);
+window.addEventListener("pointerdown", (e) => { if (flatMenu.style.display === "block" && !flatMenu.contains(e.target)) closeFlatMenu(); }, true);
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeFlatMenu(); });
 /* a GIF that survives a flatten goes back up as a fresh op: where it is now (edits
    applied, route and timing kept), with anything the Eraser rubbed off it cut into
    its frames so the holes survive too */
@@ -4760,7 +4849,7 @@ function wallComposite(withConcrete, noGifs) {
   if (!noGifs) drawGifs(cx, false, now);
   return c;
 }
-async function flatten() {
+async function flatten(keepGifs) {
   if (flatBusy) return;
   if (!fbFlat || !fbClear) { showBanner("not connected — can't flatten a wall nobody else can see"); return; }
   if (!opCount) { showBanner("nothing to flatten yet"); return; }
@@ -4769,7 +4858,7 @@ async function flatten() {
   try {
     /* keep transparency (bare concrete stays bare) where the browser can encode
        webp; otherwise a jpeg over flat concrete colour */
-    const keep = flatKeep.checked && gifOps.length ? gifOps.slice() : [];
+    const keep = keepGifs && gifOps.length ? gifOps.slice() : [];
     const noG = keep.length > 0;
     let src = wallComposite(false, noG).toDataURL("image/webp", 0.82);
     if (src.indexOf("data:image/webp") !== 0) src = wallComposite(true, noG).toDataURL("image/jpeg", 0.85);
@@ -4809,7 +4898,7 @@ async function flatten() {
   }
   flatBusy = false;
 }
-holdToFire(flatBtn, flatten);
+holdToFire(flatBtn, askFlatten);
 async function applyFlat(meta) {
   flatMeta = meta; /* claim the backdrop immediately so a news photo in flight can't land on top */
   try {
