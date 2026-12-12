@@ -502,8 +502,7 @@
     </nav>
     <main>
         <div class="sub-nav" id="subCeramics" hidden>
-            <a href="#specials" class="sub-link active">specials</a>
-            <a href="#pothandplant" class="sub-link">pot🏺hand🫴plant🌱</a>
+            <a href="#pothandplant" class="sub-link active">pot🏺hand🫴plant🌱</a>
             <a href="#planted" class="sub-link">planted</a>
             <a href="#thrown" class="sub-link">thrown</a>
             <a href="#tiles" class="sub-link">tiles</a>
@@ -1316,140 +1315,6 @@
     box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
     box.addEventListener('touchend', function (e) {
         if (sx === null || idx < 0) return;
-        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
-        sx = null;
-    });
-})();
-</script>
-
-        <!-- Specials Section -->
-        <section id="specials-section">
-            <div class="gallery-grid" id="spGrid"></div>
-            <div class="sp-box" id="spBox" role="dialog" aria-modal="true">
-                <div class="sp-stage" id="spStage">
-                    <img id="spImg" alt="" draggable="false">
-                    <button class="sp-btn sp-prev" id="spPrev" aria-label="Previous photo">&lsaquo;</button>
-                    <button class="sp-btn sp-next" id="spNext" aria-label="Next photo">&rsaquo;</button>
-                    <button class="sp-btn sp-close" id="spClose" aria-label="Close">&times;</button>
-                </div>
-                <div class="sp-cap">
-                    <div class="sp-t" id="spT"></div>
-                    <div class="sp-m" id="spM"></div>
-                    <div class="sp-d" id="spD"></div>
-                    <div class="sp-n" id="spN"></div>
-                </div>
-            </div>
-        </section>
-<script>
-(function () {
-    // One entry per piece: first photo is the grid cover
-    var SPECIALS = [
-        {
-            title: 'Pick Me Pincer Piece',
-            meta: '2016',
-            text: '',
-            photos: [
-                ['images/pickme-1.jpg', 'Ceramic vessel studded with lobster and crab claws on a granite boulder, spruce island behind'],
-                ['images/pickme-2.jpg', 'The vessel on a rock at the waterline, rockweed and a sailboat in the distance'],
-                ['images/pickme-3.jpg', 'Close view of pale pink and white claws rising from the glazed coils'],
-                ['images/pickme-4.jpg', 'The piece on a white pedestal, crab shells stacked at its top'],
-                ['images/pickme-5.jpg', 'The vessel on a ledge against open sky and sea']
-            ]
-        },
-        {
-            title: 'Urchin Spire(d)',
-            meta: '2016',
-            text: '',
-            photos: [
-                ['images/urchinspire-1.jpg', 'A tower of sea urchin tests stacked on a dark, drippy glazed stoneware base, on a white pedestal']
-            ]
-        },
-        {
-            title: 'Red Sea',
-            meta: '2020. ceramic, decals',
-            text: '',
-            photos: [
-                ['images/redsea-1.jpg', 'Blue moon jar with a decal horizon of a bulk carrier and a tug on the sea'],
-                ['images/redsea-2.jpg', 'Turned to show a drilling rig and a research vessel on the horizon'],
-                ['images/redsea-3.jpg', 'Turned to show an oil platform, a superyacht and a tall ship'],
-                ['images/redsea-4.jpg', 'Turned to show a superyacht, a buoy and an oil platform']
-            ]
-        },
-        {
-            title: 'All the Wild Horses',
-            meta: '2020. ceramic, decals',
-            text: '',
-            photos: [
-                ['images/wildhorses-1.jpg', 'Moon jar glazed grey sky over sand and rust, decal horses among joshua trees, agave and a wind turbine'],
-                ['images/wildhorses-2.jpg', 'Turned to show horses galloping between joshua trees above dark scrub'],
-                ['images/wildhorses-3.jpg', 'Turned to show a white horse running past wind turbines and prickly pear'],
-                ['images/wildhorses-4.jpg', 'Turned to show a herd of horses, joshua trees and distant turbines']
-            ]
-        },
-        {
-            title: 'Dinos and Godzilla',
-            meta: '2020. ceramic, decals',
-            text: '',
-            photos: [
-                ['images/dinos-1.jpg', 'Round jar glazed olive sky over brown earth, decal sauropod and tyrannosaur between trees, pterosaurs overhead'],
-                ['images/dinos-2.jpg', 'Turned to show a herd of triceratops and a stegosaur under trees'],
-                ['images/dinos-3.jpg', 'Turned to show Godzilla towering over a small blue theropod'],
-                ['images/dinos-4.jpg', 'Turned to show a blue carnotaurus facing triceratops, a pterosaur above']
-            ]
-        }
-    ];
-    var grid = document.getElementById('spGrid'), box = document.getElementById('spBox'),
-        img = document.getElementById('spImg'), piece = null, idx = 0;
-    document.body.appendChild(box); // keep the viewer clear of the section's fade-in transform
-    SPECIALS.forEach(function (p, pi) {
-        var b = document.createElement('button');
-        b.className = 'gallery-item sp-item';
-        b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div><div class="sp-m"></div></div>';
-        b.querySelector('img').src = p.photos[0][0];
-        b.querySelector('img').alt = p.photos[0][1];
-        b.querySelector('.sp-t').textContent = p.title;
-        b.querySelector('.sp-m').textContent = p.meta;
-        b.addEventListener('click', function () { open(pi); });
-        grid.appendChild(b);
-    });
-    function show(i) {
-        var n = piece.photos.length;
-        idx = (i + n) % n;
-        img.src = piece.photos[idx][0];
-        img.alt = piece.photos[idx][1];
-        document.getElementById('spN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
-        piece.photos.forEach(function (ph, k) { if (Math.abs(k - idx) === 1) new Image().src = ph[0]; });
-    }
-    function open(pi) {
-        piece = SPECIALS[pi];
-        document.getElementById('spT').textContent = piece.title;
-        document.getElementById('spM').textContent = piece.meta;
-        document.getElementById('spD').textContent = piece.text;
-        var multi = piece.photos.length > 1;
-        document.getElementById('spPrev').style.display = multi ? '' : 'none';
-        document.getElementById('spNext').style.display = multi ? '' : 'none';
-        show(0);
-        box.classList.add('on');
-        document.body.style.overflow = 'hidden';
-    }
-    function close() { box.classList.remove('on'); document.body.style.overflow = ''; piece = null; }
-    document.getElementById('spPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
-    document.getElementById('spNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
-    document.getElementById('spClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
-    // Click the photo itself to advance; click the dark backdrop to close
-    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
-    document.getElementById('spStage').addEventListener('click', close);
-    document.addEventListener('keydown', function (e) {
-        if (!piece) return;
-        if (e.key === 'ArrowRight') show(idx + 1);
-        else if (e.key === 'ArrowLeft') show(idx - 1);
-        else if (e.key === 'Escape') close();
-    });
-    var sx = null, sy = 0;
-    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-    box.addEventListener('touchend', function (e) {
-        if (sx === null || !piece) return;
         var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
         sx = null;
@@ -3262,7 +3127,6 @@ else init();
     'serpent-disco': document.getElementById('serpent-disco-section'),
     'slipcast': document.getElementById('slipcast-section'),
     'home': document.getElementById('home-section'),
-    'specials': document.getElementById('specials-section'),
     'animated': document.getElementById('animated-section'),
     'models': document.getElementById('models-section'),
     /* music (songs, daw, fingerstrument) is hidden for now — its sections are still in the page, just unreachable */
@@ -3273,8 +3137,8 @@ else init();
     'aobjects': document.getElementById('aobjects-section')
 };
 
-        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', sketchbook: '2d', 'of-me': '2d', collages: '2d', aobjects: 'aobjects' };
-        const ALIAS = { portraits: 'sketchbook', sculptures: 'aobjects', drawings: 'sketchbook', '2d': 'sketchbook', tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
+        const PARENT = { home: 'home', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', sketchbook: '2d', 'of-me': '2d', collages: '2d', aobjects: 'aobjects' };
+        const ALIAS = { portraits: 'sketchbook', sculptures: 'aobjects', drawings: 'sketchbook', '2d': 'sketchbook', tiles: 'pets', ceramics: 'pothandplant', specials: 'pothandplant', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles'), sub2 = document.getElementById('sub2d');
         const SUBPARENT = { pets: 'tiles', griffins: 'tiles', 'serpent-disco': 'tiles' };
         function show(key, scroll) {
