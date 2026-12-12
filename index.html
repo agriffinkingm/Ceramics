@@ -406,7 +406,9 @@
 .me-sine { background: var(--clay-warm); color: var(--stone); }
 .me-sine svg { width: 100%; height: 100%; display: block; transition: transform 0.6s ease; }
 .me-sine:hover svg { transform: scale(1.05); color: var(--terracotta); }
-.me-sgriffle { background: #e9e1d2; }
+.me-sgriffle, .me-sex { background: #e9e1d2; }
+.sg-board.sg-row { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.me-sex:hover .sg-board { transform: scale(1.05); }
 .sg-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; width: 88%; flex: none; transition: transform 0.6s ease; }
 .me-sgriffle:hover .sg-board { transform: scale(1.05); }
 .sg-board span { aspect-ratio: 1/1; border-radius: 14%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(0.8rem, 1.6vw, 1.4rem); color: var(--charcoal); }
@@ -500,7 +502,6 @@
         <div class="sub-nav" id="subCeramics" hidden>
             <a href="#pothandplant" class="sub-link active">pot🏺hand🫴plant🌱</a>
             <a href="#planted" class="sub-link">planted</a>
-            <a href="#thrown" class="sub-link">thrown</a>
             <a href="#tiles" class="sub-link">tiles</a>
             <a href="#slipcast" class="sub-link">slipcast</a>
             <a href="#models" class="sub-link">models</a>
@@ -615,7 +616,8 @@
         { src: 'images/octpot-3.jpg', alt: 'Octagonal pot, misty grey-blue shoulder banding into moss green and a dark iron base', title: 'slipcast', href: '#slipcast', whole: '#e3e2de' }, /* whole: show the entire pot on its own backdrop colour, no crop */
         { src: 'images/hydrangea.jpg', alt: 'Hand holding a purple hydrangea in a two-tone round vase', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
         { graff: true, title: 'compendium', href: 'compendium.html' },
-        { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' }
+        { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' },
+        { art: 'sex', label: '...sex?', href: 'sex.html' }
     ];
     var ART = {
         sine: '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 200 ' +
@@ -628,6 +630,12 @@
                 var l = r === 0 ? across[c] : (c === 1 ? down[r] : '');
                 h += '<span' + (l ? ' class="on"' : '') + '>' + l + '</span>';
             }
+            return h + '</div>';
+        })(),
+        sex: (function () {
+            // "...SEX?" in the same letter tiles as the sgriffle board, one row
+            var h = '<div class="sg-board sg-row" aria-hidden="true">';
+            '...SEX?'.split('').forEach(function (l) { h += '<span class="on">' + l + '</span>'; });
             return h + '</div>';
         })(),
         ghess: '<img src="images/timur/camel-w.png" alt="">'
@@ -3086,7 +3094,7 @@ else init();
         const sections = {
     'pothandplant': document.getElementById('pothandplant-section'),
     'planted': document.getElementById('planted-section'),
-    'thrown': document.getElementById('thrown-section'),
+    /* thrown is hidden for now — its section and photos are still in the page, just unreachable */
     'pets': document.getElementById('pets-section'),
     'griffins': document.getElementById('griffins-section'),
     'serpent-disco': document.getElementById('serpent-disco-section'),
