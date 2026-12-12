@@ -1,34 +1,5 @@
 [
  {
-  "id": "2026-12-09-c",
-  "image": "pool-2026-12-09-c.jpg",
-  "headline": "A . I . Agents Need Managers , Too . Companies Havent Budgeted for Them",
-  "url": "https://observer.com/2026/12/why-companies-need-a-new-kind-of-manager-to-run-ai-agents/",
-  "outlet": "observer.com",
-  "t": "2026-12-08T18:15:51+00:00",
-  "hash": 9160040302613831196
- },
- {
-  "id": "2026-12-08-1403-0",
-  "image": "pool-2026-12-08-1403-0.jpg",
-  "headline": "Pocket veto : How a single governor can sink a federal conservation deal years in the making",
-  "url": "https://baxterbulletin.com/syndicated/pocket-veto-how-a-single-governor-can-sink-a-federal-conservation-deal-years-in-the-making",
-  "outlet": "baxterbulletin.com",
-  "t": "2026-12-08T19:03:46+00:00",
-  "vista": 9.0,
-  "hash": 264915602439423
- },
- {
-  "id": "2026-12-08-1403-1",
-  "image": "pool-2026-12-08-1403-1.jpg",
-  "headline": "Developing El Ni\u00f1o season could mean saturated hillsides and more landslides",
-  "url": "https://www.sbsun.com/2026/12/08/developing-el-nino-season-could-mean-saturated-hillsides-and-more-landslides/",
-  "outlet": "sbsun.com",
-  "t": "2026-12-08T19:03:46+00:00",
-  "vista": 8.0,
-  "hash": 4177150244674040599
- },
- {
   "id": "2026-12-08-1453-0",
   "image": "pool-2026-12-08-1453-0.jpg",
   "headline": "Community space and orchard near Cheddar Reservoir approved",
@@ -168,5 +139,32 @@
   "t": "2026-12-12T00:54:35+00:00",
   "vista": 8.0,
   "hash": 566360090345470
+ },
+ {
+  "id": "2026-12-13",
+  "image": "pool-2026-12-13.jpg",
+  "headline": "Yemen Iran - backed Houthi rebels strike a second skyscraper in the Saudi capital",
+  "url": "https://www.texarkanagazette.com/news/2026/dec/10/yemens-iran-backed-houthi-rebels-strike-a-second/",
+  "outlet": "texarkanagazette.com",
+  "t": "2026-12-12T22:05:38+00:00",
+  "hash": 4038603099510611743
+ },
+ {
+  "id": "2026-12-13-b",
+  "image": "pool-2026-12-13-b.jpg",
+  "headline": "Fire destroys hanger at Branch County Memorial Airport",
+  "url": "https://wtvbam.com/2026/12/06/1008348/",
+  "outlet": "wtvbam.com",
+  "t": "2026-12-12T22:05:38+00:00",
+  "hash": 56242011817103236
+ },
+ {
+  "id": "2026-12-13-c",
+  "image": "pool-2026-12-13-c.jpg",
+  "headline": "Hawaiian Electric to conduct quarterly aerial line inspections on Big Island : Big Island Now",
+  "url": "https://bigislandnow.com/2026/12/07/hawaiian-electric-to-conduct-quarterly-aerial-line-inspections-on-big-island/",
+  "outlet": "bigislandnow.com",
+  "t": "2026-12-12T22:05:38+00:00",
+  "hash": 7275838960247406399
  }
 ]

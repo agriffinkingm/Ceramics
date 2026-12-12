@@ -607,5 +607,12 @@
   "url": "https://www.centralwesterndaily.com.au/story/9406164/15-favourite-holiday-destinations-picked-by-travel-writers/",
   "outlet": "centralwesterndaily.com.au",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-13",
+  "headline": "Yemen Iran - backed Houthi rebels strike a second skyscraper in the Saudi capital",
+  "url": "https://www.texarkanagazette.com/news/2026/dec/10/yemens-iran-backed-houthi-rebels-strike-a-second/",
+  "outlet": "texarkanagazette.com",
+  "method": "outpaint"
  }
 ]
