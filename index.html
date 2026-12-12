@@ -1444,7 +1444,7 @@
     // One entry per animation: thumb loops silently in the grid, full plays in the viewer
     var ANIMATED = [
         { title: 'William Hallet Paddling', meta: '2020', text: '',
-          thumb: 'videos/will-paddling-thumb.mp4', full: 'videos/will-paddling.mp4', poster: 'images/will-paddling.jpg' },
+          thumb: 'videos/will-paddling-sq.mp4', gridPoster: 'images/will-paddling-sq.jpg', full: 'videos/will-paddling.mp4', poster: 'images/will-paddling.jpg' },
         { title: 'Yuna Kim', meta: '2020', text: '',
           thumb: 'videos/yuna-1-thumb.mp4', full: 'videos/yuna-1.mp4', poster: 'images/yuna-1.jpg' },
         { title: 'Yuna Kim', meta: '2020', text: '',
@@ -1475,7 +1475,7 @@
         var b = document.createElement('button');
         b.className = 'gallery-item sp-item an-item';
         b.innerHTML = '<video muted loop playsinline autoplay preload="metadata"></video><div class="gallery-overlay"><div class="sp-t"></div><div class="sp-m"></div></div>';
-        var v = b.querySelector('video'); v.src = p.thumb; v.poster = p.poster; v.muted = true;
+        var v = b.querySelector('video'); v.src = p.thumb; v.poster = p.gridPoster || p.poster; v.muted = true; /* gridPoster: a square version, for a piece the square crop would cut */
         b.querySelector('.sp-t').textContent = p.title;
         b.querySelector('.sp-m').textContent = p.meta;
         b.addEventListener('click', function () {
