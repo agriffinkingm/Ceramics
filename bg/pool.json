@@ -1,23 +1,5 @@
 [
  {
-  "id": "2026-12-09",
-  "image": "pool-2026-12-09.jpg",
-  "headline": "Lake Powell water level rises 25 feet from record low",
-  "url": "https://tucson.com/news/state-regional/government-politics/article_dde08604-fae7-41f4-b3f4-bf3b4e96da56.html",
-  "outlet": "tucson.com",
-  "t": "2026-12-08T18:15:51+00:00",
-  "hash": 903507062393027744
- },
- {
-  "id": "2026-12-09-b",
-  "image": "pool-2026-12-09-b.jpg",
-  "headline": "Hawaiian Electric to conduct quarterly aerial line inspections on Big Island : Big Island Now",
-  "url": "https://bigislandnow.com/2026/12/07/hawaiian-electric-to-conduct-quarterly-aerial-line-inspections-on-big-island/",
-  "outlet": "bigislandnow.com",
-  "t": "2026-12-08T18:15:51+00:00",
-  "hash": 7275838960247406399
- },
- {
   "id": "2026-12-09-c",
   "image": "pool-2026-12-09-c.jpg",
   "headline": "A . I . Agents Need Managers , Too . Companies Havent Budgeted for Them",
@@ -166,5 +148,25 @@
   "t": "2026-12-11T23:55:36+00:00",
   "vista": 9.0,
   "hash": 16005264446864031744
+ },
+ {
+  "id": "2026-12-11-1954-0",
+  "image": "pool-2026-12-11-1954-0.jpg",
+  "headline": "2 Brilliant Stocks to Buy Now and Hold Forever",
+  "url": "https://www.fool.com/investing/2026/12/10/2-brilliant-stocks-to-buy-now-and-hold-forever/",
+  "outlet": "fool.com",
+  "t": "2026-12-12T00:54:35+00:00",
+  "vista": 9.0,
+  "hash": 2336313664362381311
+ },
+ {
+  "id": "2026-12-11-1954-1",
+  "image": "pool-2026-12-11-1954-1.jpg",
+  "headline": "Five - Star Living . No Checkout Time .",
+  "url": "https://www.theyeshivaworld.com/news/promotions/2634795/five-star-living-no-checkout-time.html",
+  "outlet": "theyeshivaworld.com",
+  "t": "2026-12-12T00:54:35+00:00",
+  "vista": 8.0,
+  "hash": 566360090345470
  }
 ]
