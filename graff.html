@@ -481,6 +481,54 @@
     display: none;
   }
 
+
+  /* ---------- voice: talk over the wall ---------- */
+  #tb-voice {
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    background: rgba(255,255,255,.08); border: none; color: var(--panel-text);
+    font: inherit; font-size: 13px; height: 24px; min-width: 28px; padding: 0 6px; border-radius: 6px; cursor: pointer;
+  }
+  #tb-voice .vc { font-size: 10px; font-weight: 700; }
+  #tb-voice.in { background: #2f7d4a; color: #fff; }
+  #tb-voice.in.muted { background: #8a3a3a; }
+  #tb-voice.talk { box-shadow: 0 0 0 2px #6fe39a; }
+  #voice-bar {
+    position: fixed; right: 16px; top: calc(16px + env(safe-area-inset-top));
+    width: min(92vw, 270px); z-index: 28; display: none;
+    background: var(--panel); border: 1px solid var(--panel-border);
+    box-shadow: 0 6px 22px rgba(0,0,0,.55); padding: 8px 10px 10px;
+  }
+  #voice-bar.open { display: block; }
+  #voice-bar .vb-head { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-bottom: 8px; }
+  #voice-bar .vb-head .grip { cursor: grab; color: var(--panel-dim); touch-action: none; }
+  #voice-bar .vb-head span.sp { flex: 1; }
+  #voice-bar .vb-head button { background: none; border: 0; color: var(--panel-dim); font: inherit; font-size: 14px; cursor: pointer; }
+  #voice-bar label { display: block; font-size: 11px; color: var(--panel-dim); margin-bottom: 6px; }
+  #voice-bar input[type=text], #voice-bar select {
+    display: block; width: 100%; margin-top: 3px;
+    background: var(--panel-dark); border: 1px solid var(--panel-border);
+    color: var(--panel-text); font: inherit; padding: 5px 6px; border-radius: 2px; outline: none;
+  }
+  #voice-bar .vb-btns { display: flex; gap: 6px; margin: 8px 0; }
+  #voice-bar .vb-btns button { flex: 1; padding: 7px 4px; font: inherit; cursor: pointer;
+    background: var(--panel-light); color: #fff; border: 1px solid var(--panel-border); border-radius: 2px; white-space: nowrap; }
+  #voice-bar .vb-btns button.go { background: #2f7d4a; }
+  #voice-bar .vb-btns button.stop { background: #7a3333; }
+  #voice-bar .vb-btns button.on { background: #8a3a3a; }
+  #voice-meter { height: 4px; background: var(--panel-dark); margin: 2px 0 8px; display: none; }
+  #voice-meter i { display: block; height: 100%; width: 0; background: #6fe39a; transition: width .08s; }
+  #voice-list { list-style: none; max-height: 40vh; overflow-y: auto; }
+  #voice-list li { display: flex; align-items: center; gap: 6px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.05); }
+  #voice-list .vd { width: 8px; height: 8px; border-radius: 50%; background: #555; flex: none; }
+  #voice-list li.talk .vd { background: #6fe39a; box-shadow: 0 0 6px #6fe39a; }
+  #voice-list .vn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #voice-list .vs { font-size: 10px; color: var(--panel-dim); white-space: nowrap; }
+  #voice-list input[type=range] { width: 60px; }
+  #voice-hint { font-size: 10.5px; color: var(--panel-dim); line-height: 1.35; margin-top: 6px; }
+  @media (max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 520px) {
+    #tb-voice { height: 30px; min-width: 34px; border-radius: 8px; font-size: 15px; }
+    #voice-bar { right: 10px; left: 10px; width: auto; }
+  }
   /* title-strip mini buttons and ⚙ exist only in the phone layout */
   .tb-mini, #opts-more { display: none; }
   .tb-mini, #opts-more {
@@ -603,6 +651,7 @@
     <button class="tb-mini" id="tb-undo" disabled title="Undo">↶</button>
     <button class="tb-mini" id="tb-redo" disabled title="Redo">↷</button>
     <button class="tb-mini" id="tb-more" title="Save, Flatten, Fresh news, Detonate">⋯</button>
+    <button id="tb-voice" title="Voice — talk to whoever else is on the wall (V mutes / unmutes once you're in)">🎙<span class="vc" id="tb-voice-n"></span></button>
     <button id="tb-collapse" title="collapse">▾</button>
   </div>
 
@@ -836,6 +885,23 @@
   <button type="button" id="save-png" title="Download the wall as a PNG (just for you)">⬇ Download PNG</button>
 </div>
 <div id="ctx-menu"><button id="ctx-paste">📋 Paste image</button></div>
+<div id="voice-bar">
+  <div class="vb-head"><span class="grip" title="drag this out of the way">⠿</span>🎙 Voice <span class="sp"></span><span id="voice-count" class="vs"></span><button id="voice-close" title="close (you stay in the call)">✕</button></div>
+  <label>Your name <input type="text" id="voice-name" maxlength="24" autocomplete="off" placeholder="what people see"></label>
+  <label>Microphone <select id="voice-mic"><option value="">default microphone</option></select></label>
+  <div id="voice-meter"><i></i></div>
+  <div class="vb-btns" id="voice-out">
+    <button id="voice-join" class="go" title="Join with your microphone">🎙 Join</button>
+    <button id="voice-listen" title="Join without a mic — just listen">🎧 Listen</button>
+  </div>
+  <div class="vb-btns" id="voice-in" style="display:none">
+    <button id="voice-mute" title="Mute / unmute your mic (V)">🔇 Mute</button>
+    <button id="voice-mic-on" style="display:none" title="Turn your mic on and talk">🎙 Talk</button>
+    <button id="voice-leave" class="stop">✕ Leave</button>
+  </div>
+  <ul id="voice-list"></ul>
+  <div id="voice-hint">Anyone on the wall can join. Headphones stop the echo. Voices go straight between browsers and aren't recorded.</div>
+</div>
 <div id="banner"></div>
 <div id="boom"></div>
 
@@ -862,7 +928,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-11c";
+const BUILD = "2026-12-11d";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -4606,7 +4672,7 @@ window.addEventListener("resize", () => {
   const tb = document.getElementById("toolbox"), bar = document.getElementById("tb-title");
   let sx, sy, ox, oy, moving = false;
   bar.addEventListener("pointerdown", (e) => {
-    if (e.target.id === "tb-collapse") return;
+    if (e.target.id === "tb-collapse" || e.target.closest("#tb-voice")) return;
     if (window.innerWidth <= 640) return; /* docked on mobile */
     moving = true; bar.setPointerCapture(e.pointerId);
     sx = e.clientX; sy = e.clientY;
@@ -5248,7 +5314,7 @@ async function checkBuild() {
     if (!r.ok) return;
     const m = (await r.text()).match(/const BUILD = "([^"]+)"/);
     if (!m || m[1] === BUILD) return;
-    const idle = !drawing && !placing && !rectSel && !subj && !fillPrev && !genBusy && !flatBusy && !gifBusy && !textBox;
+    const idle = !vMe && !drawing && !placing && !rectSel && !subj && !fillPrev && !genBusy && !flatBusy && !gifBusy && !textBox;
     if (idle) location.reload();
     else showBanner("a newer wall is live — it'll reload when you're done");
   } catch (e) { /* offline — try again next tick */ }
@@ -5258,14 +5324,383 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") { loadBackground(); syncDay(); scheduleFlip(); checkBuild(); }
 });
 
+/* ---------- voice: talk over the wall ----------
+   A WebRTC mesh — every pair of people in the room has its own peer connection
+   and the audio goes straight between browsers. Firebase only carries the
+   handshake and the list of who's in:
+     walls/main/voice/peers/<id> = { n: name, m: muted, l: listen-only, t }
+     walls/main/voice/sig/<to>/<key> = { f: from, k: "o" offer | "a" answer | "c" ice, d: JSON }
+   A fresh id per join. The smaller id makes the offer, so two offers never cross.
+   Presence + inbox are removed by onDisconnect when a tab dies. */
+const VOICE_ICE = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
+const vBtn = document.getElementById("tb-voice"), vBtnN = document.getElementById("tb-voice-n");
+const vBar = document.getElementById("voice-bar");
+const vName = document.getElementById("voice-name"), vMic = document.getElementById("voice-mic");
+const vOut = document.getElementById("voice-out"), vIn = document.getElementById("voice-in");
+const vMuteBtn = document.getElementById("voice-mute"), vMicOnBtn = document.getElementById("voice-mic-on");
+const vList = document.getElementById("voice-list"), vCount = document.getElementById("voice-count");
+const vMeter = document.getElementById("voice-meter"), vMeterBar = vMeter.querySelector("i");
+let vFb = null;            /* firebase helpers, set by voiceInit */
+let vMe = null;            /* my id while I'm in the room */
+let vStream = null;        /* my mic (null = listening only) */
+let vMuted = false;
+let vRoster = {};          /* everyone in the room, from Firebase */
+let vInboxOff = null, vBeat = null, vMeterTimer = null, vActx = null, vLocalAn = null;
+const vPeers = new Map();  /* id -> { pc, polite, pend: [], audio, an, vol, state } */
+const vChains = new Map(); /* id -> promise: signals handled one at a time per sender */
+const vAudioBox = document.createElement("div");
+vAudioBox.style.display = "none";
+document.body.appendChild(vAudioBox);
+
+try { vName.value = localStorage.getItem("graff.voiceName") || ""; } catch (_) {}
+try { const m = localStorage.getItem("graff.voiceMic"); if (m) vMic.dataset.want = m; } catch (_) {}
+vName.addEventListener("keydown", (e) => e.stopPropagation());
+vName.addEventListener("change", () => {
+  try { localStorage.setItem("graff.voiceName", vName.value.trim()); } catch (_) {}
+  if (vMe && vFb) vFb.set(vFb.ref(vFb.db, "walls/main/voice/peers/" + vMe + "/n"), voiceName());
+});
+function voiceName() {
+  let n = vName.value.trim().slice(0, 24);
+  if (!n) { n = "someone " + Math.floor(Math.random() * 900 + 100); vName.value = n; try { localStorage.setItem("graff.voiceName", n); } catch (_) {} }
+  return n;
+}
+
+function voiceOpen(on) {
+  vBar.classList.toggle("open", on);
+  if (on) voiceListMics();
+}
+vBtn.addEventListener("click", (e) => { e.stopPropagation(); voiceOpen(!vBar.classList.contains("open")); });
+document.getElementById("voice-close").addEventListener("click", () => voiceOpen(false));
+makeDraggable(vBar);
+
+async function voiceListMics() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+  try {
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput");
+    const cur = vMic.value || vMic.dataset.want || "";
+    vMic.innerHTML = "";
+    const def = document.createElement("option"); def.value = ""; def.textContent = "default microphone"; vMic.appendChild(def);
+    devs.forEach((d, i) => {
+      if (!d.deviceId || d.deviceId === "default") return;
+      const o = document.createElement("option");
+      o.value = d.deviceId; o.textContent = d.label || ("microphone " + (i + 1));
+      vMic.appendChild(o);
+    });
+    if ([...vMic.options].some(o => o.value === cur)) vMic.value = cur;
+  } catch (_) {}
+}
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener)
+  navigator.mediaDevices.addEventListener("devicechange", voiceListMics);
+
+function voiceMicConstraints() {
+  const a = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+  if (vMic.value) a.deviceId = { exact: vMic.value };
+  return { audio: a, video: false };
+}
+async function voiceGetMic() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("this browser can't use a microphone here");
+  try { return await navigator.mediaDevices.getUserMedia(voiceMicConstraints()); }
+  catch (err) {
+    if (vMic.value && (err.name === "OverconstrainedError" || err.name === "NotFoundError")) {
+      vMic.value = ""; return await navigator.mediaDevices.getUserMedia(voiceMicConstraints());
+    }
+    throw err;
+  }
+}
+
+/* switching mic while talking: swap the track on every connection, no renegotiation */
+vMic.addEventListener("change", async () => {
+  try { localStorage.setItem("graff.voiceMic", vMic.value); } catch (_) {}
+  if (!vMe || !vStream) return;
+  try {
+    const ns = await voiceGetMic();
+    const nt = ns.getAudioTracks()[0];
+    nt.enabled = !vMuted;
+    for (const p of vPeers.values()) {
+      const s = p.pc.getSenders().find(s => s.track && s.track.kind === "audio");
+      if (s) await s.replaceTrack(nt);
+    }
+    vStream.getTracks().forEach(t => t.stop());
+    vStream = ns;
+    vLocalAn = voiceAnalyser(ns);
+  } catch (err) { showBanner("Couldn't switch microphone — " + (err.message || err.name)); }
+});
+
+function voiceAudioCtx() {
+  if (!vActx) { try { vActx = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) {} }
+  if (vActx && vActx.state === "suspended") vActx.resume().catch(() => {});
+  return vActx;
+}
+function voiceAnalyser(stream) {
+  const ac = voiceAudioCtx();
+  if (!ac) return null;
+  try {
+    const src = ac.createMediaStreamSource(stream);
+    const an = ac.createAnalyser(); an.fftSize = 512;
+    src.connect(an);
+    return { an, buf: new Uint8Array(an.fftSize) };
+  } catch (_) { return null; }
+}
+function voiceLevel(a) {
+  if (!a) return 0;
+  a.an.getByteTimeDomainData(a.buf);
+  let sum = 0;
+  for (let i = 0; i < a.buf.length; i++) { const v = (a.buf[i] - 128) / 128; sum += v * v; }
+  return Math.sqrt(sum / a.buf.length);
+}
+const VOICE_TALK = 0.025;
+function voiceTick() {
+  let anyone = false;
+  const mine = (vStream && !vMuted) ? voiceLevel(vLocalAn) : 0;
+  vMeterBar.style.width = Math.min(100, mine * 400) + "%";
+  const meRow = vMe && vList.querySelector('li[data-id="' + vMe + '"]');
+  if (meRow) meRow.classList.toggle("talk", mine > VOICE_TALK);
+  if (mine > VOICE_TALK) anyone = true;
+  for (const [id, p] of vPeers) {
+    const lv = voiceLevel(p.an);
+    const row = vList.querySelector('li[data-id="' + id + '"]');
+    if (row) row.classList.toggle("talk", lv > VOICE_TALK);
+    if (lv > VOICE_TALK) anyone = true;
+  }
+  vBtn.classList.toggle("talk", anyone);
+}
+
+/* ---------- joining / leaving ---------- */
+async function voiceJoin(withMic) {
+  if (!vFb) { showBanner("Voice needs the live wall — can't reach Firebase"); return; }
+  if (vMe) return;
+  if (!window.RTCPeerConnection) { showBanner("This browser can't do voice"); return; }
+  voiceAudioCtx(); /* unlock audio inside the click (iOS) */
+  if (withMic) {
+    try { vStream = await voiceGetMic(); }
+    catch (err) {
+      showBanner(err.name === "NotAllowedError" ? "Mic blocked — allow it in the address bar, or join with 🎧 Listen"
+        : "Couldn't open the mic — " + (err.message || err.name));
+      return;
+    }
+    voiceListMics(); /* labels show up once the mic is allowed */
+    vLocalAn = voiceAnalyser(vStream);
+  }
+  vMuted = false;
+  const { db, ref, set, push, onChildAdded, remove, onDisconnect } = vFb;
+  vMe = push(ref(db, "walls/main/voice/peers")).key;
+  const inbox = ref(db, "walls/main/voice/sig/" + vMe);
+  onDisconnect(inbox).remove();
+  vInboxOff = onChildAdded(inbox, (snap) => {
+    const m = snap.val();
+    remove(snap.ref);
+    if (!m || !m.f) return;
+    /* one person's messages strictly in order — an answer must not overtake its offer */
+    const prev = vChains.get(m.f) || Promise.resolve();
+    vChains.set(m.f, prev.then(() => voiceSignal(m.f, m.k, m.d)).catch(err => console.warn("voice signal", err)));
+  });
+  const meRef = ref(db, "walls/main/voice/peers/" + vMe);
+  onDisconnect(meRef).remove();
+  await set(meRef, { n: voiceName(), m: false, l: !vStream, t: Date.now() });
+  vBeat = setInterval(() => set(ref(db, "walls/main/voice/peers/" + vMe + "/t"), Date.now()), 30000);
+  vMeterTimer = setInterval(voiceTick, 100);
+  voiceUi();
+  voiceRoster();
+}
+function voiceLeave() {
+  if (!vMe) return;
+  const { db, ref, remove } = vFb;
+  const me = vMe;
+  vMe = null;
+  if (vInboxOff) { vInboxOff(); vInboxOff = null; }
+  clearInterval(vBeat); clearInterval(vMeterTimer);
+  for (const id of [...vPeers.keys()]) voiceDrop(id);
+  vChains.clear();
+  if (vStream) { vStream.getTracks().forEach(t => t.stop()); vStream = null; }
+  vLocalAn = null;
+  remove(ref(db, "walls/main/voice/peers/" + me));
+  remove(ref(db, "walls/main/voice/sig/" + me));
+  vBtn.classList.remove("talk");
+  voiceUi();
+}
+window.addEventListener("pagehide", voiceLeave);
+document.getElementById("voice-join").addEventListener("click", () => voiceJoin(true));
+document.getElementById("voice-listen").addEventListener("click", () => voiceJoin(false));
+document.getElementById("voice-leave").addEventListener("click", voiceLeave);
+vMicOnBtn.addEventListener("click", async () => { voiceLeave(); await voiceJoin(true); });
+function voiceSetMute(m) {
+  if (!vMe || !vStream) return;
+  vMuted = m;
+  vStream.getAudioTracks().forEach(t => { t.enabled = !m; });
+  vFb.set(vFb.ref(vFb.db, "walls/main/voice/peers/" + vMe + "/m"), m);
+  voiceUi();
+}
+vMuteBtn.addEventListener("click", () => voiceSetMute(!vMuted));
+window.addEventListener("keydown", (e) => {
+  if (!vMe || !vStream || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key !== "v" && e.key !== "V") return;
+  const ae = document.activeElement;
+  if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.isContentEditable)) return;
+  e.preventDefault();
+  voiceSetMute(!vMuted);
+  showBanner(vMuted ? "🔇 mic muted" : "🎙 mic on");
+});
+
+/* ---------- connections ---------- */
+function voiceSend(to, k, d) {
+  const { db, ref, push, set } = vFb;
+  set(push(ref(db, "walls/main/voice/sig/" + to)), { f: vMe, k, d: JSON.stringify(d) });
+}
+function voicePeer(id) {
+  let p = vPeers.get(id);
+  if (p) return p;
+  const pc = new RTCPeerConnection({ iceServers: VOICE_ICE });
+  const audio = document.createElement("audio");
+  audio.autoplay = true; audio.playsInline = true;
+  vAudioBox.appendChild(audio);
+  p = { pc, pend: [], audio, an: null, state: "connecting" };
+  try {
+    const sv = localStorage.getItem("graff.voiceVol." + (vRoster[id] && vRoster[id].n));
+    if (sv !== null && +sv >= 0 && +sv <= 1) audio.volume = +sv;
+  } catch (_) {}
+  vPeers.set(id, p);
+  pc.onicecandidate = (e) => { if (e.candidate && vMe) voiceSend(id, "c", e.candidate.toJSON()); };
+  pc.ontrack = (e) => {
+    const st = (e.streams && e.streams[0]) || new MediaStream([e.track]);
+    if (audio.srcObject !== st) {
+      audio.srcObject = st;
+      audio.play().catch(() => showBanner("Tap anywhere to hear the voices"));
+      p.an = voiceAnalyser(st);
+    }
+  };
+  pc.onconnectionstatechange = () => {
+    const s = pc.connectionState;
+    p.state = s === "connected" ? "" : s === "failed" ? "can't connect" : s === "disconnected" ? "dropped…" : s === "connecting" || s === "new" ? "connecting" : s;
+    if (s === "failed" && !p.polite && vMe) {
+      /* one more go with fresh ICE */
+      pc.restartIce && pc.restartIce();
+      pc.createOffer({ iceRestart: true }).then(o => pc.setLocalDescription(o)).then(() => voiceSend(id, "o", pc.localDescription)).catch(() => {});
+    }
+    voiceRenderList();
+  };
+  return p;
+}
+function voiceDrop(id) {
+  const p = vPeers.get(id);
+  if (!p) return;
+  try { p.pc.close(); } catch (_) {}
+  p.audio.srcObject = null; p.audio.remove();
+  vPeers.delete(id);
+}
+async function voiceCall(id) {
+  const p = voicePeer(id);
+  p.polite = false;
+  if (vStream) vStream.getTracks().forEach(t => p.pc.addTrack(t, vStream));
+  else p.pc.addTransceiver("audio", { direction: "recvonly" });
+  const offer = await p.pc.createOffer();
+  await p.pc.setLocalDescription(offer);
+  voiceSend(id, "o", p.pc.localDescription);
+}
+async function voiceSignal(from, k, raw) {
+  if (!vMe) return;
+  const d = JSON.parse(raw);
+  if (k === "o") {
+    const p = voicePeer(from);
+    p.polite = true;
+    await p.pc.setRemoteDescription(d);
+    if (!p.added && vStream) { p.added = true; vStream.getTracks().forEach(t => p.pc.addTrack(t, vStream)); }
+    const ans = await p.pc.createAnswer();
+    await p.pc.setLocalDescription(ans);
+    voiceSend(from, "a", p.pc.localDescription);
+    for (const c of p.pend.splice(0)) await p.pc.addIceCandidate(c).catch(() => {});
+  } else if (k === "a") {
+    const p = vPeers.get(from);
+    if (!p || p.pc.signalingState !== "have-local-offer") return;
+    await p.pc.setRemoteDescription(d);
+    for (const c of p.pend.splice(0)) await p.pc.addIceCandidate(c).catch(() => {});
+  } else if (k === "c") {
+    const p = voicePeer(from);
+    if (p.pc.remoteDescription) await p.pc.addIceCandidate(d).catch(() => {});
+    else p.pend.push(d);
+  }
+}
+/* bring the connections in line with who's in the room */
+function voiceRoster() {
+  if (vMe) {
+    for (const id of Object.keys(vRoster)) {
+      if (id === vMe || vPeers.has(id)) continue;
+      if (vMe < id) voiceCall(id).catch(err => console.warn("voice call", err));
+    }
+    for (const id of [...vPeers.keys()]) if (!vRoster[id]) voiceDrop(id);
+  }
+  voiceRenderList();
+}
+
+/* ---------- ui ---------- */
+function voiceUi() {
+  const inRoom = !!vMe;
+  vOut.style.display = inRoom ? "none" : "";
+  vIn.style.display = inRoom ? "" : "none";
+  vMuteBtn.style.display = inRoom && vStream ? "" : "none";
+  vMicOnBtn.style.display = inRoom && !vStream ? "" : "none";
+  vMuteBtn.textContent = vMuted ? "🎙 Unmute" : "🔇 Mute";
+  vMuteBtn.classList.toggle("on", vMuted);
+  vMeter.style.display = inRoom && vStream ? "" : "none";
+  vBtn.classList.toggle("in", inRoom);
+  vBtn.classList.toggle("muted", inRoom && (vMuted || !vStream));
+  voiceRenderList();
+}
+function voiceRenderList() {
+  const ids = Object.keys(vRoster).sort((a, b) => (vRoster[a].t0 || 0) - (vRoster[b].t0 || 0) || (a < b ? -1 : 1));
+  const n = ids.length;
+  vBtnN.textContent = n ? String(n) : "";
+  vBtn.title = n ? n + (n === 1 ? " person" : " people") + " in voice — click to " + (vMe ? "see who" : "join") : "Voice — talk to whoever else is on the wall";
+  vCount.textContent = n ? n + " in" : "nobody in yet";
+  vList.innerHTML = "";
+  for (const id of ids) {
+    const r = vRoster[id], p = vPeers.get(id);
+    const li = document.createElement("li");
+    li.dataset.id = id;
+    const dot = document.createElement("span"); dot.className = "vd";
+    const nm = document.createElement("span"); nm.className = "vn"; nm.textContent = (r.n || "someone") + (id === vMe ? " (you)" : "");
+    const st = document.createElement("span"); st.className = "vs";
+    st.textContent = r.l ? "🎧" : r.m ? "🔇" : "";
+    if (p && p.state) st.textContent += (st.textContent ? " " : "") + p.state;
+    li.append(dot, nm, st);
+    if (p && id !== vMe) {
+      const vol = document.createElement("input");
+      vol.type = "range"; vol.min = 0; vol.max = 100; vol.value = Math.round(p.audio.volume * 100);
+      vol.title = "how loud " + (r.n || "they are") + " is for you";
+      vol.addEventListener("input", () => {
+        p.audio.volume = vol.value / 100;
+        try { localStorage.setItem("graff.voiceVol." + r.n, String(p.audio.volume)); } catch (_) {}
+      });
+      vol.addEventListener("keydown", (e) => e.stopPropagation());
+      li.appendChild(vol);
+    }
+    vList.appendChild(li);
+  }
+}
+
+function voiceInit(fb) {
+  vFb = fb;
+  const { db, ref, onValue } = fb;
+  const seen = {};
+  onValue(ref(db, "walls/main/voice/peers"), (snap) => {
+    const v = snap.val() || {}, now = Date.now(), next = {};
+    for (const [id, r] of Object.entries(v)) {
+      if (!r || (r.t && now - r.t > 10 * 60 * 1000 && id !== vMe)) continue; /* a ghost that never said goodbye */
+      next[id] = r; r.t0 = seen[id] || (seen[id] = now);
+    }
+    vRoster = next;
+    voiceRoster();
+  });
+}
+
 async function initFirebase() {
   try {
     const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-    const { getDatabase, ref, child, push, set, remove, get, onChildAdded, onChildRemoved, onValue, runTransaction } =
+    const { getDatabase, ref, child, push, set, remove, get, onChildAdded, onChildRemoved, onValue, runTransaction, onDisconnect } =
       await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const opsRef = ref(db, "walls/main/ops");
+    voiceInit({ db, ref, child, push, set, remove, onValue, onChildAdded, onDisconnect });
 
     publish = (op) => {
       const r = push(opsRef);       /* reserve key first — child_added fires synchronously on local set */
