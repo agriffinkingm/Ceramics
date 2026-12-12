@@ -928,7 +928,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-11d";
+const BUILD = "2026-12-11e";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -4728,7 +4728,7 @@ redoBtn.addEventListener("click", redo);
    Deterministic key (first-op-key + tag) so racing clients overwrite instead of
    duplicating. Entries Griffin doesn't like get hidden:true on their archiveIndex
    row (the compendium page skips those). ---------- */
-const MILESTONES = [222, 333, 444, 500, 555, 666, 777, 888, 999];
+const MILESTONES = [222, 333, 444, 555, 666, 777, 888, 999];
 let msPrev = 0;
 let capBusy = false;
 /* GIFs for the compendium: beside the still, a milestone save keeps what the

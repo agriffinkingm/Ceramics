@@ -33,8 +33,14 @@
     transition: opacity 1.4s ease;
   }
   .layer.on { opacity: 1; }
+  .layer {
+    padding: max(var(--top-room, 44px), env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) var(--cap-room, 120px) max(16px, env(safe-area-inset-left));
+  }
   .layer img, .layer canvas {
-    max-width: 92vw; max-height: 84vh;
+    /* walls are 16:9 — as wide as the room allows, scaled up past their saved size on big screens */
+    width: min(100%, calc((100vh - var(--top-room, 44px) - var(--cap-room, 120px)) * 16 / 9));
+    width: min(100%, calc((100dvh - var(--top-room, 44px) - var(--cap-room, 120px)) * 16 / 9));
+    height: auto; max-height: 100%;
     object-fit: contain;
     box-shadow: 0 24px 80px rgba(0,0,0,.6);
   }
@@ -56,7 +62,7 @@
   a:focus-visible, button:focus-visible { outline: 1px solid var(--concrete); outline-offset: 3px; }
 
   #caption {
-    position: fixed; left: 20px; bottom: 18px; z-index: 5;
+    position: fixed; left: 20px; right: 120px; bottom: 18px; z-index: 5;
     font-size: 21px; font-style: italic; font-weight: 400;
     color: var(--bone);
     text-shadow: 0 1px 8px rgba(0,0,0,.8);
@@ -109,6 +115,7 @@
     position: fixed; top: 0; bottom: 0; width: 50%;
     background: none; border: none; z-index: 4; cursor: pointer;
   }
+  .turn:focus, .turn:focus-visible { outline: none; }
   #prev { left: 0; cursor: w-resize; }
   #next { right: 0; cursor: e-resize; }
 
@@ -124,11 +131,11 @@
   #grid.on { opacity: 1; pointer-events: auto; }
   #grid-list {
     display: grid; gap: 22px 18px;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    max-width: 1500px; margin: 0 auto;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    max-width: 1800px; margin: 0 auto;
   }
   .cell {
-    display: block; width: 100%; text-align: left;
+    display: block; width: 100%; text-align: left; align-self: start;
     background: none; border: none; padding: 0; cursor: pointer;
     color: var(--dim); font: inherit;
   }
@@ -144,6 +151,7 @@
   .cell > span { display: block; margin-top: 8px; font-size: 15px; font-style: italic; }
   .cell.cur > span, .cell:hover > span { color: var(--bone); }
   .cell .fate { color: var(--concrete); }
+  .cell .saves { color: var(--dim); font-size: .85em; }
   body.grid .nav { z-index: 8; }
   body.grid #pause-dot { display: none; }
 
@@ -171,14 +179,43 @@
   }
   #card a { color: var(--concrete); }
 
+  /* ---- fits any screen ----
+     The slide sits in the space left over by the nav (top) and the caption (bottom),
+     so it never runs under either; --cap-room is the caption's height. */
+  :root { --cap-room: 120px; }
+  @media (min-width: 1600px) {
+    #caption { font-size: 24px; } #caption .ttl { font-size: 30px; } #caption .head { font-size: 17px; }
+    .cell > span { font-size: 16px; }
+  }
+  @media (max-width: 900px) {
+    :root { --cap-room: 130px; }
+    #revive { left: auto; right: 16px; bottom: 44px; transform: none; }
+  }
   @media (max-width: 640px) {
-    #caption { font-size: 17px; left: 14px; bottom: 44px; max-width: 92vw; }
-    #caption .head { font-size: 13px; max-width: 92vw; }
-    #revive { left: 14px; bottom: 12px; transform: none; }
+    :root { --cap-room: 150px; }
+    .layer { padding-left: 0; padding-right: 0; }
+    #caption { font-size: 17px; left: 14px; right: 14px; bottom: 44px; }
+    #caption .ttl { font-size: 21px; }
+    #caption .head { font-size: 13px; max-width: 100%; }
+    #revive { left: 14px; right: auto; bottom: 12px; }
     #grid { padding: 50px 12px 30px; }
     #grid-list { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; }
     .cell > span { font-size: 13px; }
-    .layer img, .layer canvas { max-width: 96vw; max-height: 80vh; }
+  }
+  @media (max-width: 380px) {
+    #grid-list { grid-template-columns: 1fr; }
+  }
+  /* phones on their side: little height, so the caption goes small and the slide gets the room */
+  @media (max-height: 500px) and (orientation: landscape) {
+    :root { --cap-room: 56px; }
+    :root { --top-room: 34px; }
+    .nav { top: 8px; }
+    #caption { font-size: 14px; bottom: 8px; right: 200px; }
+    #caption .ttl { font-size: 16px; display: inline; margin-right: 8px; }
+    #caption .head { display: none; }
+    #revive { left: auto; right: 90px; bottom: 8px; transform: none; padding: 5px 10px; }
+    #counter { bottom: 12px; }
+    #grid-list { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .layer, #caption, #card, #grid { transition-duration: .25s; }
@@ -450,7 +487,7 @@ function arm() {
    picks up where that wall left off, and whatever is on the live wall now is cleared.
    Two clicks: the first arms it, the second does it. */
 const reviveBtn = document.getElementById("revive");
-const MILESTONES = [222, 333, 444, 500, 555, 666, 777, 888, 999];
+const MILESTONES = [222, 333, 444, 555, 666, 777, 888, 999];
 let revive = null;             /* (entry, fullImg) => Promise — set once the archive is reachable */
 let armed = false, armTimer = null;
 function disarm() {
@@ -489,20 +526,34 @@ reviveBtn.addEventListener("click", async () => {
 const gridEl = document.getElementById("grid");
 const gridList = document.getElementById("grid-list");
 let gridOpen = false, gridBuilt = false;
+/* one cell per wall — a wall being a wall-day (03:33 to 03:33) — showing its
+   last save; the slideshow still walks through every save. */
+let gridWalls = [];            /* [{ day, last: index of its final save, all: [indices] }] */
 function buildGrid() {
   gridBuilt = true;
+  const byDay = new Map();
   entries.forEach((e, i) => {
+    const d = wallDay(e.t);
+    if (!byDay.has(d)) byDay.set(d, { day: d, all: [] });
+    byDay.get(d).all.push(i);
+  });
+  gridWalls = [...byDay.values()];
+  for (const w of gridWalls) w.last = w.all[w.all.length - 1];
+  for (const w of gridWalls) {
+    const e = entries[w.last];
     const b = document.createElement("button");
     b.className = "cell"; b.type = "button";
     const im = document.createElement("img");
     im.loading = "lazy"; im.alt = ""; im.src = e.thumb;
     const cap = document.createElement("span");
-    cap.innerHTML = fate(e) + storyHtml(e, false);
+    const more = w.all.length > 1 ? " <span class=\"saves\">· " + w.all.length + " saves</span>" : "";
+    cap.innerHTML = fate(e) + more + storyHtml(e, false);
     b.append(im, cap);
-    b.addEventListener("click", (ev) => { ev.stopPropagation(); closeGrid(i); });
+    b.addEventListener("click", (ev) => { ev.stopPropagation(); closeGrid(w.last); });
     gridList.appendChild(b);
-  });
+  }
 }
+const gridCellOf = (i) => gridWalls.findIndex(w => w.all.includes(i));
 function openGrid() {
   if (!entries.length || gridOpen) return;
   if (!gridBuilt) buildGrid();
@@ -511,8 +562,9 @@ function openGrid() {
   document.body.classList.add("grid");
   gridEl.classList.add("on");
   gridEl.setAttribute("aria-hidden", "false");
-  [...gridList.children].forEach((c, i) => c.classList.toggle("cur", i === idx));
-  const cur = gridList.children[idx];
+  const ci = gridCellOf(idx);
+  [...gridList.children].forEach((c, i) => c.classList.toggle("cur", i === ci));
+  const cur = gridList.children[ci];
   if (cur) { cur.scrollIntoView({ block: "center" }); cur.focus({ preventScroll: true }); }
 }
 /* i = the wall to go to; leave it out to return to the one that was showing */
@@ -582,7 +634,7 @@ async function load() {
   snap.forEach((ch) => {
     const v = ch.val();
     if (v.hidden) return; /* curated out — stays in the database, off the wall of fame */
-    if (/-(100|1000)$/.test(ch.key)) return; /* the 100- and 1000-mark saves were retired — off the wall of fame, still in the database */
+    if (/-(100|500|1000)$/.test(ch.key)) return; /* the 100-, 500- and 1000-mark saves were retired — off the wall of fame, still in the database */
     entries.push({ key: ch.key, t: v.t || 0, n: v.n || 0, thumb: v.thumb || "", head: v.head || "", url: v.url || "", title: v.title || "" });
   });
   entries.sort((a, b) => a.t - b.t);
