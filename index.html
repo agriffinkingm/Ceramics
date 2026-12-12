@@ -404,6 +404,9 @@
 .me-graff:hover img { transform: scale(1.05); }
 /* the spinning-pot (animated) tile closes the front page: last row, right-hand end */
 #meGrid > a[href="#animated"] { grid-column-end: -1; }
+.sd-link { text-align: center; margin: 2.5rem 0 1rem; font-size: 0.9rem; letter-spacing: 0.1em; }
+.sd-link a { color: var(--stone); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.sd-link a:hover { color: var(--terracotta); }
 .me-link.me-art { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .me-sine { background: var(--clay-warm); color: var(--stone); }
 .me-sine svg { width: 100%; height: 100%; display: block; transition: transform 0.6s ease; }
@@ -530,28 +533,28 @@
             <div class="gallery-grid">
                 <!-- Placeholder for images -->
                 <div class="gallery-item">
-                    <img src="images/oxalis.jpg" alt="Ceramic">
+                    <img src="images/page/oxalis.jpg" alt="Ceramic">
                 </div>
                 <div class="gallery-item">
-    <img src="images/chives.jpg" alt="Chives ceramic piece">
+    <img src="images/page/chives.jpg" alt="Chives ceramic piece">
 </div>
                 <div class="gallery-item">
-                    <img src="images/parsley.jpg" alt="Parsley in a speckled celadon planter">
+                    <img src="images/page/parsley.jpg" alt="Parsley in a speckled celadon planter">
                 </div>
                 <div class="gallery-item">
-                    <img src="images/orchid.jpg" alt="Mini orchid in a mottled dark glazed bowl">
+                    <img src="images/page/orchid.jpg" alt="Mini orchid in a mottled dark glazed bowl">
                 </div>
                 <div class="gallery-item">
-                    <img src="images/oregano.jpg" alt="Ornamental oregano in a pink bowl with black speckles">
+                    <img src="images/page/oregano.jpg" alt="Ornamental oregano in a pink bowl with black speckles">
                 </div>
                 <div class="gallery-item">
-                    <img src="images/lily.jpg" alt="White lilies in a speckled brown-pink round vase">
+                    <img src="images/page/lily.jpg" alt="White lilies in a speckled brown-pink round vase">
                 </div>
                 <div class="gallery-item">
-                    <img src="images/hoya-hand.jpg" alt="Budding hoya in a round pot banded speckled plum, ochre and sea green, held up in one hand" loading="lazy">
+                    <img src="images/page/hoya-hand.jpg" alt="Budding hoya in a round pot banded speckled plum, ochre and sea green, held up in one hand" loading="lazy">
                 </div>
                 <div class="gallery-item">
-                    <img src="images/vase-marigold.jpg" alt="Marigolds, gomphrena and black-eyed susans in a speckled grey hourglass vase" loading="lazy">
+                    <img src="images/page/vase-marigold.jpg" alt="Marigolds, gomphrena and black-eyed susans in a speckled grey hourglass vase" loading="lazy">
                 </div>
             </div>
         </section>
@@ -577,9 +580,9 @@
     // Landing page: a sampler of every section. href = tab it opens; no href = opens the photo
     var SAMPLER = [
         { video: 'videos/serpent-disco-tower.mp4', poster: 'images/serpent-disco-tower.jpg', title: 'serpent disco', href: '#serpent-disco', fit: true },
-        { src: 'images/hoya-burtoniae.jpg', alt: 'Hoya burtoniae trailing from a small thrown pot glazed olive green over pale grey, bare foot', title: 'planted', href: '#planted' },
-        { src: 'images/boxthing-6.jpg', alt: 'Slipcast form, ochre-olive shoulder breaking blue over a speckled grey base with iron drips', title: 'slipcast', href: '#slipcast' }, /* whole: show the entire pot on its own backdrop colour, no crop */
-        { src: 'images/oxalis.jpg', alt: 'Hand holding a purple oxalis in a dark glazed bowl', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
+        { src: 'images/page/hoya-burtoniae.jpg', alt: 'Hoya burtoniae trailing from a small thrown pot glazed olive green over pale grey, bare foot', title: 'planted', href: '#planted' },
+        { src: 'images/page/boxthing-6.jpg', alt: 'Slipcast form, ochre-olive shoulder breaking blue over a speckled grey base with iron drips', title: 'slipcast', href: '#slipcast' }, /* whole: show the entire pot on its own backdrop colour, no crop */
+        { src: 'images/page/oxalis.jpg', alt: 'Hand holding a purple oxalis in a dark glazed bowl', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
         { graff: true, title: 'compendium', href: 'compendium.html' },
         { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' },
         { art: 'sex', label: '...sex?', href: 'sex.html' },
@@ -727,18 +730,18 @@
 (function () {
     // One entry per photo; plant = what's growing in the pot
     var PLANTED = [
-        { src: 'images/hoya-burtoniae.jpg', alt: 'Hoya burtoniae trailing from a small thrown pot glazed olive green over pale grey, bare foot', plant: 'hoya burtoniae' },
-        { src: 'images/hoya-1.jpg', alt: 'Two-leaf hoya cutting in a small thrown pot glazed speckled blue over a dusky band, bare foot', plant: 'hoya' },
-        { src: 'images/hoya-3.jpg', alt: 'Leggy hoya cutting in a small pot glazed sea green with an amber rim', plant: 'hoya' },
-        { src: 'images/hoya-4.jpg', alt: 'Variegated hoya in a wide bowl glazed periwinkle blue with white dots over a bare clay base', plant: 'hoya' },
-        { src: 'images/hoya-pubicalyx.jpg', alt: 'Hoya pubicalyx cutting with silver-flecked leaves in a small pot banded amber, plum and grey', plant: 'hoya pubicalyx' },
-        { src: 'images/hoya-nummularioides.jpg', alt: 'Hoya nummularioides with round leaves and one pink flower in a pot banded charcoal and slate grey', plant: 'hoya nummularioides' },
-        { src: 'images/scindapsus.jpg', alt: 'Silver-splashed scindapsus in a wide bowl, sage green glaze crawling over white', plant: 'scindapsus' },
-        { src: 'images/plum-crazy-oxalis.jpg', alt: 'Pink and burgundy plum crazy oxalis with one yellow flower in a dark round pot with pink and blue drips', plant: 'plum crazy oxalis' },
-        { src: 'images/nasturtium.jpg', alt: 'Yellow nasturtium spilling from a round pot glazed tan with white spots and blue drips', plant: 'nasturtium' },
-        { src: 'images/strawberries.jpg', alt: 'Strawberry plant with runners spilling from a rust-red bowl with a pale haze at the rim', plant: 'strawberries' },
-        { src: 'images/aloe-dichotoma.jpg', alt: 'Small spotted aloe in a pot glazed copper-red with pale drips', plant: 'aloe dichotoma' },
-        { src: 'images/peperomia-planted.jpg', alt: 'Two peperomias in a wide bowl glazed speckled grey with dark blue pools', plant: 'peperomia' }
+        { src: 'images/page/hoya-burtoniae.jpg', alt: 'Hoya burtoniae trailing from a small thrown pot glazed olive green over pale grey, bare foot', plant: 'hoya burtoniae' },
+        { src: 'images/page/hoya-1.jpg', alt: 'Two-leaf hoya cutting in a small thrown pot glazed speckled blue over a dusky band, bare foot', plant: 'hoya' },
+        { src: 'images/page/hoya-3.jpg', alt: 'Leggy hoya cutting in a small pot glazed sea green with an amber rim', plant: 'hoya' },
+        { src: 'images/page/hoya-4.jpg', alt: 'Variegated hoya in a wide bowl glazed periwinkle blue with white dots over a bare clay base', plant: 'hoya' },
+        { src: 'images/page/hoya-pubicalyx.jpg', alt: 'Hoya pubicalyx cutting with silver-flecked leaves in a small pot banded amber, plum and grey', plant: 'hoya pubicalyx' },
+        { src: 'images/page/hoya-nummularioides.jpg', alt: 'Hoya nummularioides with round leaves and one pink flower in a pot banded charcoal and slate grey', plant: 'hoya nummularioides' },
+        { src: 'images/page/scindapsus.jpg', alt: 'Silver-splashed scindapsus in a wide bowl, sage green glaze crawling over white', plant: 'scindapsus' },
+        { src: 'images/page/plum-crazy-oxalis.jpg', alt: 'Pink and burgundy plum crazy oxalis with one yellow flower in a dark round pot with pink and blue drips', plant: 'plum crazy oxalis' },
+        { src: 'images/page/nasturtium.jpg', alt: 'Yellow nasturtium spilling from a round pot glazed tan with white spots and blue drips', plant: 'nasturtium' },
+        { src: 'images/page/strawberries.jpg', alt: 'Strawberry plant with runners spilling from a rust-red bowl with a pale haze at the rim', plant: 'strawberries' },
+        { src: 'images/page/aloe-dichotoma.jpg', alt: 'Small spotted aloe in a pot glazed copper-red with pale drips', plant: 'aloe dichotoma' },
+        { src: 'images/page/peperomia-planted.jpg', alt: 'Two peperomias in a wide bowl glazed speckled grey with dark blue pools', plant: 'peperomia' }
     ];
     var grid = document.getElementById('plGrid'), box = document.getElementById('plBox'),
         img = document.getElementById('plImg'), idx = -1;
@@ -926,6 +929,7 @@
         <!-- Tiles: serpent disco Section -->
         <section id="serpent-disco-section">
             <div class="gallery-grid" id="sdGrid"></div>
+            <p class="sd-link"><a href="https://www.cooperbeckel.com/pages/projects/serpent-disco.html" target="_blank" rel="noopener">serpent disco at cooperbeckel.com &#8599;</a></p>
             <div class="sp-box" id="sdBox" role="dialog" aria-modal="true">
                 <div class="sp-stage" id="sdStage">
                     <img id="sdImg" alt="" draggable="false">
@@ -1449,112 +1453,112 @@
     // Every slipcast photo; form = which model it was cast from (see the models tab)
     var PHOTOS = [
         {
-                "src": "images/boxthing-2.jpg",
+                "src": "images/page/boxthing-2.jpg",
                 "alt": "Slipcast form, amber glaze with a frothy white rim drip",
                 "form": "boxthing"
         },
         {
-                "src": "images/boxthing-3.jpg",
+                "src": "images/page/boxthing-3.jpg",
                 "alt": "Slipcast form, cream base with iron-brown drips",
                 "form": "boxthing"
         },
         {
-                "src": "images/boxthing-4.jpg",
+                "src": "images/page/boxthing-4.jpg",
                 "alt": "Slipcast form, pale green crackle with a dark shoulder",
                 "form": "boxthing"
         },
         {
-                "src": "images/boxthing-5.jpg",
+                "src": "images/page/boxthing-5.jpg",
                 "alt": "Slipcast form, chestnut brown breaking to blue-violet at the base",
                 "form": "boxthing"
         },
         {
-                "src": "images/boxthing-6.jpg",
+                "src": "images/page/boxthing-6.jpg",
                 "alt": "Slipcast form, ochre-olive shoulder breaking blue over a speckled grey base with iron drips",
                 "form": "boxthing"
         },
         {
-                "src": "images/snakeyvase-1.jpg",
+                "src": "images/page/snakeyvase-1.jpg",
                 "alt": "Twisted hourglass vase, mottled olive glaze with dark blue-green spots",
                 "form": "snakey vase"
         },
         {
-                "src": "images/snakeyvase-2.jpg",
+                "src": "images/page/snakeyvase-2.jpg",
                 "alt": "Twisted hourglass vase, dark tenmoku with white streaks",
                 "form": "snakey vase"
         },
         {
-                "src": "images/moonjar-1.jpg",
+                "src": "images/page/moonjar-1.jpg",
                 "alt": "Moon jar, olive-grey glaze with white lacing and dark blue-green spots over a black base",
                 "form": "moon jar"
         },
         {
-                "src": "images/moonjar-2.jpg",
+                "src": "images/page/moonjar-2.jpg",
                 "alt": "Moon jar, black and oxblood mottle flecked with white and turquoise",
                 "form": "moon jar"
         },
         {
-                "src": "images/urchin-1.jpg",
+                "src": "images/page/urchin-1.jpg",
                 "alt": "Urchin planter, olive and ochre panels under a dark speckled tenmoku rim",
                 "form": "urchin"
         },
         {
-                "src": "images/urchin-2.jpg",
+                "src": "images/page/urchin-2.jpg",
                 "alt": "Urchin planter, coral red panels with pale blue ribs and an olive rim",
                 "form": "urchin"
         },
         {
-                "src": "images/octpot-1.jpg",
+                "src": "images/page/octpot-1.jpg",
                 "alt": "Octagonal pot, blue-grey oil-spot glaze breaking rust at the edges over an unglazed foot",
                 "form": "octpot"
         },
         {
-                "src": "images/octpot-2.jpg",
+                "src": "images/page/octpot-2.jpg",
                 "alt": "Octagonal pot, amber-brown glaze with pale olive crystalline patches",
                 "form": "octpot"
         },
         {
-                "src": "images/octpot-3.jpg",
+                "src": "images/page/octpot-3.jpg",
                 "alt": "Octagonal pot, misty grey-blue shoulder banding into moss green and a dark iron base",
                 "form": "octpot"
         },
         {
-                "src": "images/octpot-4.jpg",
+                "src": "images/page/octpot-4.jpg",
                 "alt": "Octagonal pot, mustard olive glaze with fine iron speckle",
                 "form": "octpot"
         },
         {
-            "src": "images/slipcast-bowl-1.jpg",
+            "src": "images/page/slipcast-bowl-1.jpg",
             "alt": "Flared slipcast bowl, white crawl glaze over dark oxblood breaking through in drips",
             "form": "bowl"
         },
         {
-            "src": "images/controller-1.jpg",
+            "src": "images/page/controller-1.jpg",
             "alt": "Slipcast game controller, mossy green glaze with coral-red crawl patches",
             "form": "controller"
         },
         {
-            "src": "images/slipcast-lobed-1.jpg",
+            "src": "images/page/slipcast-lobed-1.jpg",
             "alt": "Slipcast lobed jar, copper red at the foot under a speckled brown and plum glaze running down",
             "form": "lobed jar"
         },
         {
-            "src": "images/slipcast-twist-1.jpg",
+            "src": "images/page/slipcast-twist-1.jpg",
             "alt": "Slipcast twisted ribbed sphere, dark plum and white mottle with turquoise flecks",
             "form": "twist"
         },
         {
-            "src": "images/slipcast-shoulder-1.jpg",
+            "src": "images/page/slipcast-shoulder-1.jpg",
             "alt": "Slipcast broad-shouldered jar on a square foot, speckled brown tenmoku over slate blue-green",
             "form": "shoulder jar"
         },
         {
-            "src": "images/slipcast-waisted-1.jpg",
+            "src": "images/page/slipcast-waisted-1.jpg",
             "alt": "Slipcast waisted jar in a streaky glossy brown hare's-fur glaze",
             "form": "waisted jar"
         },
         {
-            "src": "images/slipcast-waisted-2.jpg",
+            "src": "images/page/slipcast-waisted-2.jpg",
             "alt": "The same waisted jar in a speckled teal-green glaze",
             "form": "waisted jar"
         }
