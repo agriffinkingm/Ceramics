@@ -24,7 +24,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; overflow: hidden; }
   body {
-    background: var(--wall-a);
+    background: #141414; /* round the wall when you zoom right out */
     font-family: "Segoe UI", "Cantarell", "DejaVu Sans", system-ui, sans-serif;
     font-size: 12px;
     color: var(--panel-text);
@@ -35,7 +35,7 @@
 
   /* ---------- the wall: always fills the whole screen (cover + pan) ---------- */
   #wall {
-    position: fixed; inset: 0;
+    position: fixed; left: 0; top: 0; width: 100vw; height: 100vh;
     background-color: var(--wall-a);
     background-image:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.28 0 0 0 0 0.27 0 0 0 0 0.25 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
@@ -846,7 +846,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-11a";
+const BUILD = "2026-12-11b";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -903,14 +903,18 @@ const display = document.getElementById("display");
 const dctx = display.getContext("2d");
 const wallEl = document.getElementById("wall");
 
-/* ---------- camera: cover-fit + pan/zoom, so the wall ALWAYS fills the screen ---------- */
+/* ---------- camera: pan/zoom. You can zoom out until the WHOLE wall fits on the
+   screen (with a little margin) — on a phone held upright that's a long way out.
+   While the wall is smaller than the screen it sits centred on dark ground. ---------- */
 const cam = { x: 0, y: 0, s: 1 };
 let camInit = false;
-function minScale() { return Math.max(window.innerWidth / W, window.innerHeight / H); }
+function coverScale() { return Math.max(window.innerWidth / W, window.innerHeight / H); } /* wall fills the screen */
+function minScale() { return Math.min(coverScale(), Math.min(window.innerWidth / W, window.innerHeight / H) * 0.94); }
 function clampCam() {
   cam.s = Math.min(4, Math.max(minScale(), cam.s));
-  cam.x = Math.min(W - window.innerWidth / cam.s, Math.max(0, cam.x));
-  cam.y = Math.min(H - window.innerHeight / cam.s, Math.max(0, cam.y));
+  const vw = window.innerWidth / cam.s, vh = window.innerHeight / cam.s;
+  cam.x = vw >= W ? (W - vw) / 2 : Math.min(W - vw, Math.max(0, cam.x));
+  cam.y = vh >= H ? (H - vh) / 2 : Math.min(H - vh, Math.max(0, cam.y));
 }
 function centerOn(wx, wy) {
   cam.x = wx - window.innerWidth / cam.s / 2;
@@ -924,7 +928,7 @@ function layout() {
   if (!camInit) {
     camInit = true;
     /* open on the original wall region where the first art lives */
-    cam.s = Math.max(minScale(), Math.min(window.innerWidth / 1920, window.innerHeight / 1080));
+    cam.s = Math.max(coverScale(), Math.min(window.innerWidth / 1920, window.innerHeight / 1080));
     centerOn(960, 540);
   }
   clampCam();
@@ -975,8 +979,11 @@ function render() {
     trace(rectSel.cur, !rectSel.drag || genShape === "rect");
     dctx.setLineDash([]);
   }
-  /* pan the concrete texture with the wall */
-  wallEl.style.backgroundPosition = (-cam.x * cam.s) + "px " + (-cam.y * cam.s) + "px, 0 0";
+  /* the concrete is exactly the wall: it moves and scales with it, so when you zoom
+     right out you can see where the wall ends */
+  const ws = wallEl.style;
+  ws.left = (-cam.x * cam.s) + "px"; ws.top = (-cam.y * cam.s) + "px";
+  ws.width = (W * cam.s) + "px"; ws.height = (H * cam.s) + "px";
 }
 window.addEventListener("resize", layout);
 if (window.visualViewport) window.visualViewport.addEventListener("resize", layout);
