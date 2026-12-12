@@ -402,6 +402,10 @@
 .me-graff { background: #2a2622; }
 .me-graff img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .me-graff:hover img { transform: scale(1.05); }
+.me-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.1s ease, transform 0.6s ease; }
+.me-slides img.on { opacity: 1; }
+.me-slides:hover img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .me-slides img { transition: none; } }
 .me-link.me-art { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .me-sine { background: var(--clay-warm); color: var(--stone); }
 .me-sine svg { width: 100%; height: 100%; display: block; transition: transform 0.6s ease; }
@@ -611,19 +615,8 @@
     // Landing page: a sampler of every section. href = tab it opens; no href = opens the photo
     var SAMPLER = [
         { video: 'videos/serpent-disco-tower.mp4', poster: 'images/serpent-disco-tower.jpg', title: 'serpent disco', href: '#serpent-disco', fit: true },
-        { src: 'images/me-1.jpg', alt: 'Griffin holding a white cup with red drips, decal of himself crowned and enthroned as a king of cups', title: 'ceramics', href: '#ceramics' },
-        { src: 'images/aobject-1.jpg', alt: 'Tall accreted found-object sculpture on clear resin blocks', title: 'Aobjects', href: '#aobjects' },
-        { src: 'images/me-2.jpg', alt: 'Griffin sitting cross-legged on a wood floor with a boxer across his lap, holding a fiddle leaf fig in a celadon pot in front of his face', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
-        { src: 'images/drawing-7.jpg', alt: 'Pencil and white chalk on toned paper: a horned man on a unicycle facing a tall curly-horned beast with a forked tail', title: 'sketchbook', href: '#sketchbook' },
-        { graff: true, title: 'compendium', href: 'compendium.html' },
-        { src: 'images/hoya-1.jpg', alt: 'Two-leaf hoya cutting in a small thrown pot glazed speckled blue over a dusky band', title: 'planted', href: '#planted' },
         { video: 'videos/yuna-2-thumb.mp4', poster: 'images/yuna-2.jpg', title: 'animated', href: '#animated', fit: true },
-        { src: 'images/thrown-4.jpg', alt: 'Thrown moon jar in a glossy speckled blue-grey glaze breaking dark at the rim', title: 'thrown', href: '#thrown' },
-        { src: 'images/portrait-me.jpg', alt: 'Sepia ink wash self-portrait: a young man with curly hair', title: 'sketchbook', href: '#sketchbook' },
-        { src: 'images/boxthing-1.jpg', alt: 'Slipcast form', title: 'slipcast', href: '#slipcast' },
-        { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' },
-        { art: 'ghess', label: 'ghess', href: 'ghess.html' },
-        { src: 'images/tile-tig.jpg', alt: 'Relief tile of the boxer Tig', title: 'tiles', href: '#tiles' }
+        { slides: '#plGrid img', src: 'images/hoya-1.jpg', alt: 'Planted pots, one after another', title: 'planted', href: '#planted' }
     ];
     var ART = {
         sine: '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 200 ' +
@@ -655,6 +648,27 @@
                 .then(function (full) { if (typeof full === 'string' && full) im.src = full; });
         }).catch(function () { });
     }
+    function slideshow(el, sel) {
+        var imgs = el.querySelectorAll('img'), front = 0, k = 0, list = [], timer = null;
+        var STEP = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 5000 : 2600;
+        function next() {
+            if (list.length < 2 || document.hidden) return;
+            k = (k + 1) % list.length;
+            var back = imgs[1 - front], item = list[k];
+            back.onload = function () {
+                back.onload = null;
+                back.classList.add('on'); imgs[front].classList.remove('on'); front = 1 - front;
+            };
+            back.alt = item.alt; back.src = item.src;
+            new Image().src = list[(k + 1) % list.length].src; /* warm the one after */
+        }
+        function start() {
+            list = [].map.call(document.querySelectorAll(sel), function (im) { return { src: im.getAttribute('src'), alt: im.alt }; });
+            k = Math.max(0, list.findIndex(function (x) { return x.src === imgs[0].getAttribute('src'); }));
+            if (list.length > 1) { new Image().src = list[(k + 1) % list.length].src; timer = setInterval(next, STEP); }
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
+    }
     var ME = SAMPLER.filter(function (p) { return p.src && !p.href; }).map(function (p) { return { src: p.src, alt: p.alt, plant: p.title }; });
     var grid = document.getElementById('meGrid'), box = document.getElementById('meBox'),
         img = document.getElementById('meImg'), idx = -1;
@@ -684,6 +698,17 @@
             el.innerHTML = '<h2></h2><p></p>';
             el.querySelector('h2').textContent = p.text;
             el.querySelector('p').textContent = p.sub || '';
+        } else if (p.slides) {
+            // A slideshow of every picture in a gallery (read from that gallery once the page is built)
+            el = document.createElement('a');
+            el.className = 'gallery-item sp-item me-link me-slides';
+            el.href = p.href;
+            el.setAttribute('aria-label', p.title);
+            el.innerHTML = '<img alt=""><img alt="">';
+            el.querySelector('img').src = p.src;
+            el.querySelector('img').alt = p.alt;
+            el.querySelector('img').classList.add('on');
+            slideshow(el, p.slides);
         } else if (p.video) {
             el = document.createElement('a');
             el.className = 'gallery-item sp-item me-link' + (p.fit ? ' me-fit' : '');
