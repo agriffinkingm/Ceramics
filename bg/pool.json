@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-12-08-1453-0",
-  "image": "pool-2026-12-08-1453-0.jpg",
-  "headline": "Community space and orchard near Cheddar Reservoir approved",
-  "url": "https://www.somersetcountygazette.co.uk/news/26797410.community-space-orchard-near-cheddar-reservoir-approved/",
-  "outlet": "somersetcountygazette.co.uk",
-  "t": "2026-12-08T19:53:00+00:00",
-  "vista": 9.0,
-  "hash": 18446462598980436223
- },
- {
   "id": "2026-12-08-1453-1",
   "image": "pool-2026-12-08-1453-1.jpg",
   "headline": "Finding Your Balance In Phuket",
@@ -166,5 +156,15 @@
   "outlet": "bigislandnow.com",
   "t": "2026-12-12T22:05:38+00:00",
   "hash": 7275838960247406399
+ },
+ {
+  "id": "2026-12-12-1741-0",
+  "image": "pool-2026-12-12-1741-0.jpg",
+  "headline": "Developing El Ni\u00f1o season could mean saturated hillsides and more landslides",
+  "url": "https://www.whittierdailynews.com/2026/12/08/developing-el-nino-season-could-mean-saturated-hillsides-and-more-landslides/",
+  "outlet": "whittierdailynews.com",
+  "t": "2026-12-12T22:41:25+00:00",
+  "vista": 8.0,
+  "hash": 4177150244674040599
  }
 ]
