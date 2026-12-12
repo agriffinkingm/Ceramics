@@ -402,6 +402,8 @@
 .me-graff { background: #2a2622; }
 .me-graff img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .me-graff:hover img { transform: scale(1.05); }
+/* the spinning-pot (animated) tile closes the front page: last row, right-hand end */
+#meGrid > a[href="#animated"] { grid-column-end: -1; }
 .me-link.me-art { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .me-sine { background: var(--clay-warm); color: var(--stone); }
 .me-sine svg { width: 100%; height: 100%; display: block; transition: transform 0.6s ease; }
@@ -611,14 +613,14 @@
     // Landing page: a sampler of every section. href = tab it opens; no href = opens the photo
     var SAMPLER = [
         { video: 'videos/serpent-disco-tower.mp4', poster: 'images/serpent-disco-tower.jpg', title: 'serpent disco', href: '#serpent-disco', fit: true },
-        { video: 'videos/yuna-2-thumb.mp4', poster: 'images/yuna-2.jpg', title: 'animated', href: '#animated', fit: true },
         { src: 'images/hoya-burtoniae.jpg', alt: 'Hoya burtoniae trailing from a small thrown pot glazed olive green over pale grey, bare foot', title: 'planted', href: '#planted' },
         { src: 'images/boxthing-6.jpg', alt: 'Slipcast form, ochre-olive shoulder breaking blue over a speckled grey base with iron drips', title: 'slipcast', href: '#slipcast' }, /* whole: show the entire pot on its own backdrop colour, no crop */
         { src: 'images/hydrangea.jpg', alt: 'Hand holding a purple hydrangea in a two-tone round vase', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
         { graff: true, title: 'compendium', href: 'compendium.html' },
         { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' },
         { art: 'sex', label: '...sex?', href: 'sex.html' },
-        { src: 'images/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', title: 'tiles', href: '#pets', whole: 'transparent' } /* cut out of its white backdrop so it sits straight on the page */
+        { src: 'images/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', title: 'tiles', href: '#pets', whole: 'transparent' },/* cut out of its white backdrop so it sits straight on the page */
+        { video: 'videos/yuna-2-thumb.mp4', poster: 'images/yuna-2.jpg', title: 'animated', href: '#animated', fit: true }
     ];
     var ART = {
         sine: '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 200 ' +
