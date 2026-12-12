@@ -517,7 +517,7 @@
             <a href="#serpent-disco" class="sub-link">serpent disco</a>
         </div>
         <div class="sub-nav" id="sub2d" hidden>
-            <a href="#drawings" class="sub-link">drawings</a>
+            <a href="#sketchbook" class="sub-link">sketchbook</a>
             <a href="#portraits" class="sub-link">portraits</a>
             <a href="#of-me" class="sub-link">of me</a>
             <a href="compendium.html">compendium</a>
@@ -621,7 +621,7 @@
         { src: 'images/me-6.jpg', alt: 'Painting of a crowned golden griffin with spread wings on a rock in the sea, gold coins and a copper pot beside it', title: 'AI slop', href: '#ai' },
         { src: 'images/aobject-1.jpg', alt: 'Tall accreted found-object sculpture on clear resin blocks', title: 'Aobjects', href: '#aobjects' },
         { src: 'images/me-2.jpg', alt: 'Griffin sitting cross-legged on a wood floor with a boxer across his lap, holding a fiddle leaf fig in a celadon pot in front of his face', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
-        { src: 'images/drawing-7.jpg', alt: 'Pencil and white chalk on toned paper: a horned man on a unicycle facing a tall curly-horned beast with a forked tail', title: 'drawings', href: '#drawings' },
+        { src: 'images/drawing-7.jpg', alt: 'Pencil and white chalk on toned paper: a horned man on a unicycle facing a tall curly-horned beast with a forked tail', title: 'sketchbook', href: '#sketchbook' },
         { graff: true, title: 'compendium', href: 'compendium.html' },
         { src: 'images/hoya-1.jpg', alt: 'Two-leaf hoya cutting in a small thrown pot glazed speckled blue over a dusky band', title: 'planted', href: '#planted' },
         { video: 'videos/yuna-2-thumb.mp4', poster: 'images/yuna-2.jpg', title: 'animated', href: '#animated', fit: true },
@@ -1046,8 +1046,8 @@
 })();
 </script>
 
-        <!-- Drawings Section -->
-        <section id="drawings-section">
+        <!-- Sketchbook Section -->
+        <section id="sketchbook-section">
             <div class="gallery-grid" id="drGrid"></div>
             <div class="sp-box" id="drBox" role="dialog" aria-modal="true">
                 <div class="sp-stage" id="drStage">
@@ -3392,7 +3392,7 @@ else init();
     'models': document.getElementById('models-section'),
     /* music (songs, daw, fingerstrument) is hidden for now — its sections are still in the page, just unreachable */
     'games': document.getElementById('games-section'),
-    'drawings': document.getElementById('drawings-section'),
+    'sketchbook': document.getElementById('sketchbook-section'),
     'portraits': document.getElementById('portraits-section'),
     'of-me': document.getElementById('of-me-section'),
     'ai': document.getElementById('ai-section'),
@@ -3400,8 +3400,8 @@ else init();
     'aobjects': document.getElementById('aobjects-section')
 };
 
-        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', drawings: '2d', portraits: '2d', 'of-me': '2d', ai: '2d', collages: '2d', aobjects: 'aobjects' };
-        const ALIAS = { sculptures: 'aobjects', '2d': 'drawings', tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
+        const PARENT = { home: 'home', specials: 'ceramics', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', sketchbook: '2d', portraits: '2d', 'of-me': '2d', ai: '2d', collages: '2d', aobjects: 'aobjects' };
+        const ALIAS = { sculptures: 'aobjects', drawings: 'sketchbook', '2d': 'sketchbook', tiles: 'pets', ceramics: 'specials', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles'), sub2 = document.getElementById('sub2d');
         const SUBPARENT = { pets: 'tiles', griffins: 'tiles', 'serpent-disco': 'tiles' };
         function show(key, scroll) {
