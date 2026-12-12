@@ -442,8 +442,8 @@
 /* Specials */
 .sp-item { border: 0; padding: 0; display: block; width: 100%; font: inherit; color: inherit; text-align: left; }
 .sp-item .gallery-overlay { color: var(--ivory); }
-/* no title over the picture on hover in the galleries — it shows in the viewer when you open one; front-page tiles keep theirs (they name the section) */
-.sp-item:not(.me-link) .gallery-overlay { display: none; }
+/* no text over the pictures on hover, anywhere — galleries or front-page tiles; titles show in the viewer when you open one */
+.sp-item .gallery-overlay { display: none; }
 .sp-item .sp-t { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; line-height: 1.2; }
 .sp-item .sp-m { font-size: 0.8rem; letter-spacing: 0.08em; opacity: 0.85; }
 .sp-box { position: fixed; inset: 0; z-index: 2000; background: rgba(20, 18, 14, 0.96); display: none; flex-direction: column; }
