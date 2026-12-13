@@ -614,5 +614,12 @@
   "url": "https://www.texarkanagazette.com/news/2026/dec/10/yemens-iran-backed-houthi-rebels-strike-a-second/",
   "outlet": "texarkanagazette.com",
   "method": "outpaint"
+ },
+ {
+  "id": "2026-12-14",
+  "headline": "State weather authorities report an uneventful 2026 Atlantic hurricane season with only 10 storms",
+  "url": "https://riviera-maya-news.com/state-weather-authorities-report-an-uneventful-2026-atlantic-hurricane-season-with-only-10-storms/2026.html",
+  "outlet": "riviera-maya-news.com",
+  "method": "crop"
  }
 ]
