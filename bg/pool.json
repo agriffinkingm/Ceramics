@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-10-c",
-  "image": "pool-2026-12-10-c.jpg",
-  "headline": "Rocket man - Taipei Times",
-  "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/09/2003869122",
-  "outlet": "taipeitimes.com",
-  "t": "2026-12-09T20:47:20+00:00",
-  "hash": 31395153285233689
- },
- {
   "id": "2026-12-11",
   "image": "pool-2026-12-11.jpg",
   "headline": "US Air Force needs multiple large combat drone designs for different missions , general says",
@@ -165,5 +156,15 @@
   "outlet": "gx94radio.com",
   "t": "2026-12-13T13:20:54+00:00",
   "hash": 2025524745146889728
+ },
+ {
+  "id": "2026-12-13-1809-0",
+  "image": "pool-2026-12-13-1809-0.jpg",
+  "headline": "Could a bamboo - based railway track be the answer in China quake zones ?",
+  "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/07/could-a-bamboo-based-railway-track-be-the-answer-in-chinas-quake-zones",
+  "outlet": "thestar.com.my",
+  "t": "2026-12-13T23:09:58+00:00",
+  "vista": 8.0,
+  "hash": 3521903114212871999
  }
 ]
