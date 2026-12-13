@@ -394,6 +394,8 @@
 .sub-nav-2 a { font-size: 0.72rem; }
 #ptGrid, #grGrid, #sdGrid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 #ptGrid .gallery-item, #grGrid .gallery-item, #sdGrid .gallery-item { aspect-ratio: 1/1; }
+#ptGrid .gallery-item { background: transparent; box-shadow: none; }
+#ptGrid .gallery-item img { object-fit: contain; }
 @media (max-width: 900px) { #ptGrid, #grGrid, #sdGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
 .me-link video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .me-link:hover video { transform: scale(1.05); }
@@ -808,8 +810,33 @@
 <script>
 (function () {
     // Tiles > pets: one entry per tile; plant = the pet's name
+    // tiles from the same mold sit together; photos are cut out of their backdrop (images/pets/*.webp, transparent)
     var PETS = [
-        { src: 'images/tile-tig.jpg', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', plant: 'tig' }
+        { src: 'images/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', plant: 'tig' },
+        { src: 'images/pets/tig-2.webp', alt: 'Relief tile of Tig the boxer lying down, plum-brown on pale celadon', plant: 'tig' },
+        { src: 'images/pets/puppy-run-1.webp', alt: 'Relief tile of a spotted puppy sprawled with its tail up, rust and olive on cream', plant: '' },
+        { src: 'images/pets/puppy-run-2.webp', alt: 'The sprawled spotted puppy tile, dark outline with plum washes on pale celadon', plant: '' },
+        { src: 'images/pets/puppy-run-3.webp', alt: 'The sprawled spotted puppy tile, plum-black on pale celadon', plant: '' },
+        { src: 'images/pets/puppy-run-4.webp', alt: 'The sprawled spotted puppy tile, glazed green and pale blue', plant: '' },
+        { src: 'images/pets/puppy-sit-1.webp', alt: 'Tall relief tile of a spotted puppy sitting and looking up, brown on cream', plant: '' },
+        { src: 'images/pets/puppy-sit-2.webp', alt: 'The sitting spotted puppy tile, blue and brown on speckled tan', plant: '' },
+        { src: 'images/pets/puppy-sit-3.webp', alt: 'The sitting spotted puppy tile, olive and pale blue on grey-white', plant: '' },
+        { src: 'images/pets/puppy-sit-4.webp', alt: 'The sitting spotted puppy tile, soft green on cream', plant: '' },
+        { src: 'images/pets/puppy-sit-5.webp', alt: 'The sitting spotted puppy tile, pale blue-green on lilac-white', plant: '' },
+        { src: 'images/pets/door-dog-1.webp', alt: 'Relief tile of a dog up on its hind legs with its front paws on a plank door, brown stain on cream', plant: '' },
+        { src: 'images/pets/door-dog-2.webp', alt: 'The dog-at-the-door tile, pale glaze over lilac-grey', plant: '' },
+        { src: 'images/pets/door-dog-3.webp', alt: 'The dog-at-the-door tile, glazed green on cream', plant: '' },
+        { src: 'images/pets/back-dog-1.webp', alt: 'Relief tile of a dog rolled on its back with its legs in the air, brown stain on cream', plant: '' },
+        { src: 'images/pets/back-dog-2.webp', alt: 'The dog-on-its-back tile, plum-black on pale celadon', plant: '' },
+        { src: 'images/pets/back-dog-3.webp', alt: 'The dog-on-its-back tile, glazed green and pale blue', plant: '' },
+        { src: 'images/pets/jump-dog-1.webp', alt: 'Relief tile of a dog jumping up with both front paws raised, seen from above, brown stain on cream', plant: '' },
+        { src: 'images/pets/jump-dog-2.webp', alt: 'The jumping-up dog tile, pale celadon with olive pooling', plant: '' },
+        { src: 'images/pets/front-dog-1.webp', alt: 'Relief tile of a dog facing forward with both front legs out, brown on pale blue-white', plant: '' },
+        { src: 'images/pets/cat-lie-1.webp', alt: 'Relief tile of a cat lying stretched out with its head up, dark brown stain on cream', plant: '' },
+        { src: 'images/pets/cat-lie-2.webp', alt: 'The lying cat tile, plum on pale celadon', plant: '' },
+        { src: 'images/pets/curl-dog-1.webp', alt: 'Relief tile of a curled-up dog with big upright ears looking out, grey and white on speckled tan', plant: '' },
+        { src: 'images/pets/cat-twist-1.webp', alt: 'Relief tile of a tabby cat stretched out on its side with its tail trailing, brown on pale blue-green', plant: '' },
+        { src: 'images/pets/rug-dog-1.webp', alt: 'Tall relief tile of a dog sprawled upside down against a patterned rug, glazed green and pale blue', plant: '' }
     ];
     var grid = document.getElementById('ptGrid'), box = document.getElementById('ptBox'),
         img = document.getElementById('ptImg'), idx = -1;
