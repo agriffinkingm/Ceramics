@@ -83,19 +83,22 @@
   .cell .head { display: block; margin-top: 2px; font-size: 12.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* ---- revivify: put this wall back up on the live graff wall ---- */
-  #revive {
-    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 5;
-    background: rgba(12,11,9,.55); color: var(--dim);
+  #acts { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 5; display: flex; gap: 8px; align-items: center; }
+  #revive, #save {
+    background: rgba(12,11,9,.55); color: var(--dim); white-space: nowrap;
     border: 1px solid #3a372f; padding: 7px 14px; cursor: pointer;
     font-family: system-ui, sans-serif; font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
     transition: color .2s ease, border-color .2s ease, opacity 1.4s ease;
     opacity: 0; pointer-events: none;
   }
-  #revive.on { opacity: 1; pointer-events: auto; }
-  #revive:hover, #revive:focus-visible { color: var(--bone); border-color: var(--concrete); }
+  #revive.on, #save.on { opacity: 1; pointer-events: auto; }
+  #revive:hover, #revive:focus-visible, #save:hover, #save:focus-visible { color: var(--bone); border-color: var(--concrete); }
+  /* save: the wall on screen to this device — a video when it moves, a picture when it doesn't */
+  #save.rec { color: #fff; border-color: #c8553d; }
+  #save.ready { color: #fff; border-color: #6fae7f; background: #23482f; }
   #revive.armed { color: #fff; border-color: #c8553d; background: #7a2a1c; }
   #revive:disabled { cursor: default; }
-  body.grid #revive { display: none; }
+  body.grid #acts { display: none; }
 
   #counter {
     position: fixed; right: 20px; bottom: 20px; z-index: 5;
@@ -189,7 +192,7 @@
   }
   @media (max-width: 900px) {
     :root { --cap-room: 130px; }
-    #revive { left: auto; right: 16px; bottom: 44px; transform: none; }
+    #acts { left: auto; right: 16px; bottom: 44px; transform: none; }
   }
   @media (max-width: 640px) {
     :root { --cap-room: 150px; }
@@ -197,7 +200,7 @@
     #caption { font-size: 17px; left: 14px; right: 14px; bottom: 44px; }
     #caption .ttl { font-size: 21px; }
     #caption .head { font-size: 13px; max-width: 100%; }
-    #revive { left: 14px; right: auto; bottom: 12px; }
+    #acts { left: 14px; right: auto; bottom: 12px; }
     #grid { padding: 50px 12px 30px; }
     #grid-list { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; }
     .cell > span { font-size: 13px; }
@@ -213,7 +216,8 @@
     #caption { font-size: 14px; bottom: 8px; right: 200px; }
     #caption .ttl { font-size: 16px; display: inline; margin-right: 8px; }
     #caption .head { display: none; }
-    #revive { left: auto; right: 90px; bottom: 8px; transform: none; padding: 5px 10px; }
+    #acts { left: auto; right: 90px; bottom: 8px; transform: none; }
+    #revive, #save { padding: 5px 10px; }
     #counter { bottom: 12px; }
     #grid-list { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   }
@@ -244,7 +248,10 @@
 
 <div id="caption"></div>
 <div id="counter"></div>
-<button id="revive" type="button" title="put this wall back up on the live graff wall">↺ revivify</button>
+<div id="acts">
+  <button id="revive" type="button" title="put this wall back up on the live graff wall">↺ revivify</button>
+  <button id="save" type="button" title="save this wall to your device — a video if it moves, a picture if it doesn't">⬇ save</button>
+</div>
 
 <div id="card">
   <h1>compendium</h1>
@@ -448,6 +455,7 @@ const face = (li) => layers[li].querySelector(layers[li].classList.contains("liv
 
 async function show(i, dir = 1) {
   if (!entries.length) return;
+  if (rec) rec.cancel(); /* moving on drops a recording in progress */
   idx = ((i % entries.length) + entries.length) % entries.length;
   const e = entries[idx];
   const back = 1 - front;
@@ -470,6 +478,7 @@ async function show(i, dir = 1) {
   captionEl.innerHTML = fate(e) + storyHtml(e, true);
   captionEl.classList.add("on");
   disarm();
+  saveReset(live);
   reviveBtn.classList.toggle("on", !!revive);
   counterEl.textContent = (idx + 1) + " / " + entries.length;
   /* warm the next slide while this one hangs */
@@ -519,6 +528,131 @@ reviveBtn.addEventListener("click", async () => {
     reviveBtn.textContent = "couldn't revive it (" + String(err.message || err).slice(0, 60) + ")";
     armed = false; reviveBtn.classList.remove("armed");
     setTimeout(() => { disarm(); arm(); }, 4000);
+  }
+});
+
+/* ---- save: the wall on screen, to this device ----
+   A wall with moving GIFs is filmed for one full loop (3–20 s) straight off its canvas
+   and saved as a video (mp4 where the browser can, webm otherwise); a still wall is
+   saved as its picture. On phones the file goes through the share sheet ("Save Video"
+   / "Save Image"), which needs a tap of its own once the film is ready. */
+const saveBtn = document.getElementById("save");
+let rec = null;                /* a recording in progress: { cancel() } */
+let pending = null;            /* a finished file waiting for the tap that shares it */
+const coarse = window.matchMedia("(pointer: coarse)").matches;
+function saveReset(live) {
+  pending = null;
+  saveBtn.classList.remove("rec", "ready");
+  saveBtn.disabled = false;
+  saveBtn.textContent = live ? "⬇ save video" : "⬇ save";
+  saveBtn.classList.add("on");
+}
+function saveName(e, ext) {
+  const d = new Date(e.t), z = (n) => String(n).padStart(2, "0");
+  return "graff-wall-" + d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + (e.n ? "-" + e.n + "marks" : "") + "." + ext;
+}
+function canShareFile(file) { try { return coarse && !!navigator.canShare && navigator.canShare({ files: [file] }); } catch (err) { return false; } }
+function download(file) {
+  const a = document.createElement("a"), url = URL.createObjectURL(file);
+  a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+async function hand(file, live) {      /* called inside a tap */
+  if (canShareFile(file)) {
+    try { await navigator.share({ files: [file] }); }
+    catch (err) { if (err && err.name !== "AbortError") download(file); }
+  } else download(file);
+  saveReset(live);
+  arm();
+}
+function saveNote(msg, live) {
+  saveBtn.classList.remove("rec", "ready"); saveBtn.disabled = true; saveBtn.textContent = msg;
+  setTimeout(() => { saveReset(live); arm(); }, 3500);
+}
+function videoType() {
+  if (!window.MediaRecorder) return null;
+  for (const t of ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"])
+    if (MediaRecorder.isTypeSupported(t)) return t;
+  return null;
+}
+/* how long one loop of this wall is: its longest GIF, or its longest route's whole trip */
+function loopMs(g) {
+  let ms = 0;
+  for (const m of g.gifs) {
+    let tot = 0; if (m.d) for (const v of m.d) tot += v;
+    ms = Math.max(ms, tot, m.rt ? routeLoopMs(m.rt) : 0);
+  }
+  return Math.max(3000, Math.min(20000, ms));
+}
+function film(cv, ms, type) {
+  return new Promise((res, rej) => {
+    /* copy the slide into a canvas of our own every frame, so the film has steady frames
+       even while the GIFs sit on one frame */
+    const rc = document.createElement("canvas"); rc.width = cv.width; rc.height = cv.height;
+    const rx = rc.getContext("2d");
+    rx.drawImage(cv, 0, 0);
+    let raf = 0, done = false, tm = 0, tk = 0;
+    const copy = () => { rx.drawImage(cv, 0, 0); raf = requestAnimationFrame(copy); };
+    const stream = rc.captureStream(30);
+    let mr;
+    try { mr = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 8e6 }); }
+    catch (err) { rej(err); return; }
+    const chunks = [];
+    const finish = (ok) => {
+      if (done) return; done = true;
+      cancelAnimationFrame(raf); clearTimeout(tm); clearInterval(tk);
+      stream.getTracks().forEach(t => t.stop());
+      rec = null;
+      if (!ok) rej(new Error("cancelled"));
+    };
+    mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onerror = () => { finish(false); };
+    mr.onstop = () => { const was = done; finish(true); if (!was) res(new Blob(chunks, { type: type.split(";")[0] })); };
+    rec = { cancel() { if (done) return; mr.onstop = null; try { mr.stop(); } catch (err) {} finish(false); } };
+    const t0 = performance.now();
+    tk = setInterval(() => { saveBtn.textContent = "● filming… " + Math.max(0, Math.ceil((ms - (performance.now() - t0)) / 1000)) + "s"; }, 250);
+    copy();
+    mr.start(250);
+    tm = setTimeout(() => { try { mr.stop(); } catch (err) { finish(false); } }, ms);
+  });
+}
+saveBtn.addEventListener("click", async () => {
+  if (idx < 0) return;
+  const e = entries[idx], live = layers[front].classList.contains("live") && fullGifs.has(e.key);
+  if (pending) { const f = pending; pending = null; hand(f, live); return; }
+  if (rec) { rec.cancel(); return; }   /* a second click stops the film */
+  clearTimeout(timer);                 /* hold this wall while it's being saved */
+  try {
+    const type = live ? videoType() : null;
+    if (live && type && HTMLCanvasElement.prototype.captureStream) {
+      saveBtn.classList.add("rec");
+      const ms = loopMs(fullGifs.get(e.key));
+      saveBtn.textContent = "● filming… " + Math.ceil(ms / 1000) + "s";
+      let blob;
+      try { blob = await film(layers[front].querySelector("canvas"), ms, type); }
+      catch (err) { if (err.message === "cancelled") { if (entries[idx] === e) { saveReset(live); arm(); } return; } throw err; }
+      const file = new File([blob], saveName(e, type.indexOf("mp4") >= 0 ? "mp4" : "webm"), { type: blob.type });
+      if (canShareFile(file)) {          /* the share sheet wants a fresh tap */
+        pending = file;
+        saveBtn.classList.remove("rec"); saveBtn.classList.add("ready");
+        saveBtn.textContent = "video ready — tap to save";
+        return;
+      }
+      download(file); saveReset(live); arm();
+      return;
+    }
+    /* a still wall — or a browser that can't film: the picture */
+    saveBtn.disabled = true; saveBtn.textContent = "saving…";
+    let blob;
+    if (live) blob = await new Promise((res) => layers[front].querySelector("canvas").toBlob(res, "image/jpeg", 0.92));
+    else blob = await (await fetch(await srcFor(e))).blob();
+    if (!blob) throw new Error("no picture");
+    const ext = /png/.test(blob.type) ? "png" : /webp/.test(blob.type) ? "webp" : "jpg";
+    const file = new File([blob], saveName(e, ext), { type: blob.type || "image/jpeg" });
+    if (live) { download(file); saveNote("this browser can't film — saved a picture", live); return; }
+    await hand(file, live);
+  } catch (err) {
+    saveNote("couldn't save it (" + String(err.message || err).slice(0, 50) + ")", live);
   }
 });
 
