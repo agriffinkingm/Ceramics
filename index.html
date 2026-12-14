@@ -394,8 +394,8 @@
 .sub-nav-2 a { font-size: 0.72rem; }
 #ptGrid, #grGrid, #sdGrid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 #ptGrid .gallery-item, #grGrid .gallery-item, #sdGrid .gallery-item { aspect-ratio: 1/1; }
-#ptGrid .gallery-item, #sdGrid .gallery-item { background: transparent; box-shadow: none; }
-#ptGrid .gallery-item img, #sdGrid .gallery-item img { object-fit: contain; }
+#ptGrid .gallery-item, #sdGrid .gallery-item, #grGrid .gallery-item { background: transparent; box-shadow: none; }
+#ptGrid .gallery-item img, #sdGrid .gallery-item img, #grGrid .gallery-item img { object-fit: contain; }
 @media (max-width: 900px) { #ptGrid, #grGrid, #sdGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
 .me-link video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .me-link:hover video { transform: scale(1.05); }
@@ -908,8 +908,17 @@
 (function () {
     // Tiles > griffins: one entry per tile (same mold kept together); plant = optional caption
     var GRIFFINS = [
-        { src: 'images/tile-griffin-1.jpg', alt: 'Square tile with a crowned griffin in relief, purple-brown glaze on cream', plant: '' },
-        { src: 'images/tile-griffin-2.jpg', alt: 'Relief tile of a seated griffin framed by vines, the letters A G K M in the corners, glazed blue-white over brown', plant: '' }
+        { src: 'images/griffins/griffin-1.webp', alt: 'Square tile with a crowned griffin in relief, purple-brown glaze on cream', plant: '' },
+        { src: 'images/griffins/griffin-3.webp', alt: 'The crowned walking griffin tile, olive-gold and brown with a touch of pink at the crown', plant: '' },
+        { src: 'images/griffins/griffin-7.webp', alt: 'The crowned walking griffin tile in crystalline pale green', plant: '' },
+        { src: 'images/griffins/griffin-2.webp', alt: 'Relief tile of a seated griffin framed by vines, the letters A G K M in the corners, glazed blue-white over brown', plant: '' },
+        { src: 'images/griffins/griffin-8.webp', alt: 'The seated A G K M griffin tile, amber-brown with blue-white in the lines', plant: '' },
+        { src: 'images/griffins/griffin-9.webp', alt: 'The seated A G K M griffin tile, dark brown and grey with a black edge', plant: '' },
+        { src: 'images/griffins/griffin-10.webp', alt: 'The seated A G K M griffin tile, bright blue lines on pale oatmeal', plant: '' },
+        { src: 'images/griffins/griffin-11.webp', alt: 'The seated A G K M griffin tile, speckled cobalt blue all over', plant: '' },
+        { src: 'images/griffins/griffin-4.webp', alt: 'Square tile of a winged dragon striding with its tail curled, pale blue glaze on cream', plant: '' },
+        { src: 'images/griffins/griffin-5.webp', alt: 'Square tile of a dragon-griffin with a raised claw and a sweep of wing feathers, dark brown with orange and yellow', plant: '' },
+        { src: 'images/griffins/griffin-6.webp', alt: 'The dragon-griffin tile, brown lines on pale cream', plant: '' }
     ];
     var grid = document.getElementById('grGrid'), box = document.getElementById('grBox'),
         img = document.getElementById('grImg'), idx = -1;
