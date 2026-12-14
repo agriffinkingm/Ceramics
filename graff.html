@@ -264,8 +264,10 @@
   }
   .seg button + button { border-left: 1px solid var(--panel-border); }
   .seg button.on { background: var(--hilite); color: #fff; }
-  #smudge-seg2 { margin-top: -1px; }
+  #smudge-seg2, #smudge-seg3 { margin-top: -1px; }
   #brush-seg button { white-space: nowrap; }
+  /* four brush modes: two rows of two in the desktop panel (phones keep one row) */
+  @media (min-width: 641px) { #brush-seg { display: grid; grid-template-columns: 1fr 1fr; } #brush-seg button:nth-child(3) { border-left: none; } #brush-seg button:nth-child(n+3) { border-top: 1px solid var(--panel-border); } }
   #erase-seg button { white-space: nowrap; padding-left: 1px; padding-right: 1px; }
   #mode-seg2 { margin-top: -1px; }
   #mode-row .seg button { white-space: nowrap; padding: 6px 1px; font-size: 10.5px; }
@@ -574,7 +576,7 @@
     #opts-section .tb-label { display: none; }
     #opts-section { flex-wrap: wrap; }
     #opts-section #brush-row { flex: 0 0 auto; }
-    #opts-section #smudge-row { flex: 1 1 100%; }
+    #opts-section #smudge-row, #opts-section #spray-row { flex: 1 1 100%; }
     #opts-section #erase-row { flex: 1 1 60%; }
     .tb-section { padding: 6px 10px; border-top: 1px solid rgba(255,255,255,.07); }
     /* color = one tile: full swatch/palette section hidden, tile lives in the slider row */
@@ -740,7 +742,20 @@
       <div class="seg" id="brush-seg">
         <button type="button" data-bm="brush" class="on" title="Lay down colour (P)">🖌 Paint</button>
         <button type="button" data-bm="smudge" title="Drag the paint that's already on the wall (S)">💧 Smudge</button>
-        <button type="button" data-bm="air" title="Spray can — soft airbrushed paint (A)">💨 Spray</button>
+        <button type="button" data-bm="wet" title="Wet paint — lays your colour and drags the paint under it, in one stroke">🎨 Wet</button>
+        <button type="button" data-bm="air" title="Spray can — mist, splatters or flicks (A)">💨 Spray</button>
+      </div>
+    </div>
+    <div class="slider-row" id="mix-row" style="display:none" title="Wet paint: low = mostly drags what's already there, with a tint of your colour; high = mostly your colour, still pulling its neighbours along">
+      <div class="sr-head"><span>Mix</span><span class="sr-val" id="mix-val">50</span></div>
+      <input type="range" id="mix" min="5" max="100" step="5" value="50">
+    </div>
+    <div class="slider-row" id="spray-row" style="display:none">
+      <div class="sr-head"><span>Spray</span></div>
+      <div class="seg" id="spray-seg">
+        <button type="button" data-st="" class="on" title="The can — a soft mist that builds up">Mist</button>
+        <button type="button" data-st="splat" title="Splatter — fat drops of all sizes, thrown wide; hold still and it keeps dripping">Splatter</button>
+        <button type="button" data-st="flick" title="Flick — paint flung the way you move; faster strokes throw it further">Flick</button>
       </div>
     </div>
     <div class="slider-row" id="smudge-row">
@@ -756,6 +771,11 @@
         <button type="button" data-sm="fan" title="Fan brush — lots of fine hairs spread along an arc">Fan</button>
         <button type="button" data-sm="dry" title="Dry brush — uneven hairs, some of them bald">Dry</button>
         <button type="button" data-sm="comb" title="A few even teeth — clean parallel tracks">Comb</button>
+      </div>
+      <div class="seg" id="smudge-seg3">
+        <button type="button" data-sm="sponge" title="Sponge — porous blots, each print at a new angle">Sponge</button>
+        <button type="button" data-sm="dots" title="Dots — a scatter of separate dabs, for stippling">Dots</button>
+        <button type="button" data-sm="nib" title="Nib — a slanted edge that doesn't turn: thick one way, hairline the other">Nib</button>
       </div>
     </div>
     <div class="slider-row" id="flow-row" style="display:none">
@@ -928,7 +948,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-11e";
+const BUILD = "2026-12-14a";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1238,13 +1258,57 @@ function airDab(ctx, x, y, sz, fl, rng, v) {
     ctx.fill();
   }
 }
-function airAlpha(op, v) { return (v === 2 ? 0.24 : 0.16) * op; }
-function sprayAir(ctx, pts, sz, color, op, seed, fl, v) {
+/* Spray styles (op.st, Dec 2026). No st = the mist above.
+     splat — a loaded brush shaken at the wall: a few fat drops of very different
+             sizes, thrown wider than the cone, some with specks around them
+     flick — paint flung the way the hand is moving: drops land ahead of the stroke,
+             further the faster it goes, stretched into streaks along the throw.
+             Standing still (no direction) it drips like splat.
+   Both are thick paint, so they go on near full strength (see airAlpha). The
+   direction comes from the point before, so live and replay throw the same way. */
+function airBlob(ctx, x, y, rx, ry, a) { ctx.beginPath(); ctx.ellipse(x, y, Math.max(0.5, rx), Math.max(0.5, ry), a, 0, 6.2832); ctx.fill(); }
+function airSplat(ctx, x, y, R, fl, rng, k) {
+  let n = fl * 0.8 * (k || 1); n = Math.floor(n) + (rng() < n % 1 ? 1 : 0);
+  for (let i = 0; i < n; i++) {
+    const a = rng() * 6.2832, rr = Math.pow(rng(), 0.6) * R * 1.5;
+    const big = Math.pow(rng(), 3), dr = Math.max(1, R * (0.03 + 0.22 * big));
+    const cx = x + Math.cos(a) * rr, cy = y + Math.sin(a) * rr;
+    airBlob(ctx, cx, cy, dr * (0.85 + rng() * 0.3), dr * (0.85 + rng() * 0.3), rng() * 3.1416);
+    if (rng() < 0.35) {
+      const m = 1 + Math.floor(rng() * 3);
+      for (let j = 0; j < m; j++) {
+        const sa = rng() * 6.2832, sd = dr * (1.5 + rng() * 2.5), sr = dr * (0.12 + rng() * 0.25);
+        airBlob(ctx, cx + Math.cos(sa) * sd, cy + Math.sin(sa) * sd, sr, sr, 0);
+      }
+    }
+  }
+}
+function airFlick(ctx, x, y, R, fl, rng, dx, dy) {
+  const sp = Math.hypot(dx, dy);
+  if (sp < 0.5) { airSplat(ctx, x, y, R, fl, rng, 0.6); return; }
+  const base = Math.atan2(dy, dx), thr = Math.min(3.2, 0.5 + sp / Math.max(4, R * 0.35));
+  let n = fl * 1.1; n = Math.floor(n) + (rng() < n % 1 ? 1 : 0);
+  for (let i = 0; i < n; i++) {
+    const t = rng(), dist = R * (0.4 + 3.2 * t * t) * thr;
+    const a = base + (rng() - 0.5) * 0.5;
+    const dr = Math.max(0.9, R * 0.16 * (1 - t * 0.75) * (0.4 + rng() * 0.8));
+    const len = 1.4 + t * 3.5 * Math.min(1.5, thr);
+    airBlob(ctx, x + Math.cos(a) * dist, y + Math.sin(a) * dist, dr * len, dr, a);
+  }
+}
+function airAlpha(op, v, st) { return st ? 0.9 * op : (v === 2 ? 0.24 : 0.16) * op; }
+/* one puff in whichever style; (dx, dy) = how far the can moved to get here */
+function airPuff(ctx, x, y, sz, fl, rng, v, st, dx, dy) {
+  if (st === "splat") airSplat(ctx, x, y, Math.max(sz, 4), fl || 1, rng);
+  else if (st === "flick") airFlick(ctx, x, y, Math.max(sz, 4), fl || 1, rng, dx, dy);
+  else airDab(ctx, x, y, sz, fl, rng, v);
+}
+function sprayAir(ctx, pts, sz, color, op, seed, fl, v, st) {
   ctx.fillStyle = color;
-  ctx.globalAlpha = airAlpha(op, v);
+  ctx.globalAlpha = airAlpha(op, v, st);
   for (let i = 0; i < pts.length; i += 2) {
     const rng = mulberry32((seed + i / 2) >>> 0); /* per-point sub-seed — matches live airTick */
-    airDab(ctx, pts[i], pts[i + 1], sz, fl, rng, v);
+    airPuff(ctx, pts[i], pts[i + 1], sz, fl, rng, v, st, i >= 2 ? pts[i] - pts[i - 2] : 0, i >= 2 ? pts[i + 1] - pts[i - 1] : 0);
   }
   ctx.globalAlpha = 1;
 }
@@ -1362,6 +1426,41 @@ function smudgeMask(sh, r, d, seed) {
       g.addColorStop(0, "#fff"); g.addColorStop(0.6, "#fff"); g.addColorStop(1, "rgba(255,255,255,0)");
       c.fillStyle = g; c.beginPath(); c.arc(x, y, br, 0, 6.2832); c.fill();
     }
+  } else if (sh === "sponge") {
+    /* sponge: a porous blot — overlapping soft lumps with holes punched through; each print lands at a new angle */
+    const rng = mulberry32(((seed || 1) ^ 0x3c6ef372) >>> 0);
+    const n = Math.max(10, Math.min(46, Math.round(r * 0.9)));
+    for (let i = 0; i < n; i++) {
+      const a = rng() * 6.2832, rr = Math.sqrt(rng()) * r * 0.78, br = Math.max(1.5, r * (0.1 + rng() * 0.2));
+      const x = r + Math.cos(a) * rr, y = r + Math.sin(a) * rr;
+      const g = c.createRadialGradient(x, y, 0, x, y, br);
+      g.addColorStop(0, "#fff"); g.addColorStop(0.55, "#fff"); g.addColorStop(1, "rgba(255,255,255,0)");
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, br, 0, 6.2832); c.fill();
+    }
+    c.globalCompositeOperation = "destination-out"; c.fillStyle = "#000";
+    const holes = Math.round(n * 0.7);
+    for (let i = 0; i < holes; i++) {
+      const a = rng() * 6.2832, rr = Math.sqrt(rng()) * r * 0.9, hr = Math.max(0.8, r * (0.03 + rng() * 0.07));
+      c.beginPath(); c.arc(r + Math.cos(a) * rr, r + Math.sin(a) * rr, hr, 0, 6.2832); c.fill();
+    }
+    c.globalCompositeOperation = "source-over";
+  } else if (sh === "dots") {
+    /* dots: a scatter of separate round dabs — stippling; each print lands at a new angle */
+    const rng = mulberry32(((seed || 1) ^ 0x6a09e667) >>> 0);
+    const n = Math.max(5, Math.min(22, Math.round(r / 2.2)));
+    c.fillStyle = "#fff";
+    for (let i = 0; i < n; i++) {
+      const a = rng() * 6.2832, rr = Math.sqrt(rng()) * r * 0.86, br = Math.max(1, r * (0.05 + rng() * 0.09));
+      c.beginPath(); c.arc(r + Math.cos(a) * rr, r + Math.sin(a) * rr, br, 0, 6.2832); c.fill();
+    }
+  } else if (sh === "nib") {
+    /* nib: a thin edge held at a fixed slant (it does NOT turn with the stroke) — thick one way, hairline the other */
+    const t = Math.max(r * 0.13, 1);
+    c.translate(r, r); c.rotate(-0.7854);
+    const g = c.createLinearGradient(0, -t, 0, t);
+    g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.25, "#fff"); g.addColorStop(0.75, "#fff"); g.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = g; c.fillRect(-r * 0.95, -t, r * 1.9, t * 2);
+    c.setTransform(1, 0, 0, 1, 0, 0);
   } else { /* soft, swirl */
     const g = c.createRadialGradient(r, r, 0, r, r, r);
     g.addColorStop(0, "#fff"); g.addColorStop(0.4, "#fff"); g.addColorStop(1, "rgba(255,255,255,0)");
@@ -1391,9 +1490,14 @@ function makeTipper(ctx, sz, color, sh, seed) {
   /* stamps must sit closer than the thinnest hair is wide, or lines turn into dots */
   const hn = sh === "fan" ? Math.max(7, Math.min(18, Math.round(r / 3))) : sh === "dry" ? Math.max(6, Math.min(16, Math.round(r / 3.5)))
     : sh === "splay" ? Math.max(5, Math.min(12, Math.round(r / 4))) : Math.max(4, Math.min(10, Math.round(r / 5)));
-  const step = hairs ? Math.max(0.6, r / hn * 0.2) : (sh === "flat" || sh === "comb") ? Math.max(r * 0.1, 0.8) : Math.max(r / 5, 1);
+  /* sponge + dots are printed, not dragged: spaced apart, each print turned to a new (seeded) angle */
+  const spin = sh === "sponge" || sh === "dots";
+  const srng = spin ? mulberry32(((seed || 1) ^ 0x9e3779b9) >>> 0) : null;
+  const step = hairs ? Math.max(0.6, r / hn * 0.2) : (sh === "flat" || sh === "comb") ? Math.max(r * 0.1, 0.8)
+    : sh === "nib" ? Math.max(r * 0.06, 0.6) : spin ? Math.max(r * (sh === "dots" ? 0.55 : 0.4), 2) : Math.max(r / 5, 1);
   let lx = null, ly = null, vx = 0, vy = 0, trav = 0, ang = 0, first = true;
   const put = (x, y) => {
+    if (spin) { ctx.save(); ctx.translate(x, y); ctx.rotate(srng() * 6.2832); ctx.drawImage(st, -r, -r); ctx.restore(); return; }
     if (!turns) { ctx.drawImage(st, x - r, y - r); return; }
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
     if (sh === "splay") ctx.scale(1, 0.22 + 0.78 * Math.min(1, trav / (r * 5)));
@@ -1418,6 +1522,74 @@ function pathTip(ctx, pts, sz, color, sh, seed) {
   for (let i = 0; i < pts.length; i += 2) t(pts[i], pts[i + 1]);
   t();
 }
+/* how far apart a finger's prints sit — thin tips need closer stamps or the smear breaks into separate prints */
+function smudgeStep(sh, r, hairs) {
+  return sh === "fan" ? Math.max(r / 18, 1.2) : hairs ? Math.max(r / 14, 1.5)
+    : (sh === "flat" || sh === "comb") ? Math.max(r * 0.15, 1.5) : sh === "nib" ? Math.max(r * 0.1, 1.2) : Math.max(r / 3, 2);
+}
+/* Wet paint (op.mx, Dec 2026): paint and smudge in one stroke. The brush carries a
+   load of paint that starts as the chosen colour. Every dab: look at the wall under
+   the new spot, print the load there, then the load takes up some of what was on the
+   wall (pick) and some fresh colour (load). Mix low = mostly dragging what's there,
+   with a tint; Mix high = nearly plain paint that still pulls its neighbours along.
+   The amounts are per-radius rates scaled to the step, so every size behaves alike. */
+function makeWetBrush(ctx, sz, strength, sh, seed, mix, color) {
+  const r = Math.max(sz / 2, 3), d = Math.ceil(r * 2);
+  if (sh === "swirl") sh = "soft";
+  const mk = () => { const c = document.createElement("canvas"); c.width = d; c.height = d; return c; };
+  const tmp = mk(), tctx = tmp.getContext("2d");      /* the print: load ∘ tip */
+  const P = mk(), pctx = P.getContext("2d");          /* what the brush is carrying */
+  const Wc = mk(), wctx = Wc.getContext("2d");        /* the wall under the next spot */
+  pctx.fillStyle = color; pctx.fillRect(0, 0, d, d);
+  const mask = sh ? smudgeMask(sh, r, d, seed) : null;
+  const hairs = sh === "bristle" || sh === "fan" || sh === "dry" || sh === "splay";
+  const turns = sh === "flat" || sh === "comb" || hairs;
+  const spin = sh === "sponge" || sh === "dots";
+  const srng = spin ? mulberry32(((seed || 1) ^ 0x9e3779b9) >>> 0) : null;
+  const step = smudgeStep(sh, r, hairs), f = step / r;
+  mix = Math.max(0.05, Math.min(1, mix));
+  const flow = 1 - Math.pow(1 - Math.min(0.9, 0.75 * strength), 1.2 * f);
+  const pick = 1 - Math.pow(1 - 0.9 * (1 - mix), f);
+  const load = 1 - Math.pow(1 - 0.5 * Math.pow(mix, 1.6), f);
+  let lx = null, ly = null, vx = 0, vy = 0, trav = 0;
+  const dab = (nx, ny, ang, moved) => {
+    wctx.clearRect(0, 0, d, d);
+    wctx.drawImage(bgCv, nx - r, ny - r, d, d, 0, 0, d, d);
+    wctx.drawImage(photoCv, nx - r, ny - r, d, d, 0, 0, d, d);
+    wctx.drawImage(aiCv, nx - r, ny - r, d, d, 0, 0, d, d);
+    wctx.drawImage(paintCv, nx - r, ny - r, d, d, 0, 0, d, d);
+    tctx.clearRect(0, 0, d, d);
+    tctx.save();
+    if (!mask) { tctx.beginPath(); tctx.arc(r, r, r, 0, 6.2832); tctx.clip(); }
+    tctx.drawImage(P, 0, 0);
+    if (mask) {
+      tctx.globalCompositeOperation = "destination-in";
+      if (turns || spin) {
+        tctx.translate(r, r); tctx.rotate(spin ? srng() * 6.2832 : ang);
+        if (sh === "splay") { trav += moved; tctx.scale(1, 0.22 + 0.78 * Math.min(1, trav / (r * 5))); }
+        tctx.drawImage(mask, -r, -r);
+      } else tctx.drawImage(mask, 0, 0);
+    }
+    tctx.restore();
+    ctx.globalAlpha = flow; ctx.drawImage(tmp, nx - r, ny - r); ctx.globalAlpha = 1;
+    pctx.globalAlpha = pick; pctx.drawImage(Wc, 0, 0);
+    pctx.globalAlpha = load; pctx.fillStyle = color; pctx.fillRect(0, 0, d, d);
+    pctx.globalAlpha = 1;
+  };
+  return (x, y) => {
+    if (lx === null) { lx = x; ly = y; return; }
+    const dist = Math.hypot(x - lx, y - ly);
+    if (dist < 0.5) return;
+    vx = vx * 0.6 + (x - lx) * 0.4; vy = vy * 0.6 + (y - ly) * 0.4;
+    const ang = Math.atan2(vy, vx);
+    const n = Math.max(1, Math.ceil(dist / step)), sx = lx, sy = ly;
+    for (let j = 1; j <= n; j++) {
+      const nx = sx + (x - sx) * j / n, ny = sy + (y - sy) * j / n;
+      dab(nx, ny, ang, Math.hypot(nx - lx, ny - ly));
+      lx = nx; ly = ny;
+    }
+  };
+}
 function makeSmudger(ctx, sz, strength, sh, seed) {
   const r = Math.max(sz / 2, 3), d = Math.ceil(r * 2);
   /* own scratch canvas per stroke — someone else's smudge replaying mid-stroke
@@ -1428,8 +1600,9 @@ function makeSmudger(ctx, sz, strength, sh, seed) {
   const hairs = sh === "bristle" || sh === "fan" || sh === "dry" || sh === "splay";
   const turns = sh === "flat" || sh === "comb" || hairs;
   /* thin tips need closer stamps or the smear breaks into separate prints */
-  const step = sh === "fan" ? Math.max(r / 18, 1.2) : hairs ? Math.max(r / 14, 1.5)
-    : (sh === "flat" || sh === "comb") ? Math.max(r * 0.15, 1.5) : Math.max(r / 3, 2);
+  const step = smudgeStep(sh, r, hairs);
+  const spin = sh === "sponge" || sh === "dots";
+  const srng = spin ? mulberry32(((seed || 1) ^ 0x9e3779b9) >>> 0) : null;
   let lx = null, ly = null, vx = 0, vy = 0, trav = 0;
   return (x, y) => {
     if (lx === null) { lx = x; ly = y; return; }
@@ -1451,8 +1624,8 @@ function makeSmudger(ctx, sz, strength, sh, seed) {
       tctx.drawImage(paintCv, lx - r, ly - r, d, d, 0, 0, d, d);
       if (mask) {
         tctx.globalCompositeOperation = "destination-in";
-        if (turns) {
-          tctx.translate(r, r); tctx.rotate(ang);
+        if (turns || spin) {
+          tctx.translate(r, r); tctx.rotate(spin ? srng() * 6.2832 : ang);
           if (sh === "splay") { trav += Math.hypot(nx - lx, ny - ly); tctx.scale(1, 0.22 + 0.78 * Math.min(1, trav / (r * 5))); }
           tctx.drawImage(mask, -r, -r);
         }
@@ -2074,9 +2247,9 @@ async function applyOp(o) {
       /* GIF eraser — clips every GIF that was on the wall when it was drawn */
       gifEraseAll((c) => pathPencil(c, pts, o.sz, "#000"));
     }
-    else if (o.tool === "air") { sprayAir(paintCtx, pts, o.sz, o.c, o.op, o.seed, o.fl, o.v); }
+    else if (o.tool === "air") { sprayAir(paintCtx, pts, o.sz, o.c, o.op, o.seed, o.fl, o.v, o.st); }
     else if (o.tool === "smudge") {
-      const sm = makeSmudger(paintCtx, o.sz, o.op, o.sh, o.seed);
+      const sm = o.mx ? makeWetBrush(paintCtx, o.sz, o.op, o.sh, o.seed, o.mx, o.c) : makeSmudger(paintCtx, o.sz, o.op, o.sh, o.seed);
       for (let i = 0; i < pts.length; i += 2) sm(pts[i], pts[i + 1]);
     }
     else if (o.tool === "berase") {
@@ -2157,8 +2330,10 @@ function plCursor(g) {
 let rectSel = null, genBusy = false, fillPrev = null, genDrag = null;
 /* AI Fill selection shape: freehand lasso or a dragged rectangle (toolbox toggle) */
 let genShape = "rect";
+var wetOn = false, wetMix = 0.5;   /* Wet brush: smudge that lays colour too (var: setTool runs before this line on phones) */
+var sprayStyle = "";               /* "" mist | splat | flick */
 let smudgeTip = ""; /* "" (round) | soft | flat | swirl | bristle | fan | dry | comb — "splay" has no button any more (Dec 7) but old marks made with it still replay */
-const smudgeBtns = document.querySelectorAll("#smudge-seg button, #smudge-seg2 button");
+const smudgeBtns = document.querySelectorAll("#smudge-seg button, #smudge-seg2 button, #smudge-seg3 button");
 function setTip(sh) {
   smudgeTip = sh;
   smudgeBtns.forEach(o => o.classList.toggle("on", o.dataset.sm === sh));
@@ -2331,7 +2506,7 @@ display.addEventListener("pointerdown", (e) => {
   curPts = [x, y];
   curSeed = (Math.random() * 0xffffffff) >>> 0; liveTip = null;
   if (tool === "air") { airTick(x, y); airHoldStart(); }
-  else if (tool === "smudge") { curSm = makeSmudger(paintCtx, size, opacity, smudgeTip, curSeed); curSm(x, y); }
+  else if (tool === "smudge") { curSm = wetOn ? makeWetBrush(paintCtx, size, opacity, smudgeTip, curSeed, wetMix, fg) : makeSmudger(paintCtx, size, opacity, smudgeTip, curSeed); curSm(x, y); }
   else if (isEraser(tool)) eraseStart(x, y);
   else {
     sctx.clearRect(0, 0, W, H);
@@ -2524,8 +2699,9 @@ function endStroke() {
     if (eraseLy.includes("b") && bgId) op.bg = bgId; /* the backdrop part is keyed to today's backdrop */
   }
   if (tool === "air" || tool === "smudge" || isEraser(tool)) {
-    if (tool === "air") { op.seed = curSeed; op.fl = round2(airFlow); op.v = 2; }
+    if (tool === "air") { op.seed = curSeed; op.fl = round2(airFlow); op.v = 2; if (sprayStyle) op.st = sprayStyle; }
     if (tool === "smudge" && smudgeTip) { op.sh = smudgeTip; op.seed = curSeed; }
+    if (tool === "smudge" && wetOn) op.mx = round2(wetMix); /* Wet: paints while it smears */
     /* already applied live to the wall; just count + publish */
     opCount++; updateCount(); checkMilestone();
   } else {
@@ -2622,8 +2798,9 @@ function drawCurrent() {
 function airTick(x, y) {
   const ptIdx = curPts.length / 2 - 1; /* index of the point just pushed */
   const rng = mulberry32((curSeed + ptIdx) >>> 0);
-  paintCtx.fillStyle = fg; paintCtx.globalAlpha = airAlpha(opacity, 2);
-  airDab(paintCtx, x, y, size, airFlow, rng, 2);
+  paintCtx.fillStyle = fg; paintCtx.globalAlpha = airAlpha(opacity, 2, sprayStyle);
+  const n = curPts.length;
+  airPuff(paintCtx, x, y, size, airFlow, rng, 2, sprayStyle, n >= 4 ? curPts[n - 2] - curPts[n - 4] : 0, n >= 4 ? curPts[n - 1] - curPts[n - 3] : 0);
   paintCtx.globalAlpha = 1;
   airLast = performance.now();
 }
@@ -4426,29 +4603,37 @@ genInput.addEventListener("keydown", (e) => {
 });
 
 /* ---------- toolbox wiring ---------- */
-const TOOL_NAMES = { hand: "Hand", brush: "Paintbrush", air: "Spray", smudge: "Smudge", text: "Text", image: "Image", gif: "GIF / video", gen: "AI Fill", clone: "Clone", erase: "Eraser", picker: "Color Picker" };
+const TOOL_NAMES = { hand: "Hand", brush: "Paintbrush", air: "Spray", smudge: "Smudge", wet: "Wet paint", text: "Text", image: "Image", gif: "GIF / video", gen: "AI Fill", clone: "Clone", erase: "Eraser", picker: "Color Picker" };
 const toolEls = document.querySelectorAll(".tool");
 /* Paint, Smudge and Spray share one button: brushMode remembers which one it last was */
 let brushMode = "brush";
 const isBrush = (t) => t === "brush" || t === "smudge" || t === "air";
-const BRUSH_CYCLE = { brush: "smudge", smudge: "air", air: "brush" };
+const BRUSH_CYCLE = { brush: "smudge", smudge: "wet", wet: "air", air: "brush" };
+/* which brush mode is up: Wet is the smudge tool with wetOn */
+const curBrushMode = () => (tool === "smudge" && wetOn) ? "wet" : tool;
 function setTool(t) {
+  /* "wet" is a mode of the smudge tool, not a tool of its own */
+  const bm = t;
+  if (t === "wet") { t = "smudge"; wetOn = true; }
+  else if (isBrush(t)) wetOn = false;
   tool = t;
-  if (isBrush(t)) brushMode = t;
+  if (isBrush(t)) brushMode = bm;
   if (t !== "gen" && t !== "clone" && !genBusy && (rectSel || fillPrev)) closeGen();
   if (t !== "gif") closeGifBar();
   if (t !== "text" && textBox) { textBox.remove(); textBox = null; }
   toolEls.forEach(el => el.classList.toggle("active", el.dataset.tool === t || (el.dataset.tool === "brush" && isBrush(t))));
   document.getElementById("brush-row").style.display = isBrush(t) ? "" : "none";
-  document.querySelectorAll("#brush-seg button").forEach(b => b.classList.toggle("on", b.dataset.bm === t));
-  document.getElementById("tool-name").textContent = TOOL_NAMES[t];
-  document.getElementById("tb-tool").textContent = TOOL_NAMES[t];
+  document.querySelectorAll("#brush-seg button").forEach(b => b.classList.toggle("on", b.dataset.bm === bm));
+  document.getElementById("tool-name").textContent = TOOL_NAMES[bm];
+  document.getElementById("tb-tool").textContent = TOOL_NAMES[bm];
+  document.getElementById("mix-row").style.display = (bm === "wet") ? "" : "none";
+  document.getElementById("spray-row").style.display = (t === "air") ? "" : "none";
   document.getElementById("rot-row").style.display = (t === "text") ? "" : "none";
   document.getElementById("flow-row").style.display = (t === "air") ? "" : "none";
   /* Paint and Smudge share the tips; Swirl only means something when smearing */
   document.getElementById("smudge-row").style.display = (t === "brush" || t === "smudge" || t === "erase") ? "" : "none";
-  document.getElementById("sm-swirl").style.display = (t === "smudge") ? "" : "none";
-  if (t !== "smudge" && smudgeTip === "swirl") setTip("soft");
+  document.getElementById("sm-swirl").style.display = (t === "smudge" && !wetOn) ? "" : "none";
+  if ((t !== "smudge" || wetOn) && smudgeTip === "swirl") setTip("soft");
   document.getElementById("erase-row").style.display = (t === "erase") ? "" : "none";
   document.getElementById("shape-row").style.display = (t === "gen" || t === "clone") ? "" : "none";
   /* Subject (click a thing, it's cut out for you) is a Clone-only shape */
@@ -4471,6 +4656,10 @@ function setTool(t) {
   if (t !== "picker") pickBack = null;
 }
 document.querySelectorAll("#brush-seg button").forEach(b => b.addEventListener("click", () => setTool(b.dataset.bm)));
+const mixEl = document.getElementById("mix");
+mixEl.addEventListener("input", () => { wetMix = +mixEl.value / 100; document.getElementById("mix-val").textContent = mixEl.value; });
+const sprayBtns = document.querySelectorAll("#spray-seg button");
+sprayBtns.forEach(b => b.addEventListener("click", () => { sprayStyle = b.dataset.st; sprayBtns.forEach(o => o.classList.toggle("on", o === b)); }));
 /* phones / tablets open on the Hand, so a first touch looks around instead of painting */
 if (window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches) setTool("hand");
 /* Eraser layers: any mix; the choice is remembered on this device */
@@ -4486,7 +4675,7 @@ showEraseLy();
 toolEls.forEach(el => el.addEventListener("click", () => {
   let t = el.dataset.tool;
   /* the brush button: first tap goes back to whichever mode it was in, a second tap flips it */
-  if (t === "brush") t = isBrush(tool) ? BRUSH_CYCLE[tool] : brushMode;
+  if (t === "brush") t = isBrush(tool) ? BRUSH_CYCLE[curBrushMode()] : brushMode;
   setTool(t);
   if (t === "image" && !placing) { stencilNext = false; fileInput.click(); }
   if (el.dataset.tool === "gif") openGifBar();
