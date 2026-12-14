@@ -590,6 +590,14 @@
         { art: 'sex', label: '...sex?', href: 'sex.html' },
         { src: 'images/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', title: 'tiles', href: '#pets', whole: 'transparent' },/* cut out of its white backdrop so it sits straight on the page */
         { src: 'images/page/griffin-front.webp?v=2', alt: 'Square relief tile of a dragon-griffin with a raised claw and a sweep of wing feathers, dark brown with orange and yellow on cream', title: 'griffins', href: '#griffins', whole: 'transparent' },
+        { src: 'images/pickme-1.jpg', alt: 'Pick Me Pincer Piece: a pale celadon vessel bristling with lobster and crab claws, on a granite boulder by the sea with a wooded island behind', title: 'Pick Me Pincer Piece', year: '2016',
+          photos: [ /* no href: the tile opens these in the viewer */
+            { src: 'images/pickme-1.jpg', alt: 'Pick Me Pincer Piece on a granite boulder by the sea, wooded island behind' },
+            { src: 'images/pickme-2.jpg', alt: 'Pick Me Pincer Piece on a rock at the water\'s edge, seaweed in the shallows' },
+            { src: 'images/pickme-3.jpg', alt: 'Pick Me Pincer Piece close up on the shore rocks, claws and shells reaching up' },
+            { src: 'images/pickme-4.jpg', alt: 'Pick Me Pincer Piece on a white plinth against a white wall' },
+            { src: 'images/pickme-5.jpg', alt: 'Pick Me Pincer Piece on a ledge of shore rock, open sea behind' }
+          ] },
         { video: 'videos/yuna-2-thumb.mp4', poster: 'images/yuna-2.jpg', title: 'animated', href: '#animated', fit: true }
     ];
     var ART = {
@@ -628,7 +636,7 @@
                 .then(function (full) { if (typeof full === 'string' && full) im.src = full; });
         }).catch(function () { });
     }
-    var ME = SAMPLER.filter(function (p) { return p.src && !p.href; }).map(function (p) { return { src: p.src, alt: p.alt, plant: p.title }; });
+    var ME = []; // the photos the viewer is stepping through (one tile's set)
     var grid = document.getElementById('meGrid'), box = document.getElementById('meBox'),
         img = document.getElementById('meImg'), idx = -1;
     document.body.appendChild(box);
@@ -674,8 +682,8 @@
             el.querySelector('.sp-t').textContent = p.title;
             if (p.whole) { el.style.background = p.whole; el.querySelector('img').style.objectFit = 'contain'; }
             if (!p.href) {
-                var i = ME.findIndex(function (m) { return m.src === p.src; });
-                el.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
+                var set = (p.photos || [p]).map(function (m) { return { src: m.src, alt: m.alt || p.alt, plant: p.title, year: p.year || '' }; });
+                el.addEventListener('click', function () { ME = set; show(0); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
             }
         }
         grid.appendChild(el);
@@ -686,7 +694,7 @@
         img.src = ME[idx].src;
         img.alt = ME[idx].alt;
         document.getElementById('meT').textContent = ME[idx].plant;
-        document.getElementById('meN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
+        document.getElementById('meN').textContent = [ME[idx].year, n > 1 ? (idx + 1) + ' / ' + n : ''].filter(Boolean).join(' \u00B7 ');
         document.getElementById('mePrev').style.display = n > 1 ? '' : 'none';
         document.getElementById('meNext').style.display = n > 1 ? '' : 'none';
     }
