@@ -1,23 +1,5 @@
 [
  {
-  "id": "2026-12-11",
-  "image": "pool-2026-12-11.jpg",
-  "headline": "US Air Force needs multiple large combat drone designs for different missions , general says",
-  "url": "https://www.defensenews.com/industry/techwatch/2026/12/09/us-air-force-needs-multiple-large-combat-drone-designs-for-different-missions-general-says/",
-  "outlet": "defensenews.com",
-  "t": "2026-12-10T14:25:57+00:00",
-  "hash": 341165203455
- },
- {
-  "id": "2026-12-11-b",
-  "image": "pool-2026-12-11-b.jpg",
-  "headline": "Inside the secret concrete bunkers built to hide Hitler mobile command train",
-  "url": "https://kesq.com/entertainment/cnn-style/2026/12/09/inside-the-secret-concrete-bunkers-built-to-hide-hitlers-mobile-command-train/",
-  "outlet": "kesq.com",
-  "t": "2026-12-10T14:25:57+00:00",
-  "hash": 1159703399415872766
- },
- {
   "id": "2026-12-11-c",
   "image": "pool-2026-12-11-c.jpg",
   "headline": "Woman tossed baby to neighbors below , then jumped to escape South Carolina apartment fire , officials say",
@@ -166,5 +148,25 @@
   "t": "2026-12-13T23:09:58+00:00",
   "vista": 8.0,
   "hash": 3521903114212871999
+ },
+ {
+  "id": "2026-12-14-0253-0",
+  "image": "pool-2026-12-14-0253-0.jpg",
+  "headline": "7324 Alealea Rd , Hanalei , HI 96714 | MLS # 717542",
+  "url": "https://www.hawaiilife.com/listings/7324-alealea-rd-hanalei-hi-96714-3",
+  "outlet": "hawaiilife.com",
+  "t": "2026-12-14T07:53:24+00:00",
+  "vista": 9.0,
+  "hash": 5823428031135408385
+ },
+ {
+  "id": "2026-12-14-0253-1",
+  "image": "pool-2026-12-14-0253-1.jpg",
+  "headline": "Study finds soot , dust accelerating global cryosphere melt",
+  "url": "https://tribune.com.pk/story/2645375/study-finds-soot-dust-accelerating-global-cryosphere-melt",
+  "outlet": "tribune.com.pk",
+  "t": "2026-12-14T07:53:24+00:00",
+  "vista": 8.0,
+  "hash": 160010762992475390
  }
 ]
