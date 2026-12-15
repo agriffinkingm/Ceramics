@@ -1,34 +1,5 @@
 [
  {
-  "id": "2026-12-12-c",
-  "image": "pool-2026-12-12-c.jpg",
-  "headline": "Where is the snow ? Wisconsin sees unusually warm temperatures heading into winter",
-  "url": "https://www.wuwm.com/no-snow-wisconsin-sees-unusually-warm-temperatures-heading-into-winter",
-  "outlet": "wuwm.com",
-  "t": "2026-12-11T09:14:19+00:00",
-  "hash": 7728490610687
- },
- {
-  "id": "2026-12-11-1855-0",
-  "image": "pool-2026-12-11-1855-0.jpg",
-  "headline": "MSC Cruises Is Opening a Beach Club on Grand Bahama , With Three Swim - Up Bars , Private Cabanas and a Junkanoo Fountain Show",
-  "url": "https://www.caribjournal.com/2026/12/09/msc-grand-bahama-cruises-beach-club/",
-  "outlet": "caribjournal.com",
-  "t": "2026-12-11T23:55:36+00:00",
-  "vista": 9.0,
-  "hash": 16005264446864031744
- },
- {
-  "id": "2026-12-11-1954-0",
-  "image": "pool-2026-12-11-1954-0.jpg",
-  "headline": "2 Brilliant Stocks to Buy Now and Hold Forever",
-  "url": "https://www.fool.com/investing/2026/12/10/2-brilliant-stocks-to-buy-now-and-hold-forever/",
-  "outlet": "fool.com",
-  "t": "2026-12-12T00:54:35+00:00",
-  "vista": 9.0,
-  "hash": 2336313664362381311
- },
- {
   "id": "2026-12-11-1954-1",
   "image": "pool-2026-12-11-1954-1.jpg",
   "headline": "Five - Star Living . No Checkout Time .",
@@ -168,5 +139,32 @@
   "t": "2026-12-15T04:08:30+00:00",
   "vista": 9.0,
   "hash": 140944586309631
+ },
+ {
+  "id": "2026-12-16",
+  "image": "pool-2026-12-16.jpg",
+  "headline": "13 dead , over 1 , 700 injured in blast at Serbian explosives factory",
+  "url": "https://abc7.com/story/13-dead-1700-injured-blast-serbian-explosives-factory/20156826/",
+  "outlet": "abc7.com",
+  "t": "2026-12-15T10:06:07+00:00",
+  "hash": 552992833535
+ },
+ {
+  "id": "2026-12-16-b",
+  "image": "pool-2026-12-16-b.jpg",
+  "headline": "US officials warn tourists popular island hot spot Barbados carries new safety warning",
+  "url": "https://nypost.com/2026/12/14/world-news/us-officials-warn-tourists-popular-island-hot-spot-barbados-carries-new-safety-warning/",
+  "outlet": "nypost.com",
+  "t": "2026-12-15T10:06:07+00:00",
+  "hash": 18229511366559926016
+ },
+ {
+  "id": "2026-12-16-c",
+  "image": "pool-2026-12-16-c.jpg",
+  "headline": "WHO donates 7 vehicles worth 876m /- to Tanzania to bolster preparedness for disease outbreaks",
+  "url": "https://dailynews.co.tz/who-donates-7-vehicles-worth-876m-to-tanzania-to-bolster-preparedness-for-disease-outbreaks/",
+  "outlet": "dailynews.co.tz",
+  "t": "2026-12-15T10:06:07+00:00",
+  "hash": 535818679221296766
  }
 ]

@@ -628,5 +628,12 @@
   "url": "https://www.tmz.com/2026/12/14/python-breaks-glass-enclosure-scaring-caretaker/",
   "outlet": "tmz.com",
   "method": "crop"
+ },
+ {
+  "id": "2026-12-16",
+  "headline": "13 dead , over 1 , 700 injured in blast at Serbian explosives factory",
+  "url": "https://abc7.com/story/13-dead-1700-injured-blast-serbian-explosives-factory/20156826/",
+  "outlet": "abc7.com",
+  "method": "crop"
  }
 ]
