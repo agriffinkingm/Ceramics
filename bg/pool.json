@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-12-b",
-  "image": "pool-2026-12-12-b.jpg",
-  "headline": "Why El Ni\u00f1o hits Europe differently from rest of the world",
-  "url": "https://www.aol.co.uk/articles/why-el-ni-o-hits-142222000.html",
-  "outlet": "aol.co.uk",
-  "t": "2026-12-11T09:14:19+00:00",
-  "hash": 6858989501830723838
- },
- {
   "id": "2026-12-12-c",
   "image": "pool-2026-12-12-c.jpg",
   "headline": "Where is the snow ? Wisconsin sees unusually warm temperatures heading into winter",
@@ -167,5 +158,15 @@
   "outlet": "kunr.org",
   "t": "2026-12-15T02:30:40+00:00",
   "hash": 2107057361754639299
+ },
+ {
+  "id": "2026-12-14-2308-0",
+  "image": "pool-2026-12-14-2308-0.jpg",
+  "headline": "Egypt Plans US$50 Million Battery Factory",
+  "url": "https://www.riotimesonline.com/egypt-sokhna-battery-factory-50-million/",
+  "outlet": "riotimesonline.com",
+  "t": "2026-12-15T04:08:30+00:00",
+  "vista": 9.0,
+  "hash": 140944586309631
  }
 ]
