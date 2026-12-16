@@ -397,6 +397,15 @@
 #ptGrid .gallery-item, #sdGrid .gallery-item, #grGrid .gallery-item { background: transparent; box-shadow: none; }
 #ptGrid .gallery-item img, #sdGrid .gallery-item img, #grGrid .gallery-item img { object-fit: contain; }
 @media (max-width: 900px) { #ptGrid, #grGrid, #sdGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+/* Tiles + slipcast: one mold per row — every row is a single mold, never two; columns = the biggest mold in that section */
+#ptGrid, #grGrid, #sdGrid, #scGrid { display: flex; flex-direction: column; gap: 1.5rem; }
+.mold-row { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 900px) {
+  #ptGrid, #grGrid, #sdGrid, #scGrid { gap: 1rem; }
+  .mold-row { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mold-row::-webkit-scrollbar { display: none; }
+  .mold-row > .gallery-item { flex: 0 0 44%; scroll-snap-align: start; }
+}
 .me-link video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .me-link:hover video { transform: scale(1.05); }
 .me-link.me-fit { background: none; display: flex; align-items: center; }
@@ -821,8 +830,8 @@
     // Tiles > pets: one entry per tile; plant = the pet's name
     // tiles from the same mold sit together; photos are cut out of their backdrop (images/pets/*.webp, transparent)
     var PETS = [
-        { src: 'images/retouched/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', plant: 'tig' },
-        { src: 'images/retouched/pets/tig-2.webp', alt: 'Relief tile of Tig the boxer lying down, plum-brown on pale celadon', plant: 'tig' },
+        { src: 'images/retouched/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', plant: 'tig', mold: 'tig' },
+        { src: 'images/retouched/pets/tig-2.webp', alt: 'Relief tile of Tig the boxer lying down, plum-brown on pale celadon', plant: 'tig', mold: 'tig' },
         { src: 'images/retouched/pets/puppy-run-1.webp', alt: 'Relief tile of a spotted puppy sprawled with its tail up, rust and olive on cream', plant: 'wiley' },
         { src: 'images/retouched/pets/puppy-run-2.webp', alt: 'The sprawled spotted puppy tile, dark outline with plum washes on pale celadon', plant: 'wiley' },
         { src: 'images/retouched/pets/puppy-run-3.webp', alt: 'The sprawled spotted puppy tile, plum-black on pale celadon', plant: 'wiley' },
@@ -856,16 +865,21 @@
     var grid = document.getElementById('ptGrid'), box = document.getElementById('ptBox'),
         img = document.getElementById('ptImg'), idx = -1;
     document.body.appendChild(box);
+    var row, run = 0, cols = 1;
+    function moldOf(x) { return x.mold || x.src.replace(/^.*\//, '').replace(/-\d+\.\w+$/, ''); }
     PETS.forEach(function (p, i) {
         var b = document.createElement('button');
         b.className = 'gallery-item sp-item';
+        if (i === 0 || moldOf(p) !== moldOf(PETS[i - 1])) { row = document.createElement('div'); row.className = 'mold-row'; grid.appendChild(row); run = 0; } // each mold gets its own row
+        run++; cols = Math.max(cols, run);
         b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
         b.querySelector('img').src = p.src;
         b.querySelector('img').alt = p.alt;
         b.querySelector('.sp-t').textContent = p.plant;
         b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
-        grid.appendChild(b);
+        row.appendChild(b);
     });
+    grid.style.setProperty('--cols', cols);
     function show(i) {
         var n = PETS.length;
         idx = (i + n) % n;
@@ -919,31 +933,36 @@
 (function () {
     // Tiles > griffins: one entry per tile (same mold kept together); plant = optional caption
     var GRIFFINS = [
-        { src: 'images/retouched/griffins/griffin-1.webp', alt: 'Square tile with a crowned griffin in relief, purple-brown glaze on cream', plant: '' },
-        { src: 'images/retouched/griffins/griffin-3.webp', alt: 'The crowned walking griffin tile, olive-gold and brown with a touch of pink at the crown', plant: '' },
-        { src: 'images/retouched/griffins/griffin-7.webp', alt: 'The crowned walking griffin tile in crystalline pale green', plant: '' },
-        { src: 'images/retouched/griffins/griffin-2.webp', alt: 'Relief tile of a seated griffin framed by vines, the letters A G K M in the corners, glazed blue-white over brown', plant: '' },
-        { src: 'images/retouched/griffins/griffin-8.webp', alt: 'The seated A G K M griffin tile, amber-brown with blue-white in the lines', plant: '' },
-        { src: 'images/retouched/griffins/griffin-9.webp', alt: 'The seated A G K M griffin tile, dark brown and grey with a black edge', plant: '' },
-        { src: 'images/retouched/griffins/griffin-10.webp', alt: 'The seated A G K M griffin tile, bright blue lines on pale oatmeal', plant: '' },
-        { src: 'images/retouched/griffins/griffin-11.webp', alt: 'The seated A G K M griffin tile, speckled cobalt blue all over', plant: '' },
-        { src: 'images/retouched/griffins/griffin-4.webp', alt: 'Square tile of a winged dragon striding with its tail curled, pale blue glaze on cream', plant: '' },
-        { src: 'images/retouched/griffins/griffin-5.webp', alt: 'Square tile of a dragon-griffin with a raised claw and a sweep of wing feathers, dark brown with orange and yellow', plant: '' },
-        { src: 'images/retouched/griffins/griffin-6.webp', alt: 'The dragon-griffin tile, brown lines on pale cream', plant: '' }
+        { src: 'images/retouched/griffins/griffin-1.webp', alt: 'Square tile with a crowned griffin in relief, purple-brown glaze on cream', plant: '', mold: 'walking' },
+        { src: 'images/retouched/griffins/griffin-3.webp', alt: 'The crowned walking griffin tile, olive-gold and brown with a touch of pink at the crown', plant: '', mold: 'walking' },
+        { src: 'images/retouched/griffins/griffin-7.webp', alt: 'The crowned walking griffin tile in crystalline pale green', plant: '', mold: 'walking' },
+        { src: 'images/retouched/griffins/griffin-2.webp', alt: 'Relief tile of a seated griffin framed by vines, the letters A G K M in the corners, glazed blue-white over brown', plant: '', mold: 'seated' },
+        { src: 'images/retouched/griffins/griffin-8.webp', alt: 'The seated A G K M griffin tile, amber-brown with blue-white in the lines', plant: '', mold: 'seated' },
+        { src: 'images/retouched/griffins/griffin-9.webp', alt: 'The seated A G K M griffin tile, dark brown and grey with a black edge', plant: '', mold: 'seated' },
+        { src: 'images/retouched/griffins/griffin-10.webp', alt: 'The seated A G K M griffin tile, bright blue lines on pale oatmeal', plant: '', mold: 'seated' },
+        { src: 'images/retouched/griffins/griffin-11.webp', alt: 'The seated A G K M griffin tile, speckled cobalt blue all over', plant: '', mold: 'seated' },
+        { src: 'images/retouched/griffins/griffin-4.webp', alt: 'Square tile of a winged dragon striding with its tail curled, pale blue glaze on cream', plant: '', mold: 'dragon' },
+        { src: 'images/retouched/griffins/griffin-5.webp', alt: 'Square tile of a dragon-griffin with a raised claw and a sweep of wing feathers, dark brown with orange and yellow', plant: '', mold: 'dragon-griffin' },
+        { src: 'images/retouched/griffins/griffin-6.webp', alt: 'The dragon-griffin tile, brown lines on pale cream', plant: '', mold: 'dragon-griffin' }
     ];
     var grid = document.getElementById('grGrid'), box = document.getElementById('grBox'),
         img = document.getElementById('grImg'), idx = -1;
     document.body.appendChild(box);
+    var row, run = 0, cols = 1;
+    function moldOf(x) { return x.mold; }
     GRIFFINS.forEach(function (p, i) {
         var b = document.createElement('button');
         b.className = 'gallery-item sp-item';
+        if (i === 0 || moldOf(p) !== moldOf(GRIFFINS[i - 1])) { row = document.createElement('div'); row.className = 'mold-row'; grid.appendChild(row); run = 0; } // each mold gets its own row
+        run++; cols = Math.max(cols, run);
         b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
         b.querySelector('img').src = p.src;
         b.querySelector('img').alt = p.alt;
         b.querySelector('.sp-t').textContent = p.plant;
         b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
-        grid.appendChild(b);
+        row.appendChild(b);
     });
+    grid.style.setProperty('--cols', cols);
     function show(i) {
         var n = GRIFFINS.length;
         idx = (i + n) % n;
@@ -999,41 +1018,46 @@
     // Tiles > serpent disco: one entry per tile (same mold kept together); plant = optional caption
     var SERPENTDISCO = [
         // Same mold: Two spires and a central telephone pole.
-        { src: 'images/retouched/serpentdisco/tile-1.webp', alt: 'Tile in crackled celadon green, a telephone pole between two church spires, the relief pooled olive', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-5.webp', alt: 'The same tile under a mottled tan and lavender crawl glaze', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-1.webp', alt: 'Tile in crackled celadon green, a telephone pole between two church spires, the relief pooled olive', plant: '', mold: 'Two spires and a central telephone pole' },
+        { src: 'images/retouched/serpentdisco/tile-5.webp', alt: 'The same tile under a mottled tan and lavender crawl glaze', plant: '', mold: 'Two spires and a central telephone pole' },
         // Same mold: Church and leaning telephone pole.
-        { src: 'images/retouched/serpentdisco/tile-4.webp', alt: 'Tile in crystalline green glaze, a church steeple and leaning telephone pole under crossing wires', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-6.webp', alt: 'The same tile in black and rust on cream with a blue sky', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-10.webp', alt: 'Tile of a church steeple beside a telephone pole and wires, crystalline blue with oxblood', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-11.webp', alt: 'The steeple and telephone pole tile, plum-brown and black on cream', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-13.webp', alt: 'The steeple and telephone pole tile, matte black with the outlines picked out in silver', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-4.webp', alt: 'Tile in crystalline green glaze, a church steeple and leaning telephone pole under crossing wires', plant: '', mold: 'Church and leaning telephone pole' },
+        { src: 'images/retouched/serpentdisco/tile-6.webp', alt: 'The same tile in black and rust on cream with a blue sky', plant: '', mold: 'Church and leaning telephone pole' },
+        { src: 'images/retouched/serpentdisco/tile-10.webp', alt: 'Tile of a church steeple beside a telephone pole and wires, crystalline blue with oxblood', plant: '', mold: 'Church and leaning telephone pole' },
+        { src: 'images/retouched/serpentdisco/tile-11.webp', alt: 'The steeple and telephone pole tile, plum-brown and black on cream', plant: '', mold: 'Church and leaning telephone pole' },
+        { src: 'images/retouched/serpentdisco/tile-13.webp', alt: 'The steeple and telephone pole tile, matte black with the outlines picked out in silver', plant: '', mold: 'Church and leaning telephone pole' },
         // Same mold: Fine church spire and diagonal wires.
-        { src: 'images/retouched/serpentdisco/tile-14.webp', alt: 'Church spire crossed by diagonal utility wires, cream relief on dark olive-brown with a near-black edge', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-14.webp', alt: 'Church spire crossed by diagonal utility wires, cream relief on dark olive-brown with a near-black edge', plant: '', mold: 'Fine church spire and diagonal wires' },
         // Same mold: Brick church tower, trees and diagonal wires.
-        { src: 'images/retouched/serpentdisco/tile-15.webp', alt: 'Plum-brown church tower behind green trees beside a telephone pole, diagonal wires across a blue-grey sky', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-15.webp', alt: 'Plum-brown church tower behind green trees beside a telephone pole, diagonal wires across a blue-grey sky', plant: '', mold: 'Brick church tower, trees and diagonal wires' },
         // Same mold: Mission bell tower.
-        { src: 'images/retouched/serpentdisco/tile-2.webp', alt: 'Tile of a mission-style bell tower beside a telephone pole and wires, amber and dark brown with blue sky', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-2.webp', alt: 'Tile of a mission-style bell tower beside a telephone pole and wires, amber and dark brown with blue sky', plant: '', mold: 'Mission bell tower' },
         // Same mold: Dense utility pole and wires.
-        { src: 'images/retouched/serpentdisco/tile-3.webp', alt: 'Cream tile with a dense telephone pole and tangle of wires pooled in black', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-3.webp', alt: 'Cream tile with a dense telephone pole and tangle of wires pooled in black', plant: '', mold: 'Dense utility pole and wires' },
         // Same mold: Flagged lattice tower.
-        { src: 'images/retouched/serpentdisco/tile-7.webp', alt: 'Tile of a towering lattice building with flags on its corner masts, dark brown on pink-tan with blue pennants', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-8.webp', alt: 'The flagged tower tile, brown and olive under a pale blue sky glaze', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-9.webp', alt: 'The flagged tower tile, plum-black on cream with plum clouds', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-12.webp', alt: 'The flagged tower tile in crackled green with blue-white and rust in the sky', plant: '' }
+        { src: 'images/retouched/serpentdisco/tile-7.webp', alt: 'Tile of a towering lattice building with flags on its corner masts, dark brown on pink-tan with blue pennants', plant: '', mold: 'Flagged lattice tower' },
+        { src: 'images/retouched/serpentdisco/tile-8.webp', alt: 'The flagged tower tile, brown and olive under a pale blue sky glaze', plant: '', mold: 'Flagged lattice tower' },
+        { src: 'images/retouched/serpentdisco/tile-9.webp', alt: 'The flagged tower tile, plum-black on cream with plum clouds', plant: '', mold: 'Flagged lattice tower' },
+        { src: 'images/retouched/serpentdisco/tile-12.webp', alt: 'The flagged tower tile in crackled green with blue-white and rust in the sky', plant: '', mold: 'Flagged lattice tower' }
     ];
     var grid = document.getElementById('sdGrid'), box = document.getElementById('sdBox'),
         img = document.getElementById('sdImg'), idx = -1;
     document.body.appendChild(box);
+    var row, run = 0, cols = 1;
+    function moldOf(x) { return x.mold; }
     SERPENTDISCO.forEach(function (p, i) {
         var b = document.createElement('button');
         b.className = 'gallery-item sp-item';
+        if (i === 0 || moldOf(p) !== moldOf(SERPENTDISCO[i - 1])) { row = document.createElement('div'); row.className = 'mold-row'; grid.appendChild(row); run = 0; } // each mold gets its own row
+        run++; cols = Math.max(cols, run);
         b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
         b.querySelector('img').src = p.src;
         b.querySelector('img').alt = p.alt;
         b.querySelector('.sp-t').textContent = p.plant;
         b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
-        grid.appendChild(b);
+        row.appendChild(b);
     });
+    grid.style.setProperty('--cols', cols);
     function show(i) {
         var n = SERPENTDISCO.length;
         idx = (i + n) % n;
@@ -1633,16 +1657,21 @@
     var grid = document.getElementById('scGrid'), box = document.getElementById('scBox'),
         img = document.getElementById('scImg'), idx = -1;
     document.body.appendChild(box);
+    var row, run = 0, cols = 1;
+    function moldOf(x) { return x.form; }
     PHOTOS.forEach(function (p, i) {
         var b = document.createElement('button');
         b.className = 'gallery-item sp-item';
+        if (i === 0 || moldOf(p) !== moldOf(PHOTOS[i - 1])) { row = document.createElement('div'); row.className = 'mold-row'; grid.appendChild(row); run = 0; } // each mold gets its own row
+        run++; cols = Math.max(cols, run);
         b.innerHTML = '<img loading="lazy" alt=""><div class="gallery-overlay"><div class="sp-t"></div></div>';
         b.querySelector('img').src = p.src;
         b.querySelector('img').alt = p.alt;
         b.querySelector('.sp-t').textContent = p.form;
         b.addEventListener('click', function () { show(i); box.classList.add('on'); document.body.style.overflow = 'hidden'; });
-        grid.appendChild(b);
+        row.appendChild(b);
     });
+    grid.style.setProperty('--cols', cols);
     function show(i) {
         var n = PHOTOS.length;
         idx = (i + n) % n;
