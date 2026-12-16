@@ -588,8 +588,8 @@
         { graff: true, title: 'compendium', href: 'compendium.html' },
         { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' },
         { art: 'sex', label: '...sex?', href: 'sex.html' },
-        { src: 'images/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', title: 'tiles', href: '#pets', whole: 'transparent' },/* cut out of its white backdrop so it sits straight on the page */
-        { src: 'images/page/griffin-front.webp?v=2', alt: 'Square relief tile of a dragon-griffin with a raised claw and a sweep of wing feathers, dark brown with orange and yellow on cream', title: 'griffins', href: '#griffins', whole: 'transparent' },
+        { src: 'images/retouched/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', title: 'tiles', href: '#pets', whole: 'transparent' },/* cut out of its white backdrop so it sits straight on the page */
+        { src: 'images/retouched/griffins/griffin-5.webp', alt: 'Square relief tile of a dragon-griffin with a raised claw and a sweep of wing feathers, dark brown with orange and yellow on cream', title: 'griffins', href: '#griffins', whole: 'transparent' },
         { src: 'images/pickme-1.jpg', alt: 'Pick Me Pincer Piece: a pale celadon vessel bristling with lobster and crab claws, on a granite boulder by the sea with a wooded island behind', title: 'Pick Me Pincer Piece', year: '2016',
           photos: [ /* no href: the tile opens these in the viewer */
             { src: 'images/pickme-1.jpg', alt: 'Pick Me Pincer Piece on a granite boulder by the sea, wooded island behind' },
@@ -821,36 +821,36 @@
     // Tiles > pets: one entry per tile; plant = the pet's name
     // tiles from the same mold sit together; photos are cut out of their backdrop (images/pets/*.webp, transparent)
     var PETS = [
-        { src: 'images/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', plant: 'tig' },
-        { src: 'images/pets/tig-2.webp', alt: 'Relief tile of Tig the boxer lying down, plum-brown on pale celadon', plant: 'tig' },
-        { src: 'images/pets/puppy-run-1.webp', alt: 'Relief tile of a spotted puppy sprawled with its tail up, rust and olive on cream', plant: 'wiley' },
-        { src: 'images/pets/puppy-run-2.webp', alt: 'The sprawled spotted puppy tile, dark outline with plum washes on pale celadon', plant: 'wiley' },
-        { src: 'images/pets/puppy-run-3.webp', alt: 'The sprawled spotted puppy tile, plum-black on pale celadon', plant: 'wiley' },
-        { src: 'images/pets/puppy-run-4.webp', alt: 'The sprawled spotted puppy tile, glazed green and pale blue', plant: 'wiley' },
-        { src: 'images/pets/puppy-sit-1.webp', alt: 'Tall relief tile of a spotted puppy sitting and looking up, brown on cream', plant: 'remy' },
-        { src: 'images/pets/puppy-sit-2.webp', alt: 'The sitting spotted puppy tile, blue and brown on speckled tan', plant: 'remy' },
-        { src: 'images/pets/puppy-sit-3.webp', alt: 'The sitting spotted puppy tile, olive and pale blue on grey-white', plant: 'remy' },
-        { src: 'images/pets/puppy-sit-4.webp', alt: 'The sitting spotted puppy tile, soft green on cream', plant: 'remy' },
-        { src: 'images/pets/puppy-sit-5.webp', alt: 'The sitting spotted puppy tile, pale blue-green on lilac-white', plant: 'remy' },
-        { src: 'images/pets/door-dog-1.webp?v=2', alt: 'Relief tile of a dog up on its hind legs with its front paws on a plank door, brown stain on cream', plant: 'ollie' },
-        { src: 'images/pets/door-dog-2.webp?v=2', alt: 'The dog-at-the-door tile, pale glaze over lilac-grey', plant: 'ollie' },
-        { src: 'images/pets/door-dog-3.webp?v=2', alt: 'The dog-at-the-door tile, glazed green on cream', plant: 'ollie' },
-        { src: 'images/pets/back-dog-1.webp?v=2', alt: 'Relief tile of a dog rolled on its back with its legs in the air, brown stain on cream', plant: 'buckley' },
-        { src: 'images/pets/back-dog-2.webp?v=2', alt: 'The dog-on-its-back tile, plum-black on pale celadon', plant: 'buckley' },
-        { src: 'images/pets/back-dog-3.webp?v=2', alt: 'The dog-on-its-back tile, glazed green and pale blue', plant: 'buckley' },
-        { src: 'images/pets/jump-dog-1.webp?v=2', alt: 'Relief tile of a dog jumping up with both front paws raised, seen from above, brown stain on cream', plant: 'debbie' },
-        { src: 'images/pets/jump-dog-2.webp?v=2', alt: 'The jumping-up dog tile, pale celadon with olive pooling', plant: 'debbie' },
-        { src: 'images/pets/front-dog-1.webp', alt: 'Relief tile of a dog facing forward with both front legs out, brown on pale blue-white', plant: 'cookie' },
-        { src: 'images/pets/front-dog-2.webp', alt: 'The forward-facing dog tile, crystalline green and pale blue with amber pooling', plant: 'cookie' },
-        { src: 'images/pets/cat-lie-1.webp', alt: 'Relief tile of a cat lying stretched out with its head up, dark brown stain on cream', plant: 'pearl' },
-        { src: 'images/pets/cat-lie-2.webp', alt: 'The lying cat tile, plum on pale celadon', plant: 'pearl' },
-        { src: 'images/pets/curl-dog-1.webp?v=2', alt: 'Relief tile of a curled-up dog with big upright ears looking out, grey and white on speckled tan', plant: 'clara' },
-        { src: 'images/pets/cat-twist-1.webp', alt: 'Relief tile of a tabby cat stretched out on its side with its tail trailing, brown on pale blue-green', plant: 'pearl' },
-        { src: 'images/pets/rug-dog-1.webp?v=3', alt: 'Relief tile of a cat stepping off a patterned rug onto floorboards, glazed green and pale blue', plant: 'dove' },
-        { src: 'images/pets/rug-dog-2.webp', alt: 'The rug cat tile, brown stain on cream', plant: 'dove' },
-        { src: 'images/pets/dude-1.webp', alt: 'Relief tile of a French bulldog seen from above, dark brown on speckled lavender-white', plant: 'dude' },
-        { src: 'images/pets/dude-2.webp', alt: 'The French bulldog tile, plum-black on pale celadon', plant: 'dude' },
-        { src: 'images/pets/dude-3.webp', alt: 'The French bulldog tile, oatmeal and blue over dark brown with a black edge', plant: 'dude' }
+        { src: 'images/retouched/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', plant: 'tig' },
+        { src: 'images/retouched/pets/tig-2.webp', alt: 'Relief tile of Tig the boxer lying down, plum-brown on pale celadon', plant: 'tig' },
+        { src: 'images/retouched/pets/puppy-run-1.webp', alt: 'Relief tile of a spotted puppy sprawled with its tail up, rust and olive on cream', plant: 'wiley' },
+        { src: 'images/retouched/pets/puppy-run-2.webp', alt: 'The sprawled spotted puppy tile, dark outline with plum washes on pale celadon', plant: 'wiley' },
+        { src: 'images/retouched/pets/puppy-run-3.webp', alt: 'The sprawled spotted puppy tile, plum-black on pale celadon', plant: 'wiley' },
+        { src: 'images/retouched/pets/puppy-run-4.webp', alt: 'The sprawled spotted puppy tile, glazed green and pale blue', plant: 'wiley' },
+        { src: 'images/retouched/pets/puppy-sit-1.webp', alt: 'Tall relief tile of a spotted puppy sitting and looking up, brown on cream', plant: 'remy' },
+        { src: 'images/retouched/pets/puppy-sit-2.webp', alt: 'The sitting spotted puppy tile, blue and brown on speckled tan', plant: 'remy' },
+        { src: 'images/retouched/pets/puppy-sit-3.webp', alt: 'The sitting spotted puppy tile, olive and pale blue on grey-white', plant: 'remy' },
+        { src: 'images/retouched/pets/puppy-sit-4.webp', alt: 'The sitting spotted puppy tile, soft green on cream', plant: 'remy' },
+        { src: 'images/retouched/pets/puppy-sit-5.webp', alt: 'The sitting spotted puppy tile, pale blue-green on lilac-white', plant: 'remy' },
+        { src: 'images/retouched/pets/door-dog-1.webp', alt: 'Relief tile of a dog up on its hind legs with its front paws on a plank door, brown stain on cream', plant: 'ollie' },
+        { src: 'images/retouched/pets/door-dog-2.webp', alt: 'The dog-at-the-door tile, pale glaze over lilac-grey', plant: 'ollie' },
+        { src: 'images/retouched/pets/door-dog-3.webp', alt: 'The dog-at-the-door tile, glazed green on cream', plant: 'ollie' },
+        { src: 'images/retouched/pets/back-dog-1.webp', alt: 'Relief tile of a dog rolled on its back with its legs in the air, brown stain on cream', plant: 'buckley' },
+        { src: 'images/retouched/pets/back-dog-2.webp', alt: 'The dog-on-its-back tile, plum-black on pale celadon', plant: 'buckley' },
+        { src: 'images/retouched/pets/back-dog-3.webp', alt: 'The dog-on-its-back tile, glazed green and pale blue', plant: 'buckley' },
+        { src: 'images/retouched/pets/jump-dog-1.webp', alt: 'Relief tile of a dog jumping up with both front paws raised, seen from above, brown stain on cream', plant: 'debbie' },
+        { src: 'images/retouched/pets/jump-dog-2.webp', alt: 'The jumping-up dog tile, pale celadon with olive pooling', plant: 'debbie' },
+        { src: 'images/retouched/pets/front-dog-1.webp', alt: 'Relief tile of a dog facing forward with both front legs out, brown on pale blue-white', plant: 'cookie' },
+        { src: 'images/retouched/pets/front-dog-2.webp', alt: 'The forward-facing dog tile, crystalline green and pale blue with amber pooling', plant: 'cookie' },
+        { src: 'images/retouched/pets/cat-lie-1.webp', alt: 'Relief tile of a cat lying stretched out with its head up, dark brown stain on cream', plant: 'pearl' },
+        { src: 'images/retouched/pets/cat-lie-2.webp', alt: 'The lying cat tile, plum on pale celadon', plant: 'pearl' },
+        { src: 'images/retouched/pets/curl-dog-1.webp', alt: 'Relief tile of a curled-up dog with big upright ears looking out, grey and white on speckled tan', plant: 'clara' },
+        { src: 'images/retouched/pets/cat-twist-1.webp', alt: 'Relief tile of a tabby cat stretched out on its side with its tail trailing, brown on pale blue-green', plant: 'pearl' },
+        { src: 'images/retouched/pets/rug-dog-1.webp', alt: 'Relief tile of a cat stepping off a patterned rug onto floorboards, glazed green and pale blue', plant: 'dove' },
+        { src: 'images/retouched/pets/rug-dog-2.webp', alt: 'The rug cat tile, brown stain on cream', plant: 'dove' },
+        { src: 'images/retouched/pets/dude-1.webp', alt: 'Relief tile of a French bulldog seen from above, dark brown on speckled lavender-white', plant: 'dude' },
+        { src: 'images/retouched/pets/dude-2.webp', alt: 'The French bulldog tile, plum-black on pale celadon', plant: 'dude' },
+        { src: 'images/retouched/pets/dude-3.webp', alt: 'The French bulldog tile, oatmeal and blue over dark brown with a black edge', plant: 'dude' }
     ];
     var grid = document.getElementById('ptGrid'), box = document.getElementById('ptBox'),
         img = document.getElementById('ptImg'), idx = -1;
@@ -918,17 +918,17 @@
 (function () {
     // Tiles > griffins: one entry per tile (same mold kept together); plant = optional caption
     var GRIFFINS = [
-        { src: 'images/griffins/griffin-1.webp', alt: 'Square tile with a crowned griffin in relief, purple-brown glaze on cream', plant: '' },
-        { src: 'images/griffins/griffin-3.webp', alt: 'The crowned walking griffin tile, olive-gold and brown with a touch of pink at the crown', plant: '' },
-        { src: 'images/griffins/griffin-7.webp', alt: 'The crowned walking griffin tile in crystalline pale green', plant: '' },
-        { src: 'images/griffins/griffin-2.webp', alt: 'Relief tile of a seated griffin framed by vines, the letters A G K M in the corners, glazed blue-white over brown', plant: '' },
-        { src: 'images/griffins/griffin-8.webp', alt: 'The seated A G K M griffin tile, amber-brown with blue-white in the lines', plant: '' },
-        { src: 'images/griffins/griffin-9.webp', alt: 'The seated A G K M griffin tile, dark brown and grey with a black edge', plant: '' },
-        { src: 'images/griffins/griffin-10.webp', alt: 'The seated A G K M griffin tile, bright blue lines on pale oatmeal', plant: '' },
-        { src: 'images/griffins/griffin-11.webp', alt: 'The seated A G K M griffin tile, speckled cobalt blue all over', plant: '' },
-        { src: 'images/griffins/griffin-4.webp', alt: 'Square tile of a winged dragon striding with its tail curled, pale blue glaze on cream', plant: '' },
-        { src: 'images/griffins/griffin-5.webp?v=2', alt: 'Square tile of a dragon-griffin with a raised claw and a sweep of wing feathers, dark brown with orange and yellow', plant: '' },
-        { src: 'images/griffins/griffin-6.webp?v=2', alt: 'The dragon-griffin tile, brown lines on pale cream', plant: '' }
+        { src: 'images/retouched/griffins/griffin-1.webp', alt: 'Square tile with a crowned griffin in relief, purple-brown glaze on cream', plant: '' },
+        { src: 'images/retouched/griffins/griffin-3.webp', alt: 'The crowned walking griffin tile, olive-gold and brown with a touch of pink at the crown', plant: '' },
+        { src: 'images/retouched/griffins/griffin-7.webp', alt: 'The crowned walking griffin tile in crystalline pale green', plant: '' },
+        { src: 'images/retouched/griffins/griffin-2.webp', alt: 'Relief tile of a seated griffin framed by vines, the letters A G K M in the corners, glazed blue-white over brown', plant: '' },
+        { src: 'images/retouched/griffins/griffin-8.webp', alt: 'The seated A G K M griffin tile, amber-brown with blue-white in the lines', plant: '' },
+        { src: 'images/retouched/griffins/griffin-9.webp', alt: 'The seated A G K M griffin tile, dark brown and grey with a black edge', plant: '' },
+        { src: 'images/retouched/griffins/griffin-10.webp', alt: 'The seated A G K M griffin tile, bright blue lines on pale oatmeal', plant: '' },
+        { src: 'images/retouched/griffins/griffin-11.webp', alt: 'The seated A G K M griffin tile, speckled cobalt blue all over', plant: '' },
+        { src: 'images/retouched/griffins/griffin-4.webp', alt: 'Square tile of a winged dragon striding with its tail curled, pale blue glaze on cream', plant: '' },
+        { src: 'images/retouched/griffins/griffin-5.webp', alt: 'Square tile of a dragon-griffin with a raised claw and a sweep of wing feathers, dark brown with orange and yellow', plant: '' },
+        { src: 'images/retouched/griffins/griffin-6.webp', alt: 'The dragon-griffin tile, brown lines on pale cream', plant: '' }
     ];
     var grid = document.getElementById('grGrid'), box = document.getElementById('grBox'),
         img = document.getElementById('grImg'), idx = -1;
@@ -997,19 +997,19 @@
 (function () {
     // Tiles > serpent disco: one entry per tile (same mold kept together); plant = optional caption
     var SERPENTDISCO = [
-        { src: 'images/serpentdisco/tile-1.webp', alt: 'Tile in crackled celadon green, a telephone pole between two church spires, the relief pooled olive', plant: '' },
-        { src: 'images/serpentdisco/tile-5.webp', alt: 'The same tile under a mottled tan and lavender crawl glaze', plant: '' },
-        { src: 'images/serpentdisco/tile-4.webp', alt: 'Tile in crystalline green glaze, a church steeple and leaning telephone pole under crossing wires', plant: '' },
-        { src: 'images/serpentdisco/tile-6.webp', alt: 'The same tile in black and rust on cream with a blue sky', plant: '' },
-        { src: 'images/serpentdisco/tile-13.webp', alt: 'The steeple and telephone pole tile, matte black with the outlines picked out in silver', plant: '' },
-        { src: 'images/serpentdisco/tile-2.webp', alt: 'Tile of a mission-style bell tower beside a telephone pole and wires, amber and dark brown with blue sky', plant: '' },
-        { src: 'images/serpentdisco/tile-3.webp', alt: 'Cream tile with a dense telephone pole and tangle of wires pooled in black', plant: '' },
-        { src: 'images/serpentdisco/tile-7.webp', alt: 'Tile of a towering lattice building with flags on its corner masts, dark brown on pink-tan with blue pennants', plant: '' },
-        { src: 'images/serpentdisco/tile-8.webp', alt: 'The flagged tower tile, brown and olive under a pale blue sky glaze', plant: '' },
-        { src: 'images/serpentdisco/tile-9.webp', alt: 'The flagged tower tile, plum-black on cream with plum clouds', plant: '' },
-        { src: 'images/serpentdisco/tile-12.webp', alt: 'The flagged tower tile in crackled green with blue-white and rust in the sky', plant: '' },
-        { src: 'images/serpentdisco/tile-10.webp', alt: 'Tile of a church steeple beside a telephone pole and wires, crystalline blue with oxblood', plant: '' },
-        { src: 'images/serpentdisco/tile-11.webp', alt: 'The steeple and telephone pole tile, plum-brown and black on cream', plant: '' }
+        { src: 'images/retouched/serpentdisco/tile-1.webp', alt: 'Tile in crackled celadon green, a telephone pole between two church spires, the relief pooled olive', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-5.webp', alt: 'The same tile under a mottled tan and lavender crawl glaze', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-4.webp', alt: 'Tile in crystalline green glaze, a church steeple and leaning telephone pole under crossing wires', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-6.webp', alt: 'The same tile in black and rust on cream with a blue sky', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-13.webp', alt: 'The steeple and telephone pole tile, matte black with the outlines picked out in silver', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-2.webp', alt: 'Tile of a mission-style bell tower beside a telephone pole and wires, amber and dark brown with blue sky', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-3.webp', alt: 'Cream tile with a dense telephone pole and tangle of wires pooled in black', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-7.webp', alt: 'Tile of a towering lattice building with flags on its corner masts, dark brown on pink-tan with blue pennants', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-8.webp', alt: 'The flagged tower tile, brown and olive under a pale blue sky glaze', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-9.webp', alt: 'The flagged tower tile, plum-black on cream with plum clouds', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-12.webp', alt: 'The flagged tower tile in crackled green with blue-white and rust in the sky', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-10.webp', alt: 'Tile of a church steeple beside a telephone pole and wires, crystalline blue with oxblood', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-11.webp', alt: 'The steeple and telephone pole tile, plum-brown and black on cream', plant: '' }
     ];
     var grid = document.getElementById('sdGrid'), box = document.getElementById('sdBox'),
         img = document.getElementById('sdImg'), idx = -1;
