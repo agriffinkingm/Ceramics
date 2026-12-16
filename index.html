@@ -393,9 +393,9 @@
 .sub-nav-2 { margin-top: -1.6rem; gap: 1.6rem; }
 .sub-nav-2 a { font-size: 0.72rem; }
 #ptGrid, #grGrid, #sdGrid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-#ptGrid .gallery-item, #grGrid .gallery-item, #sdGrid .gallery-item { aspect-ratio: 1/1; }
-#ptGrid .gallery-item, #sdGrid .gallery-item, #grGrid .gallery-item { background: transparent; box-shadow: none; }
-#ptGrid .gallery-item img, #sdGrid .gallery-item img, #grGrid .gallery-item img { object-fit: contain; }
+#ptGrid .gallery-item, #grGrid .gallery-item, #sdGrid .gallery-item, #scGrid .gallery-item { aspect-ratio: 1/1; }
+#ptGrid .gallery-item, #sdGrid .gallery-item, #grGrid .gallery-item, #scGrid .gallery-item { background: transparent; box-shadow: none; }
+#ptGrid .gallery-item img, #sdGrid .gallery-item img, #grGrid .gallery-item img, #scGrid .gallery-item img { object-fit: contain; }
 @media (max-width: 900px) { #ptGrid, #grGrid, #sdGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
 /* Tiles + slipcast: one mold per row — every row is a single mold, never two; columns = the biggest mold in that section */
 #ptGrid, #grGrid, #sdGrid, #scGrid { display: flex; flex-direction: column; gap: 1.5rem; }
@@ -851,13 +851,13 @@
         { src: 'images/retouched/pets/jump-dog-2.webp', alt: 'The jumping-up dog tile, pale celadon with olive pooling', plant: 'debbie' },
         { src: 'images/retouched/pets/front-dog-1.webp', alt: 'Relief tile of a dog facing forward with both front legs out, brown on pale blue-white', plant: 'cookie' },
         { src: 'images/retouched/pets/front-dog-2.webp', alt: 'The forward-facing dog tile, crystalline green and pale blue with amber pooling', plant: 'cookie' },
-        { src: 'images/retouched/pets/cat-lie-1.webp', alt: 'Relief tile of a cat lying stretched out with its head up, dark brown stain on cream', plant: 'pearl' },
-        { src: 'images/retouched/pets/cat-lie-2.webp', alt: 'The lying cat tile, plum on pale celadon', plant: 'pearl' },
-        { src: 'images/retouched/pets/cat-twist-1.webp', alt: 'Relief tile of a tabby cat stretched out on its side with its tail trailing, brown on pale blue-green', plant: 'pearl' },
+        { src: 'images/retouched/pets/cat-lie-1.webp', alt: 'Relief tile of a cat lying stretched out with its head up, dark brown stain on cream', plant: 'pearl', mold: 'pearl lying' },
+        { src: 'images/retouched/pets/cat-lie-2.webp', alt: 'The lying cat tile, plum on pale celadon', plant: 'pearl', mold: 'pearl lying' },
+        { src: 'images/retouched/pets/cat-twist-1.webp', alt: 'Relief tile of a tabby cat stretched out on its side with its tail trailing, brown on pale blue-green', plant: 'pearl', mold: 'pearl stretched' },
         { src: 'images/retouched/pets/curl-dog-1.webp', alt: 'Relief tile of a curled-up dog with big upright ears looking out, grey and white on speckled tan', plant: 'clara' },
-        { src: 'images/retouched/pets/rug-dog-1.webp', alt: 'Relief tile of a cat stepping off a patterned rug onto floorboards, glazed green and pale blue', plant: 'dove' },
-        { src: 'images/retouched/pets/rug-dog-2.webp', alt: 'The rug cat tile, brown stain on cream', plant: 'dove' },
-        { src: 'images/retouched/pets/dove-celadon-1.webp', alt: 'Relief tile of Dove in translucent green celadon with broad crackle and a pale blue-white edge', plant: 'dove' },
+        { src: 'images/retouched/pets/rug-dog-1.webp', alt: 'Relief tile of a cat stepping off a patterned rug onto floorboards, glazed green and pale blue', plant: 'dove', mold: 'dove on rug' },
+        { src: 'images/retouched/pets/rug-dog-2.webp', alt: 'The rug cat tile, brown stain on cream', plant: 'dove', mold: 'dove on rug' },
+        { src: 'images/retouched/pets/dove-celadon-1.webp', alt: 'Relief tile of Dove in translucent green celadon with broad crackle and a pale blue-white edge', plant: 'dove', mold: 'dove celadon' },
         { src: 'images/retouched/pets/dude-1.webp', alt: 'Relief tile of a French bulldog seen from above, dark brown on speckled lavender-white', plant: 'dude' },
         { src: 'images/retouched/pets/dude-2.webp', alt: 'The French bulldog tile, plum-black on pale celadon', plant: 'dude' },
         { src: 'images/retouched/pets/dude-3.webp', alt: 'The French bulldog tile, oatmeal and blue over dark brown with a black edge', plant: 'dude' }
@@ -866,7 +866,7 @@
         img = document.getElementById('ptImg'), idx = -1;
     document.body.appendChild(box);
     var row, run = 0, cols = 1;
-    function moldOf(x) { return x.plant; } // pets: one row per pet name
+    function moldOf(x) { return x.mold || x.plant; } // separate molds of the same pet get separate rows
     PETS.forEach(function (p, i) {
         var b = document.createElement('button');
         b.className = 'gallery-item sp-item';
@@ -1596,6 +1596,16 @@
         {
                 "src": "images/page/urchin-2.jpg",
                 "alt": "Urchin planter, coral red panels with pale blue ribs and an olive rim",
+                "form": "urchin"
+        },
+        {
+                "src": "images/retouched/slipcast/urchin-blue-1.webp",
+                "alt": "Urchin slipcast vessel with blue panels, black-brown glaze flowing from an uneven cream rim, and a blue foot",
+                "form": "urchin"
+        },
+        {
+                "src": "images/retouched/slipcast/urchin-dark-1.webp",
+                "alt": "Urchin slipcast vessel with dark brown and black glaze, cream-white flowing patches, amber ribs, and a cream foot",
                 "form": "urchin"
         },
         {
@@ -3206,3 +3216,4 @@ else init();
 </script>
 </body>
 </html>
+
