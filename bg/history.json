@@ -635,5 +635,12 @@
   "url": "https://abc7.com/story/13-dead-1700-injured-blast-serbian-explosives-factory/20156826/",
   "outlet": "abc7.com",
   "method": "crop"
+ },
+ {
+  "id": "2026-12-17",
+  "headline": "ANALYSIS | Autonomous drone race accelerates as year draws to a close",
+  "url": "https://www.timeslive.co.za/opinion/2026-12-15-analysis-autonomous-drone-race-accelerates-as-year-draws-to-a-close/",
+  "outlet": "timeslive.co.za",
+  "method": "crop-flat"
  }
 ]

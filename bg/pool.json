@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-11-1954-1",
-  "image": "pool-2026-12-11-1954-1.jpg",
-  "headline": "Five - Star Living . No Checkout Time .",
-  "url": "https://www.theyeshivaworld.com/news/promotions/2634795/five-star-living-no-checkout-time.html",
-  "outlet": "theyeshivaworld.com",
-  "t": "2026-12-12T00:54:35+00:00",
-  "vista": 8.0,
-  "hash": 566360090345470
- },
- {
-  "id": "2026-12-13",
-  "image": "pool-2026-12-13.jpg",
-  "headline": "Yemen Iran - backed Houthi rebels strike a second skyscraper in the Saudi capital",
-  "url": "https://www.texarkanagazette.com/news/2026/dec/10/yemens-iran-backed-houthi-rebels-strike-a-second/",
-  "outlet": "texarkanagazette.com",
-  "t": "2026-12-12T22:05:38+00:00",
-  "hash": 4038603099510611743
- },
- {
-  "id": "2026-12-13-b",
-  "image": "pool-2026-12-13-b.jpg",
-  "headline": "Fire destroys hanger at Branch County Memorial Airport",
-  "url": "https://wtvbam.com/2026/12/06/1008348/",
-  "outlet": "wtvbam.com",
-  "t": "2026-12-12T22:05:38+00:00",
-  "hash": 56242011817103236
- },
- {
   "id": "2026-12-13-c",
   "image": "pool-2026-12-13-c.jpg",
   "headline": "Hawaiian Electric to conduct quarterly aerial line inspections on Big Island : Big Island Now",
@@ -166,5 +138,32 @@
   "outlet": "dailynews.co.tz",
   "t": "2026-12-15T10:06:07+00:00",
   "hash": 535818679221296766
+ },
+ {
+  "id": "2026-12-17",
+  "image": "pool-2026-12-17.jpg",
+  "headline": "ANALYSIS | Autonomous drone race accelerates as year draws to a close",
+  "url": "https://www.timeslive.co.za/opinion/2026-12-15-analysis-autonomous-drone-race-accelerates-as-year-draws-to-a-close/",
+  "outlet": "timeslive.co.za",
+  "t": "2026-12-16T17:10:29+00:00",
+  "hash": 4052179994135769104
+ },
+ {
+  "id": "2026-12-17-b",
+  "image": "pool-2026-12-17-b.jpg",
+  "headline": "Emergency Water Pumping Underway to Rescue Parched Cambodian Rice Paddies",
+  "url": "https://www.akp.gov.kh/post/detail/389760",
+  "outlet": "akp.gov.kh",
+  "t": "2026-12-16T17:10:29+00:00",
+  "hash": 18446524240423289343
+ },
+ {
+  "id": "2026-12-17-c",
+  "image": "pool-2026-12-17-c.jpg",
+  "headline": "Dr . Joseph welcomes US$3 million UN emergency boost for PNG drought relief",
+  "url": "https://www.postcourier.com.pg/dr-joseph-welcomes-us3-million-un-emergency-boost-for-png-drought-relief/",
+  "outlet": "postcourier.com.pg",
+  "t": "2026-12-16T17:10:29+00:00",
+  "hash": 2235755742646566908
  }
 ]
