@@ -848,6 +848,7 @@
         { src: 'images/retouched/pets/cat-twist-1.webp', alt: 'Relief tile of a tabby cat stretched out on its side with its tail trailing, brown on pale blue-green', plant: 'pearl' },
         { src: 'images/retouched/pets/rug-dog-1.webp', alt: 'Relief tile of a cat stepping off a patterned rug onto floorboards, glazed green and pale blue', plant: 'dove' },
         { src: 'images/retouched/pets/rug-dog-2.webp', alt: 'The rug cat tile, brown stain on cream', plant: 'dove' },
+        { src: 'images/retouched/pets/dove-celadon-1.webp', alt: 'Relief tile of Dove in translucent green celadon with broad crackle and a pale blue-white edge', plant: 'dove' },
         { src: 'images/retouched/pets/dude-1.webp', alt: 'Relief tile of a French bulldog seen from above, dark brown on speckled lavender-white', plant: 'dude' },
         { src: 'images/retouched/pets/dude-2.webp', alt: 'The French bulldog tile, plum-black on pale celadon', plant: 'dude' },
         { src: 'images/retouched/pets/dude-3.webp', alt: 'The French bulldog tile, oatmeal and blue over dark brown with a black edge', plant: 'dude' }
@@ -997,19 +998,28 @@
 (function () {
     // Tiles > serpent disco: one entry per tile (same mold kept together); plant = optional caption
     var SERPENTDISCO = [
+        // Same mold: Two spires and a central telephone pole.
         { src: 'images/retouched/serpentdisco/tile-1.webp', alt: 'Tile in crackled celadon green, a telephone pole between two church spires, the relief pooled olive', plant: '' },
         { src: 'images/retouched/serpentdisco/tile-5.webp', alt: 'The same tile under a mottled tan and lavender crawl glaze', plant: '' },
+        // Same mold: Church and leaning telephone pole.
         { src: 'images/retouched/serpentdisco/tile-4.webp', alt: 'Tile in crystalline green glaze, a church steeple and leaning telephone pole under crossing wires', plant: '' },
         { src: 'images/retouched/serpentdisco/tile-6.webp', alt: 'The same tile in black and rust on cream with a blue sky', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-10.webp', alt: 'Tile of a church steeple beside a telephone pole and wires, crystalline blue with oxblood', plant: '' },
+        { src: 'images/retouched/serpentdisco/tile-11.webp', alt: 'The steeple and telephone pole tile, plum-brown and black on cream', plant: '' },
         { src: 'images/retouched/serpentdisco/tile-13.webp', alt: 'The steeple and telephone pole tile, matte black with the outlines picked out in silver', plant: '' },
+        // Same mold: Fine church spire and diagonal wires.
+        { src: 'images/retouched/serpentdisco/tile-14.webp', alt: 'Church spire crossed by diagonal utility wires, cream relief on dark olive-brown with a near-black edge', plant: '' },
+        // Same mold: Brick church tower, trees and diagonal wires.
+        { src: 'images/retouched/serpentdisco/tile-15.webp', alt: 'Plum-brown church tower behind green trees beside a telephone pole, diagonal wires across a blue-grey sky', plant: '' },
+        // Same mold: Mission bell tower.
         { src: 'images/retouched/serpentdisco/tile-2.webp', alt: 'Tile of a mission-style bell tower beside a telephone pole and wires, amber and dark brown with blue sky', plant: '' },
+        // Same mold: Dense utility pole and wires.
         { src: 'images/retouched/serpentdisco/tile-3.webp', alt: 'Cream tile with a dense telephone pole and tangle of wires pooled in black', plant: '' },
+        // Same mold: Flagged lattice tower.
         { src: 'images/retouched/serpentdisco/tile-7.webp', alt: 'Tile of a towering lattice building with flags on its corner masts, dark brown on pink-tan with blue pennants', plant: '' },
         { src: 'images/retouched/serpentdisco/tile-8.webp', alt: 'The flagged tower tile, brown and olive under a pale blue sky glaze', plant: '' },
         { src: 'images/retouched/serpentdisco/tile-9.webp', alt: 'The flagged tower tile, plum-black on cream with plum clouds', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-12.webp', alt: 'The flagged tower tile in crackled green with blue-white and rust in the sky', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-10.webp', alt: 'Tile of a church steeple beside a telephone pole and wires, crystalline blue with oxblood', plant: '' },
-        { src: 'images/retouched/serpentdisco/tile-11.webp', alt: 'The steeple and telephone pole tile, plum-brown and black on cream', plant: '' }
+        { src: 'images/retouched/serpentdisco/tile-12.webp', alt: 'The flagged tower tile in crackled green with blue-white and rust in the sky', plant: '' }
     ];
     var grid = document.getElementById('sdGrid'), box = document.getElementById('sdBox'),
         img = document.getElementById('sdImg'), idx = -1;
