@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-13-c",
-  "image": "pool-2026-12-13-c.jpg",
-  "headline": "Hawaiian Electric to conduct quarterly aerial line inspections on Big Island : Big Island Now",
-  "url": "https://bigislandnow.com/2026/12/07/hawaiian-electric-to-conduct-quarterly-aerial-line-inspections-on-big-island/",
-  "outlet": "bigislandnow.com",
-  "t": "2026-12-12T22:05:38+00:00",
-  "hash": 7275838960247406399
- },
- {
   "id": "2026-12-12-1741-0",
   "image": "pool-2026-12-12-1741-0.jpg",
   "headline": "Developing El Ni\u00f1o season could mean saturated hillsides and more landslides",
@@ -165,5 +156,15 @@
   "outlet": "postcourier.com.pg",
   "t": "2026-12-16T17:10:29+00:00",
   "hash": 2235755742646566908
+ },
+ {
+  "id": "2026-12-16-1236-0",
+  "image": "pool-2026-12-16-1236-0.jpg",
+  "headline": "Volusia County faces flood watch and severe storms through Tuesday morning",
+  "url": "https://cedarnews.net/newstasks/1278390/volusia-county-faces-flood-watch-severe-storms/",
+  "outlet": "cedarnews.net",
+  "t": "2026-12-16T17:36:40+00:00",
+  "vista": 9.0,
+  "hash": 135232749567
  }
 ]
