@@ -830,8 +830,8 @@
     // Tiles > pets: one entry per tile; plant = the pet's name
     // tiles from the same mold sit together; photos are cut out of their backdrop (images/pets/*.webp, transparent)
     var PETS = [
-        { src: 'images/retouched/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', plant: 'tig', mold: 'tig' },
-        { src: 'images/retouched/pets/tig-2.webp', alt: 'Relief tile of Tig the boxer lying down, plum-brown on pale celadon', plant: 'tig', mold: 'tig' },
+        { src: 'images/retouched/tile-tig-cut.webp', alt: 'Square relief tile of Tig, a brindle boxer lying down, glazed brown and white on cream with plum washes', plant: 'tig' },
+        { src: 'images/retouched/pets/tig-2.webp', alt: 'Relief tile of Tig the boxer lying down, plum-brown on pale celadon', plant: 'tig' },
         { src: 'images/retouched/pets/puppy-run-1.webp', alt: 'Relief tile of a spotted puppy sprawled with its tail up, rust and olive on cream', plant: 'wiley' },
         { src: 'images/retouched/pets/puppy-run-2.webp', alt: 'The sprawled spotted puppy tile, dark outline with plum washes on pale celadon', plant: 'wiley' },
         { src: 'images/retouched/pets/puppy-run-3.webp', alt: 'The sprawled spotted puppy tile, plum-black on pale celadon', plant: 'wiley' },
@@ -853,8 +853,8 @@
         { src: 'images/retouched/pets/front-dog-2.webp', alt: 'The forward-facing dog tile, crystalline green and pale blue with amber pooling', plant: 'cookie' },
         { src: 'images/retouched/pets/cat-lie-1.webp', alt: 'Relief tile of a cat lying stretched out with its head up, dark brown stain on cream', plant: 'pearl' },
         { src: 'images/retouched/pets/cat-lie-2.webp', alt: 'The lying cat tile, plum on pale celadon', plant: 'pearl' },
-        { src: 'images/retouched/pets/curl-dog-1.webp', alt: 'Relief tile of a curled-up dog with big upright ears looking out, grey and white on speckled tan', plant: 'clara' },
         { src: 'images/retouched/pets/cat-twist-1.webp', alt: 'Relief tile of a tabby cat stretched out on its side with its tail trailing, brown on pale blue-green', plant: 'pearl' },
+        { src: 'images/retouched/pets/curl-dog-1.webp', alt: 'Relief tile of a curled-up dog with big upright ears looking out, grey and white on speckled tan', plant: 'clara' },
         { src: 'images/retouched/pets/rug-dog-1.webp', alt: 'Relief tile of a cat stepping off a patterned rug onto floorboards, glazed green and pale blue', plant: 'dove' },
         { src: 'images/retouched/pets/rug-dog-2.webp', alt: 'The rug cat tile, brown stain on cream', plant: 'dove' },
         { src: 'images/retouched/pets/dove-celadon-1.webp', alt: 'Relief tile of Dove in translucent green celadon with broad crackle and a pale blue-white edge', plant: 'dove' },
@@ -866,7 +866,7 @@
         img = document.getElementById('ptImg'), idx = -1;
     document.body.appendChild(box);
     var row, run = 0, cols = 1;
-    function moldOf(x) { return x.mold || x.src.replace(/^.*\//, '').replace(/-\d+\.\w+$/, ''); }
+    function moldOf(x) { return x.plant; } // pets: one row per pet name
     PETS.forEach(function (p, i) {
         var b = document.createElement('button');
         b.className = 'gallery-item sp-item';
