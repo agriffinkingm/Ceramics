@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-12-12-1741-0",
-  "image": "pool-2026-12-12-1741-0.jpg",
-  "headline": "Developing El Ni\u00f1o season could mean saturated hillsides and more landslides",
-  "url": "https://www.whittierdailynews.com/2026/12/08/developing-el-nino-season-could-mean-saturated-hillsides-and-more-landslides/",
-  "outlet": "whittierdailynews.com",
-  "t": "2026-12-12T22:41:25+00:00",
-  "vista": 8.0,
-  "hash": 4177150244674040599
- },
- {
   "id": "2026-12-14",
   "image": "pool-2026-12-14.jpg",
   "headline": "State weather authorities report an uneventful 2026 Atlantic hurricane season with only 10 storms",
@@ -166,5 +156,15 @@
   "t": "2026-12-16T17:36:40+00:00",
   "vista": 9.0,
   "hash": 135232749567
+ },
+ {
+  "id": "2026-12-16-1907-0",
+  "image": "pool-2026-12-16-1907-0.jpg",
+  "headline": "A wildfire on California Santa Rosa Island burned 18 , 379 acres across roughly a third of the island , the largest blaze ever recorded anywhere in the Channel Islands",
+  "url": "https://www.ecoportal.net/en/california-s-santa-wildfire-rosa-island/49767/",
+  "outlet": "ecoportal.net",
+  "t": "2026-12-17T00:07:05+00:00",
+  "vista": 7.0,
+  "hash": 1082842515021694727
  }
 ]
