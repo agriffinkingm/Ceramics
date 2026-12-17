@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-14-b",
-  "image": "pool-2026-12-14-b.jpg",
-  "headline": "Huge blasts level Serbian explosives factory , killing at least 11 and injuring more than 1 , 770",
-  "url": "https://www.mankatofreepress.com/news/state_national_news/huge-blasts-level-serbian-explosives-factory-killing-at-least-11-and-injuring-more-than-1/article_5f369153-29d2-5b21-bb5e-ab6c32c26be8.html",
-  "outlet": "mankatofreepress.com",
-  "t": "2026-12-13T13:20:54+00:00",
-  "hash": 9331882412257279867
- },
- {
-  "id": "2026-12-14-c",
-  "image": "pool-2026-12-14-c.jpg",
-  "headline": "Drones show promise for seeding forages on marginal land",
-  "url": "https://www.gx94radio.com/2026/12/11/drones-show-promise-for-seeding-forages-on-marginal-land/",
-  "outlet": "gx94radio.com",
-  "t": "2026-12-13T13:20:54+00:00",
-  "hash": 2025524745146889728
- },
- {
-  "id": "2026-12-13-1809-0",
-  "image": "pool-2026-12-13-1809-0.jpg",
-  "headline": "Could a bamboo - based railway track be the answer in China quake zones ?",
-  "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/07/could-a-bamboo-based-railway-track-be-the-answer-in-chinas-quake-zones",
-  "outlet": "thestar.com.my",
-  "t": "2026-12-13T23:09:58+00:00",
-  "vista": 8.0,
-  "hash": 3521903114212871999
- },
- {
   "id": "2026-12-14-0253-0",
   "image": "pool-2026-12-14-0253-0.jpg",
   "headline": "7324 Alealea Rd , Hanalei , HI 96714 | MLS # 717542",
@@ -167,5 +139,32 @@
   "t": "2026-12-17T05:49:54+00:00",
   "vista": 8.0,
   "hash": 16590766350087810945
+ },
+ {
+  "id": "2026-12-18",
+  "image": "pool-2026-12-18.jpg",
+  "headline": "Celebrity Alaska cruise blends wilderness and fine dining",
+  "url": "https://www.floridaweekly.com/fort-myers/opinion/celebrity-edge-cruise-delivers-an-alaska-adventure/article_58c9e8aa-6be9-473a-8418-bdb19a6d7522.html",
+  "outlet": "floridaweekly.com",
+  "t": "2026-12-17T12:58:14+00:00",
+  "hash": 3463268356096720895
+ },
+ {
+  "id": "2026-12-18-b",
+  "image": "pool-2026-12-18-b.jpg",
+  "headline": "The changing fate of Colorado Crystal Reservoir",
+  "url": "https://www.hcn.org/articles/the-changing-fate-of-colorados-crystal-reservoir/",
+  "outlet": "hcn.org",
+  "t": "2026-12-17T12:58:14+00:00",
+  "hash": 17886671645700003903
+ },
+ {
+  "id": "2026-12-18-c",
+  "image": "pool-2026-12-18-c.jpg",
+  "headline": "PNG Government officially launches 2026 \u2013 2027 Joint Drought Response Plan",
+  "url": "https://www.postcourier.com.pg/png-government-officially-launches-2026-2027-joint-drought-response-plan/",
+  "outlet": "postcourier.com.pg",
+  "t": "2026-12-17T12:58:14+00:00",
+  "hash": 2238007539910115326
  }
 ]

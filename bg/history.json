@@ -642,5 +642,12 @@
   "url": "https://www.timeslive.co.za/opinion/2026-12-15-analysis-autonomous-drone-race-accelerates-as-year-draws-to-a-close/",
   "outlet": "timeslive.co.za",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-18",
+  "headline": "Celebrity Alaska cruise blends wilderness and fine dining",
+  "url": "https://www.floridaweekly.com/fort-myers/opinion/celebrity-edge-cruise-delivers-an-alaska-adventure/article_58c9e8aa-6be9-473a-8418-bdb19a6d7522.html",
+  "outlet": "floridaweekly.com",
+  "method": "crop-flat"
  }
 ]
