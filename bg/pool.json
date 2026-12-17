@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-14",
-  "image": "pool-2026-12-14.jpg",
-  "headline": "State weather authorities report an uneventful 2026 Atlantic hurricane season with only 10 storms",
-  "url": "https://riviera-maya-news.com/state-weather-authorities-report-an-uneventful-2026-atlantic-hurricane-season-with-only-10-storms/2026.html",
-  "outlet": "riviera-maya-news.com",
-  "t": "2026-12-13T13:20:54+00:00",
-  "hash": 902058587382548229
- },
- {
   "id": "2026-12-14-b",
   "image": "pool-2026-12-14-b.jpg",
   "headline": "Huge blasts level Serbian explosives factory , killing at least 11 and injuring more than 1 , 770",
@@ -166,5 +157,15 @@
   "t": "2026-12-17T00:07:05+00:00",
   "vista": 7.0,
   "hash": 1082842515021694727
+ },
+ {
+  "id": "2026-12-17-0049-0",
+  "image": "pool-2026-12-17-0049-0.jpg",
+  "headline": "Next Gen , from flop to record is a moment : Reggio Calabria is always a surprise",
+  "url": "https://www.odnako.org/next-gen-from-flop-to-record-is-a-moment-reggio-calabria-is-always-a-surprise/",
+  "outlet": "odnako.org",
+  "t": "2026-12-17T05:49:54+00:00",
+  "vista": 8.0,
+  "hash": 16590766350087810945
  }
 ]
