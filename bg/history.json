@@ -649,5 +649,12 @@
   "url": "https://www.floridaweekly.com/fort-myers/opinion/celebrity-edge-cruise-delivers-an-alaska-adventure/article_58c9e8aa-6be9-473a-8418-bdb19a6d7522.html",
   "outlet": "floridaweekly.com",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-19",
+  "headline": "Not AeroVironment . Not Kratos . This Drone Stock Has an $835 Million Backlog and Is Down 75 % From Its High .",
+  "url": "https://www.fool.com/investing/2026/12/17/aerovironment-kratos-drone-stock-ondas-usd835-million-backlog-down-75-from-high/",
+  "outlet": "fool.com",
+  "method": "outpaint"
  }
 ]

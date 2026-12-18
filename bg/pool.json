@@ -1,34 +1,5 @@
 [
  {
-  "id": "2026-12-14-0253-0",
-  "image": "pool-2026-12-14-0253-0.jpg",
-  "headline": "7324 Alealea Rd , Hanalei , HI 96714 | MLS # 717542",
-  "url": "https://www.hawaiilife.com/listings/7324-alealea-rd-hanalei-hi-96714-3",
-  "outlet": "hawaiilife.com",
-  "t": "2026-12-14T07:53:24+00:00",
-  "vista": 9.0,
-  "hash": 5823428031135408385
- },
- {
-  "id": "2026-12-14-0253-1",
-  "image": "pool-2026-12-14-0253-1.jpg",
-  "headline": "Study finds soot , dust accelerating global cryosphere melt",
-  "url": "https://tribune.com.pk/story/2645375/study-finds-soot-dust-accelerating-global-cryosphere-melt",
-  "outlet": "tribune.com.pk",
-  "t": "2026-12-14T07:53:24+00:00",
-  "vista": 8.0,
-  "hash": 160010762992475390
- },
- {
-  "id": "2026-12-15",
-  "image": "pool-2026-12-15.jpg",
-  "headline": "12 - Foot Python Crashes Through Glass Enclosure , Scaring Caretaker on Video",
-  "url": "https://www.tmz.com/2026/12/14/python-breaks-glass-enclosure-scaring-caretaker/",
-  "outlet": "tmz.com",
-  "t": "2026-12-15T02:30:40+00:00",
-  "hash": 685543335661439
- },
- {
   "id": "2026-12-15-b",
   "image": "pool-2026-12-15-b.jpg",
   "headline": "Cosmic ray neutron sensors sound like sci - fi . Theyre real and a boon to humans",
@@ -166,5 +137,32 @@
   "outlet": "postcourier.com.pg",
   "t": "2026-12-17T12:58:14+00:00",
   "hash": 2238007539910115326
+ },
+ {
+  "id": "2026-12-19",
+  "image": "pool-2026-12-19.jpg",
+  "headline": "Not AeroVironment . Not Kratos . This Drone Stock Has an $835 Million Backlog and Is Down 75 % From Its High .",
+  "url": "https://www.fool.com/investing/2026/12/17/aerovironment-kratos-drone-stock-ondas-usd835-million-backlog-down-75-from-high/",
+  "outlet": "fool.com",
+  "t": "2026-12-18T12:38:06+00:00",
+  "hash": 5747052179212507583
+ },
+ {
+  "id": "2026-12-19-b",
+  "image": "pool-2026-12-19-b.jpg",
+  "headline": "Ukraine game changer : Rapid decision - making , breaking records on the battlefied",
+  "url": "http://www.jpost.com/defense-and-tech/article-918485",
+  "outlet": "jpost.com",
+  "t": "2026-12-18T12:38:06+00:00",
+  "hash": 259837099903
+ },
+ {
+  "id": "2026-12-19-c",
+  "image": "pool-2026-12-19-c.jpg",
+  "headline": "Kerala HC seeks report on steps preventing electrocution , enforcement of safety standards from KSEB",
+  "url": "https://www.thehindu.com/news/national/kerala/kerala-hc-seeks-report-on-steps-preventing-electrocution-enforcement-of-safety-standards-from-kseb/article71824532.ece",
+  "outlet": "thehindu.com",
+  "t": "2026-12-18T12:38:06+00:00",
+  "hash": 144115204853065711
  }
 ]
