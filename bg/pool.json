@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-15-b",
-  "image": "pool-2026-12-15-b.jpg",
-  "headline": "Cosmic ray neutron sensors sound like sci - fi . Theyre real and a boon to humans",
-  "url": "https://www.krvs.org/npr-news/2026-12-14/cosmic-ray-neutron-sensors-sound-like-sci-fi-theyre-real-and-a-boon-to-humans",
-  "outlet": "krvs.org",
-  "t": "2026-12-15T02:30:40+00:00",
-  "hash": 17361926184039932144
- },
- {
-  "id": "2026-12-15-c",
-  "image": "pool-2026-12-15-c.jpg",
-  "headline": "Mayor Kate Marshall vision for Reno",
-  "url": "https://www.kunr.org/local-stories/2026-12-14/mayor-kate-marshalls-vision-for-reno",
-  "outlet": "kunr.org",
-  "t": "2026-12-15T02:30:40+00:00",
-  "hash": 2107057361754639299
- },
- {
-  "id": "2026-12-14-2308-0",
-  "image": "pool-2026-12-14-2308-0.jpg",
-  "headline": "Egypt Plans US$50 Million Battery Factory",
-  "url": "https://www.riotimesonline.com/egypt-sokhna-battery-factory-50-million/",
-  "outlet": "riotimesonline.com",
-  "t": "2026-12-15T04:08:30+00:00",
-  "vista": 9.0,
-  "hash": 140944586309631
- },
- {
   "id": "2026-12-16",
   "image": "pool-2026-12-16.jpg",
   "headline": "13 dead , over 1 , 700 injured in blast at Serbian explosives factory",
@@ -164,5 +136,35 @@
   "outlet": "thehindu.com",
   "t": "2026-12-18T12:38:06+00:00",
   "hash": 144115204853065711
+ },
+ {
+  "id": "2026-12-18-0926-0",
+  "image": "pool-2026-12-18-0926-0.jpg",
+  "headline": "Where to Go in Israel : From Safed to the Negev",
+  "url": "https://www.afar.com/magazine/where-to-go-in-israel-from-safed-to-the-negev",
+  "outlet": "afar.com",
+  "t": "2026-12-18T14:26:19+00:00",
+  "vista": 8.0,
+  "hash": 9150399658370297918
+ },
+ {
+  "id": "2026-12-18-0926-1",
+  "image": "pool-2026-12-18-0926-1.jpg",
+  "headline": "Oceans did not lose in Antalya , as many might think - Academia",
+  "url": "http://www.thejakartapost.com/opinion/2026/12/16/oceans-did-not-lose-in-antalya-as-many-might-think",
+  "outlet": "thejakartapost.com",
+  "t": "2026-12-18T14:26:19+00:00",
+  "vista": 8.0,
+  "hash": 4627873666573770655
+ },
+ {
+  "id": "2026-12-18-0926-2",
+  "image": "pool-2026-12-18-0926-2.jpg",
+  "headline": "AN ICONIC DUNE SANDWORM COMES TO LIFE IN ABU DHABI LIWA DESERT , HOME OF ARRAKIS",
+  "url": "https://www.prnewswire.com/news-releases/an-iconic-dune-sandworm-comes-to-life-in-abu-dhabis-liwa-desert-home-of-arrakis-302967404.html",
+  "outlet": "prnewswire.com",
+  "t": "2026-12-18T14:26:19+00:00",
+  "vista": 8.0,
+  "hash": 9350530013352921985
  }
 ]
