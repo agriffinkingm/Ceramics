@@ -760,35 +760,47 @@
 (function () {
     var ACCUMULATORS = [
         { src: 'images/accumulators/slender-column.webp', alt: 'Tall, slender accumulator with dark hanging chains and ribbons above a sprawling textured base' },
-        { src: 'images/accumulators/pink-tower-1.webp', alt: 'Irregular accumulator tower draped in pink curls and fine silver and transparent strands on a broad square base' },
-        { src: 'images/accumulators/pink-tower-2.webp', alt: 'Another view of the pink ribbon tower, with dangling curls, translucent threads and scattered reflective fragments' },
+        { src: 'images/accumulators/pink-tower-1.webp', alt: 'Irregular accumulator tower draped in pink curls and fine silver and transparent strands on a broad square base', openAt: 1,
+          photos: [
+              { src: 'images/accumulators/pink-tower-1.webp', alt: 'Irregular accumulator tower draped in pink curls and fine silver and transparent strands on a broad square base' },
+              { src: 'images/accumulators/pink-tower-2.webp', alt: 'Another view of the pink ribbon tower, with dangling curls, translucent threads and scattered reflective fragments' }
+          ] },
         { src: 'images/accumulators/silver-and-mint.webp', alt: 'Rounded accumulator with reflective silver ovals, mint green mesh, dark bark and pale honeycomb cells on a textured plinth' },
         { src: 'images/accumulators/floral-tripod.webp', alt: 'Tripod accumulator vessel with yellow flowers, green herbs, a pine cone and reflective and translucent fragments' },
         { src: 'images/accumulators/antler-tripod.webp', alt: 'Tripod accumulator with branching white antler forms, ivy leaves, a lime green stem and brown needles around one foot' },
         { src: 'images/accumulators/assemblage-column.webp', alt: 'Dense mixed-material accumulator column with projecting objects, pink ribbons and pale granular surfaces on a rough gray cinderblock' },
         { src: 'images/accumulators/pink-and-green-vessel.webp', alt: 'Pink and green accumulator vessel with crinkled ribbons, mossy surfaces, lilac fragments and a translucent white strip across the front' },
         { src: 'images/accumulators/iridescent-vessel.webp', alt: 'Rounded accumulator vessel covered in iridescent ribbon strips and turquoise fragments, holding upright stems with small oval green leaves' },
-        { src: 'images/accumulators/amber-column.webp', alt: 'Slender amber and brown accumulator with pink crimped ribbons, silver glints, fine white fibers and uneven projecting feet' }
+        { src: 'images/accumulators/amber-column.webp', alt: 'Slender amber and brown accumulator with pink crimped ribbons, silver glints, fine white fibers and uneven projecting feet' },
+        { src: 'images/accumulators/ribbon-spire.webp', alt: 'Tall accumulator with pink open mesh, silver tinsel and long translucent iridescent streamers extending diagonally upward' },
+        { src: 'images/accumulators/white-and-wire-column.webp', alt: 'Dark accumulator column covered in white and pale blush accretions and fibrous tangles, wrapped with gray wire on a black circular base' },
+        { src: 'images/accumulators/paired-accumulators.webp', alt: 'Two accumulators together: a slender colorful translucent tower with white mesh and gold tinsel at left, and a shorter dark crusted sculpture with lime green projections at right', width: 1422, height: 1106 }
     ];
     var grid = document.getElementById('accGrid'), box = document.getElementById('accBox'),
-        img = document.getElementById('accImg'), idx = -1, opener = null;
+        img = document.getElementById('accImg'), idx = -1, opener = null, photos = [];
     document.body.appendChild(box);
-    ACCUMULATORS.forEach(function (p, i) {
+    ACCUMULATORS.forEach(function (p) {
+        var start = photos.length;
+        (p.photos || [p]).forEach(function (photo) { photos.push(photo); });
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'gallery-item sp-item';
-        b.setAttribute('aria-label', 'View accumulator: ' + p.alt);
+        b.setAttribute('aria-label', 'View accumulator: ' + p.alt + (p.photos ? ' (two views)' : ''));
         var thumbnail = document.createElement('img');
         thumbnail.src = p.src;
         thumbnail.alt = p.alt;
         thumbnail.loading = 'lazy';
         thumbnail.decoding = 'async';
-        thumbnail.width = 1088;
-        thumbnail.height = 1445;
+        thumbnail.width = p.width || 1088;
+        thumbnail.height = p.height || 1445;
+        if (p.width && p.height) {
+            b.style.aspectRatio = p.width + ' / ' + p.height;
+            b.style.alignSelf = 'start';
+        }
         b.appendChild(thumbnail);
         b.addEventListener('click', function () {
             opener = b;
-            show(i);
+            show(start + (p.openAt || 0));
             box.classList.add('on');
             document.body.style.overflow = 'hidden';
             document.getElementById('accClose').focus();
@@ -796,10 +808,10 @@
         grid.appendChild(b);
     });
     function show(i) {
-        idx = (i + ACCUMULATORS.length) % ACCUMULATORS.length;
-        img.src = ACCUMULATORS[idx].src;
-        img.alt = ACCUMULATORS[idx].alt;
-        document.getElementById('accN').textContent = (idx + 1) + ' / ' + ACCUMULATORS.length;
+        idx = (i + photos.length) % photos.length;
+        img.src = photos[idx].src;
+        img.alt = photos[idx].alt;
+        document.getElementById('accN').textContent = (idx + 1) + ' / ' + photos.length;
     }
     function close() {
         box.classList.remove('on');
