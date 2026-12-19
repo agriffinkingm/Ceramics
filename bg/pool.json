@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-17",
-  "image": "pool-2026-12-17.jpg",
-  "headline": "ANALYSIS | Autonomous drone race accelerates as year draws to a close",
-  "url": "https://www.timeslive.co.za/opinion/2026-12-15-analysis-autonomous-drone-race-accelerates-as-year-draws-to-a-close/",
-  "outlet": "timeslive.co.za",
-  "t": "2026-12-16T17:10:29+00:00",
-  "hash": 4052179994135769104
- },
- {
   "id": "2026-12-17-b",
   "image": "pool-2026-12-17-b.jpg",
   "headline": "Emergency Water Pumping Underway to Rescue Parched Cambodian Rice Paddies",
@@ -166,5 +157,15 @@
   "outlet": "postcourier.com.pg",
   "t": "2026-12-19T11:58:04+00:00",
   "hash": 4548510831775083876
+ },
+ {
+  "id": "2026-12-19-1203-0",
+  "image": "pool-2026-12-19-1203-0.jpg",
+  "headline": "US officials warn tourists popular island hot spot Barbados carries new safety warning",
+  "url": "https://nypost.com/2026/12/14/world-news/us-officials-warn-tourists-popular-island-hot-spot-barbados-carries-new-safety-warning/",
+  "outlet": "nypost.com",
+  "t": "2026-12-19T17:03:36+00:00",
+  "vista": 8.0,
+  "hash": 18229511366559926016
  }
 ]
