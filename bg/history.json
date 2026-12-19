@@ -656,5 +656,12 @@
   "url": "https://www.fool.com/investing/2026/12/17/aerovironment-kratos-drone-stock-ondas-usd835-million-backlog-down-75-from-high/",
   "outlet": "fool.com",
   "method": "outpaint"
+ },
+ {
+  "id": "2026-12-20",
+  "headline": "Texans injury updates : Kayshon Boutte back , Blake Fisher to IR , Christian Barmore out",
+  "url": "https://torotimes.com/texans-injury-updates-kayshon-boutte-back-blake-fisher-to-ir-christian-barmore-out",
+  "outlet": "torotimes.com",
+  "method": "crop"
  }
 ]

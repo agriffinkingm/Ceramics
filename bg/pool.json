@@ -1,32 +1,5 @@
 [
  {
-  "id": "2026-12-16",
-  "image": "pool-2026-12-16.jpg",
-  "headline": "13 dead , over 1 , 700 injured in blast at Serbian explosives factory",
-  "url": "https://abc7.com/story/13-dead-1700-injured-blast-serbian-explosives-factory/20156826/",
-  "outlet": "abc7.com",
-  "t": "2026-12-15T10:06:07+00:00",
-  "hash": 552992833535
- },
- {
-  "id": "2026-12-16-b",
-  "image": "pool-2026-12-16-b.jpg",
-  "headline": "US officials warn tourists popular island hot spot Barbados carries new safety warning",
-  "url": "https://nypost.com/2026/12/14/world-news/us-officials-warn-tourists-popular-island-hot-spot-barbados-carries-new-safety-warning/",
-  "outlet": "nypost.com",
-  "t": "2026-12-15T10:06:07+00:00",
-  "hash": 18229511366559926016
- },
- {
-  "id": "2026-12-16-c",
-  "image": "pool-2026-12-16-c.jpg",
-  "headline": "WHO donates 7 vehicles worth 876m /- to Tanzania to bolster preparedness for disease outbreaks",
-  "url": "https://dailynews.co.tz/who-donates-7-vehicles-worth-876m-to-tanzania-to-bolster-preparedness-for-disease-outbreaks/",
-  "outlet": "dailynews.co.tz",
-  "t": "2026-12-15T10:06:07+00:00",
-  "hash": 535818679221296766
- },
- {
   "id": "2026-12-17",
   "image": "pool-2026-12-17.jpg",
   "headline": "ANALYSIS | Autonomous drone race accelerates as year draws to a close",
@@ -166,5 +139,32 @@
   "t": "2026-12-18T14:26:19+00:00",
   "vista": 8.0,
   "hash": 9350530013352921985
+ },
+ {
+  "id": "2026-12-20",
+  "image": "pool-2026-12-20.jpg",
+  "headline": "Texans injury updates : Kayshon Boutte back , Blake Fisher to IR , Christian Barmore out",
+  "url": "https://torotimes.com/texans-injury-updates-kayshon-boutte-back-blake-fisher-to-ir-christian-barmore-out",
+  "outlet": "torotimes.com",
+  "t": "2026-12-19T11:58:04+00:00",
+  "hash": 3494495100664283391
+ },
+ {
+  "id": "2026-12-20-b",
+  "image": "pool-2026-12-20-b.jpg",
+  "headline": "Where to welcome 2027 with New Year Eve events around the country",
+  "url": "https://www.citizen.co.za/lifestyle/entertainment/where-to-welcome-2027-with-new-years-eve-events-around-the-country/",
+  "outlet": "citizen.co.za",
+  "t": "2026-12-19T11:58:04+00:00",
+  "hash": 5692833396032101120
+ },
+ {
+  "id": "2026-12-20-c",
+  "image": "pool-2026-12-20-c.jpg",
+  "headline": "Pacific MCS practitioners strengthen data analysis and maritime surveillance capabilities",
+  "url": "https://www.postcourier.com.pg/pacific-mcs-practitioners-strengthen-data-analysis-and-maritime-surveillance-capabilities/",
+  "outlet": "postcourier.com.pg",
+  "t": "2026-12-19T11:58:04+00:00",
+  "hash": 4548510831775083876
  }
 ]
