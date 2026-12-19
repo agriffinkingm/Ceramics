@@ -449,6 +449,13 @@
 /* Planted: rows of 4 */
 #plGrid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 @media (max-width: 900px) { #plGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+/* Accumulators: show the complete photographs at their natural proportions. */
+#accGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+#accGrid .gallery-item { aspect-ratio: 1088 / 1445; background: transparent; }
+#accGrid .gallery-item img { object-fit: contain; display: block; }
+#accGrid .gallery-item:hover img { transform: none; }
+@media (max-width: 900px) { #accGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+@media (max-width: 540px) { #accGrid { grid-template-columns: 1fr; } }
 /* Animated */
 .an-item { aspect-ratio: 1/1; }
 .an-item video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
@@ -508,6 +515,7 @@
             <a class="logo" href="index.html" aria-label="alexander griffin king miller">a griffin king m</a>
             <ul class="nav-links">
     <li><a href="#ceramics" class="nav-link">geramics</a></li>
+    <li><a href="#accumulators" class="nav-link">accumulators</a></li>
     <li><a href="graff.html">GRAFF</a></li>
     <li><a href="sgriffle.html">sgriffle</a></li>
     <li><a href="ghess.html">ghess</a></li>
@@ -593,6 +601,7 @@
         { video: 'videos/serpent-disco-tower.mp4', poster: 'images/serpent-disco-tower.jpg', title: 'serpent disco', href: '#serpent-disco', fit: true },
         { src: 'images/page/hoya-burtoniae.jpg', alt: 'Hoya burtoniae trailing from a small thrown pot glazed olive green over pale grey, bare foot', title: 'planted', href: '#planted' },
         { src: 'images/page/boxthing-6.jpg', alt: 'Slipcast form, ochre-olive shoulder breaking blue over a speckled grey base with iron drips', title: 'slipcast', href: '#slipcast' }, /* whole: show the entire pot on its own backdrop colour, no crop */
+        { src: 'images/accumulators/slender-column.webp', alt: 'Tall, slender accumulator with dark hanging chains and ribbons above a sprawling textured base', title: 'Accumulators', href: '#accumulators', whole: 'transparent' },
         { src: 'images/page/oxalis.jpg', alt: 'Hand holding a purple oxalis in a dark glazed bowl', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
         { graff: true, title: 'compendium', href: 'compendium.html' },
         { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' },
@@ -717,6 +726,97 @@
         if (idx < 0) return;
         if (e.key === 'ArrowRight') show(idx + 1);
         else if (e.key === 'ArrowLeft') show(idx - 1);
+        else if (e.key === 'Escape') close();
+    });
+    var sx = null, sy = 0;
+    box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (sx === null || idx < 0) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+        sx = null;
+    });
+})();
+</script>
+
+        <!-- Accumulators Section -->
+        <section id="accumulators-section" aria-labelledby="accHeading">
+            <div class="section-header">
+                <h1 id="accHeading">Accumulators</h1>
+            </div>
+            <div class="gallery-grid" id="accGrid"></div>
+            <div class="sp-box" id="accBox" role="dialog" aria-modal="true" aria-label="Accumulators photo viewer">
+                <div class="sp-stage" id="accStage">
+                    <img id="accImg" alt="" draggable="false">
+                    <button type="button" class="sp-btn sp-prev" id="accPrev" aria-label="Previous photo">&lsaquo;</button>
+                    <button type="button" class="sp-btn sp-next" id="accNext" aria-label="Next photo">&rsaquo;</button>
+                    <button type="button" class="sp-btn sp-close" id="accClose" aria-label="Close">&times;</button>
+                </div>
+                <div class="sp-cap">
+                    <div class="sp-t">Accumulators</div>
+                    <div class="sp-n" id="accN"></div>
+                </div>
+            </div>
+        </section>
+<script>
+(function () {
+    var ACCUMULATORS = [
+        { src: 'images/accumulators/slender-column.webp', alt: 'Tall, slender accumulator with dark hanging chains and ribbons above a sprawling textured base' },
+        { src: 'images/accumulators/pink-tower-1.webp', alt: 'Irregular accumulator tower draped in pink curls and fine silver and transparent strands on a broad square base' },
+        { src: 'images/accumulators/pink-tower-2.webp', alt: 'Another view of the pink ribbon tower, with dangling curls, translucent threads and scattered reflective fragments' },
+        { src: 'images/accumulators/silver-and-mint.webp', alt: 'Rounded accumulator with reflective silver ovals, mint green mesh, dark bark and pale honeycomb cells on a textured plinth' },
+        { src: 'images/accumulators/floral-tripod.webp', alt: 'Tripod accumulator vessel with yellow flowers, green herbs, a pine cone and reflective and translucent fragments' },
+        { src: 'images/accumulators/antler-tripod.webp', alt: 'Tripod accumulator with branching white antler forms, ivy leaves, a lime green stem and brown needles around one foot' },
+        { src: 'images/accumulators/assemblage-column.webp', alt: 'Dense mixed-material accumulator column with projecting objects, pink ribbons and pale granular surfaces on a rough gray cinderblock' },
+        { src: 'images/accumulators/pink-and-green-vessel.webp', alt: 'Pink and green accumulator vessel with crinkled ribbons, mossy surfaces, lilac fragments and a translucent white strip across the front' },
+        { src: 'images/accumulators/iridescent-vessel.webp', alt: 'Rounded accumulator vessel covered in iridescent ribbon strips and turquoise fragments, holding upright stems with small oval green leaves' }
+    ];
+    var grid = document.getElementById('accGrid'), box = document.getElementById('accBox'),
+        img = document.getElementById('accImg'), idx = -1, opener = null;
+    document.body.appendChild(box);
+    ACCUMULATORS.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gallery-item sp-item';
+        b.setAttribute('aria-label', 'View accumulator: ' + p.alt);
+        var thumbnail = document.createElement('img');
+        thumbnail.src = p.src;
+        thumbnail.alt = p.alt;
+        thumbnail.loading = 'lazy';
+        thumbnail.decoding = 'async';
+        thumbnail.width = 1088;
+        thumbnail.height = 1445;
+        b.appendChild(thumbnail);
+        b.addEventListener('click', function () {
+            opener = b;
+            show(i);
+            box.classList.add('on');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('accClose').focus();
+        });
+        grid.appendChild(b);
+    });
+    function show(i) {
+        idx = (i + ACCUMULATORS.length) % ACCUMULATORS.length;
+        img.src = ACCUMULATORS[idx].src;
+        img.alt = ACCUMULATORS[idx].alt;
+        document.getElementById('accN').textContent = (idx + 1) + ' / ' + ACCUMULATORS.length;
+    }
+    function close() {
+        box.classList.remove('on');
+        document.body.style.overflow = '';
+        idx = -1;
+        if (opener) opener.focus();
+    }
+    document.getElementById('accPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('accNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('accClose').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    img.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    document.getElementById('accStage').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+        if (idx < 0) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
         else if (e.key === 'Escape') close();
     });
     var sx = null, sy = 0;
@@ -3170,10 +3270,11 @@ else init();
     'sketchbook': document.getElementById('sketchbook-section'),
     'of-me': document.getElementById('of-me-section'),
     'collages': document.getElementById('collages-section'),
-    'aobjects': document.getElementById('aobjects-section')
+    'aobjects': document.getElementById('aobjects-section'),
+    'accumulators': document.getElementById('accumulators-section')
 };
 
-        const PARENT = { home: 'home', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', sketchbook: '2d', 'of-me': '2d', collages: '2d', aobjects: 'aobjects' };
+        const PARENT = { home: 'home', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', sketchbook: '2d', 'of-me': '2d', collages: '2d', aobjects: 'aobjects', accumulators: 'accumulators' };
         const ALIAS = { portraits: 'sketchbook', sculptures: 'aobjects', drawings: 'sketchbook', '2d': 'sketchbook', tiles: 'pets', ceramics: 'pothandplant', specials: 'pothandplant', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles'), sub2 = document.getElementById('sub2d');
         const SUBPARENT = { pets: 'tiles', griffins: 'tiles', 'serpent-disco': 'tiles' };
@@ -3218,5 +3319,6 @@ else init();
 </script>
 </body>
 </html>
+
 
 
