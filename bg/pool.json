@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-12-16-1907-0",
-  "image": "pool-2026-12-16-1907-0.jpg",
-  "headline": "A wildfire on California Santa Rosa Island burned 18 , 379 acres across roughly a third of the island , the largest blaze ever recorded anywhere in the Channel Islands",
-  "url": "https://www.ecoportal.net/en/california-s-santa-wildfire-rosa-island/49767/",
-  "outlet": "ecoportal.net",
-  "t": "2026-12-17T00:07:05+00:00",
-  "vista": 7.0,
-  "hash": 1082842515021694727
- },
- {
   "id": "2026-12-17-0049-0",
   "image": "pool-2026-12-17-0049-0.jpg",
   "headline": "Next Gen , from flop to record is a moment : Reggio Calabria is always a surprise",
@@ -166,5 +156,15 @@
   "outlet": "dailyliberal.com.au",
   "t": "2026-12-20T12:05:56+00:00",
   "hash": 13382927521244250174
+ },
+ {
+  "id": "2026-12-20-1637-0",
+  "image": "pool-2026-12-20-1637-0.jpg",
+  "headline": "A water crisis in the Amazon tests Brazil reliance on hydropower as data centers expand",
+  "url": "https://www.wsbradio.com/news/world/water-crisis-amazon/KQ765KNBBQ36JL44ICQK6YD6GI/",
+  "outlet": "wsbradio.com",
+  "t": "2026-12-20T21:37:17+00:00",
+  "vista": 9.0,
+  "hash": 13889348640910114815
  }
 ]
