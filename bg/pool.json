@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-17-b",
-  "image": "pool-2026-12-17-b.jpg",
-  "headline": "Emergency Water Pumping Underway to Rescue Parched Cambodian Rice Paddies",
-  "url": "https://www.akp.gov.kh/post/detail/389760",
-  "outlet": "akp.gov.kh",
-  "t": "2026-12-16T17:10:29+00:00",
-  "hash": 18446524240423289343
- },
- {
-  "id": "2026-12-17-c",
-  "image": "pool-2026-12-17-c.jpg",
-  "headline": "Dr . Joseph welcomes US$3 million UN emergency boost for PNG drought relief",
-  "url": "https://www.postcourier.com.pg/dr-joseph-welcomes-us3-million-un-emergency-boost-for-png-drought-relief/",
-  "outlet": "postcourier.com.pg",
-  "t": "2026-12-16T17:10:29+00:00",
-  "hash": 2235755742646566908
- },
- {
-  "id": "2026-12-16-1236-0",
-  "image": "pool-2026-12-16-1236-0.jpg",
-  "headline": "Volusia County faces flood watch and severe storms through Tuesday morning",
-  "url": "https://cedarnews.net/newstasks/1278390/volusia-county-faces-flood-watch-severe-storms/",
-  "outlet": "cedarnews.net",
-  "t": "2026-12-16T17:36:40+00:00",
-  "vista": 9.0,
-  "hash": 135232749567
- },
- {
   "id": "2026-12-16-1907-0",
   "image": "pool-2026-12-16-1907-0.jpg",
   "headline": "A wildfire on California Santa Rosa Island burned 18 , 379 acres across roughly a third of the island , the largest blaze ever recorded anywhere in the Channel Islands",
@@ -167,5 +139,32 @@
   "t": "2026-12-19T17:03:36+00:00",
   "vista": 8.0,
   "hash": 18229511366559926016
+ },
+ {
+  "id": "2026-12-21",
+  "image": "pool-2026-12-21.jpg",
+  "headline": "Measles outbreak in eastern Wyoming jumps to 29 infections",
+  "url": "https://wyofile.com/measles-outbreak-in-eastern-wyoming-jumps-to-29-infections/",
+  "outlet": "wyofile.com",
+  "t": "2026-12-20T12:05:56+00:00",
+  "hash": 17905186231522689023
+ },
+ {
+  "id": "2026-12-21-b",
+  "image": "pool-2026-12-21-b.jpg",
+  "headline": "Children are dying of hunger in Sudan as war , drought and cuts to aid inflict toll",
+  "url": "https://kdhnews.com/news/world/children-are-dying-of-hunger-in-sudan-as-war-drought-and-cuts-to-aid-inflict/article_6efe3dfe-f99b-5fd8-b903-7ab74a5d4d3d.html",
+  "outlet": "kdhnews.com",
+  "t": "2026-12-20T12:05:56+00:00",
+  "hash": 874712163150819
+ },
+ {
+  "id": "2026-12-21-c",
+  "image": "pool-2026-12-21-c.jpg",
+  "headline": "Catastrophic event  likely killed veteran sailor",
+  "url": "https://www.dailyliberal.com.au/story/9409675/catastrophic-event-likely-killed-veteran-sailor/",
+  "outlet": "dailyliberal.com.au",
+  "t": "2026-12-20T12:05:56+00:00",
+  "hash": 13382927521244250174
  }
 ]

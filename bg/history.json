@@ -663,5 +663,12 @@
   "url": "https://torotimes.com/texans-injury-updates-kayshon-boutte-back-blake-fisher-to-ir-christian-barmore-out",
   "outlet": "torotimes.com",
   "method": "crop"
+ },
+ {
+  "id": "2026-12-21",
+  "headline": "Measles outbreak in eastern Wyoming jumps to 29 infections",
+  "url": "https://wyofile.com/measles-outbreak-in-eastern-wyoming-jumps-to-29-infections/",
+  "outlet": "wyofile.com",
+  "method": "crop-flat"
  }
 ]
