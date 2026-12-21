@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-18-c",
-  "image": "pool-2026-12-18-c.jpg",
-  "headline": "PNG Government officially launches 2026 \u2013 2027 Joint Drought Response Plan",
-  "url": "https://www.postcourier.com.pg/png-government-officially-launches-2026-2027-joint-drought-response-plan/",
-  "outlet": "postcourier.com.pg",
-  "t": "2026-12-17T12:58:14+00:00",
-  "hash": 2238007539910115326
- },
- {
   "id": "2026-12-19",
   "image": "pool-2026-12-19.jpg",
   "headline": "Not AeroVironment . Not Kratos . This Drone Stock Has an $835 Million Backlog and Is Down 75 % From Its High .",
@@ -165,5 +156,15 @@
   "outlet": "kxly920.com",
   "t": "2026-12-21T15:03:44+00:00",
   "hash": 17294948391595311232
+ },
+ {
+  "id": "2026-12-21-1104-0",
+  "image": "pool-2026-12-21-1104-0.jpg",
+  "headline": "Next Gen , from flop to record is a moment : Reggio Calabria is always a surprise",
+  "url": "https://www.odnako.org/next-gen-from-flop-to-record-is-a-moment-reggio-calabria-is-always-a-surprise/",
+  "outlet": "odnako.org",
+  "t": "2026-12-21T16:04:24+00:00",
+  "vista": 8.0,
+  "hash": 16590766350087810945
  }
 ]
