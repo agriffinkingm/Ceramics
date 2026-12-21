@@ -670,5 +670,12 @@
   "url": "https://wyofile.com/measles-outbreak-in-eastern-wyoming-jumps-to-29-infections/",
   "outlet": "wyofile.com",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-22",
+  "headline": "Powerful floods leave 11 dead , 12 missing in Ecuador",
+  "url": "https://www.freemalaysiatoday.com/category/world/2026/12/19/powerful-floods-leave-11-dead-12-missing-in-ecuador",
+  "outlet": "freemalaysiatoday.com",
+  "method": "crop-flat"
  }
 ]

@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-17-0049-0",
-  "image": "pool-2026-12-17-0049-0.jpg",
-  "headline": "Next Gen , from flop to record is a moment : Reggio Calabria is always a surprise",
-  "url": "https://www.odnako.org/next-gen-from-flop-to-record-is-a-moment-reggio-calabria-is-always-a-surprise/",
-  "outlet": "odnako.org",
-  "t": "2026-12-17T05:49:54+00:00",
-  "vista": 8.0,
-  "hash": 16590766350087810945
- },
- {
-  "id": "2026-12-18",
-  "image": "pool-2026-12-18.jpg",
-  "headline": "Celebrity Alaska cruise blends wilderness and fine dining",
-  "url": "https://www.floridaweekly.com/fort-myers/opinion/celebrity-edge-cruise-delivers-an-alaska-adventure/article_58c9e8aa-6be9-473a-8418-bdb19a6d7522.html",
-  "outlet": "floridaweekly.com",
-  "t": "2026-12-17T12:58:14+00:00",
-  "hash": 3463268356096720895
- },
- {
-  "id": "2026-12-18-b",
-  "image": "pool-2026-12-18-b.jpg",
-  "headline": "The changing fate of Colorado Crystal Reservoir",
-  "url": "https://www.hcn.org/articles/the-changing-fate-of-colorados-crystal-reservoir/",
-  "outlet": "hcn.org",
-  "t": "2026-12-17T12:58:14+00:00",
-  "hash": 17886671645700003903
- },
- {
   "id": "2026-12-18-c",
   "image": "pool-2026-12-18-c.jpg",
   "headline": "PNG Government officially launches 2026 \u2013 2027 Joint Drought Response Plan",
@@ -166,5 +138,32 @@
   "t": "2026-12-20T21:37:17+00:00",
   "vista": 9.0,
   "hash": 13889348640910114815
+ },
+ {
+  "id": "2026-12-22",
+  "image": "pool-2026-12-22.jpg",
+  "headline": "Powerful floods leave 11 dead , 12 missing in Ecuador",
+  "url": "https://www.freemalaysiatoday.com/category/world/2026/12/19/powerful-floods-leave-11-dead-12-missing-in-ecuador",
+  "outlet": "freemalaysiatoday.com",
+  "t": "2026-12-21T15:03:44+00:00",
+  "hash": 79406365951
+ },
+ {
+  "id": "2026-12-22-b",
+  "image": "pool-2026-12-22-b.jpg",
+  "headline": "Emergency Water Pumping Underway to Rescue Parched Cambodian Rice Paddies",
+  "url": "https://www.akp.gov.kh/post/detail/389760",
+  "outlet": "akp.gov.kh",
+  "t": "2026-12-21T15:03:44+00:00",
+  "hash": 18446524240423289343
+ },
+ {
+  "id": "2026-12-22-c",
+  "image": "pool-2026-12-22-c.jpg",
+  "headline": "SPD : 12 people tried to scam fire relief fund",
+  "url": "https://kxly920.com/2026/12/15/spd-12-people-tried-to-scam-fire-relief-fund/",
+  "outlet": "kxly920.com",
+  "t": "2026-12-21T15:03:44+00:00",
+  "hash": 17294948391595311232
  }
 ]
