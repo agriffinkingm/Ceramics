@@ -1,32 +1,5 @@
 [
  {
-  "id": "2026-12-19",
-  "image": "pool-2026-12-19.jpg",
-  "headline": "Not AeroVironment . Not Kratos . This Drone Stock Has an $835 Million Backlog and Is Down 75 % From Its High .",
-  "url": "https://www.fool.com/investing/2026/12/17/aerovironment-kratos-drone-stock-ondas-usd835-million-backlog-down-75-from-high/",
-  "outlet": "fool.com",
-  "t": "2026-12-18T12:38:06+00:00",
-  "hash": 5747052179212507583
- },
- {
-  "id": "2026-12-19-b",
-  "image": "pool-2026-12-19-b.jpg",
-  "headline": "Ukraine game changer : Rapid decision - making , breaking records on the battlefied",
-  "url": "http://www.jpost.com/defense-and-tech/article-918485",
-  "outlet": "jpost.com",
-  "t": "2026-12-18T12:38:06+00:00",
-  "hash": 259837099903
- },
- {
-  "id": "2026-12-19-c",
-  "image": "pool-2026-12-19-c.jpg",
-  "headline": "Kerala HC seeks report on steps preventing electrocution , enforcement of safety standards from KSEB",
-  "url": "https://www.thehindu.com/news/national/kerala/kerala-hc-seeks-report-on-steps-preventing-electrocution-enforcement-of-safety-standards-from-kseb/article71824532.ece",
-  "outlet": "thehindu.com",
-  "t": "2026-12-18T12:38:06+00:00",
-  "hash": 144115204853065711
- },
- {
   "id": "2026-12-18-0926-0",
   "image": "pool-2026-12-18-0926-0.jpg",
   "headline": "Where to Go in Israel : From Safed to the Negev",
@@ -166,5 +139,32 @@
   "t": "2026-12-21T16:04:24+00:00",
   "vista": 8.0,
   "hash": 16590766350087810945
+ },
+ {
+  "id": "2026-12-23",
+  "image": "pool-2026-12-23.jpg",
+  "headline": "Mauritania Miner Said to Set Sales Record",
+  "url": "https://www.riotimesonline.com/mauritania-snim-record-iron-ore-sales-2026/",
+  "outlet": "riotimesonline.com",
+  "t": "2026-12-22T13:59:37+00:00",
+  "hash": 847753664004095
+ },
+ {
+  "id": "2026-12-23-b",
+  "image": "pool-2026-12-23-b.jpg",
+  "headline": "Iran vows to break US naval blockade in Strait of Hormuz",
+  "url": "http://www.iranherald.com/news/279517807/iran-vows-to-break-us-naval-blockade-in-strait-of-hormuz",
+  "outlet": "iranherald.com",
+  "t": "2026-12-22T13:59:37+00:00",
+  "hash": 4294967295
+ },
+ {
+  "id": "2026-12-23-c",
+  "image": "pool-2026-12-23-c.jpg",
+  "headline": "Somali Speaker Attacks Kenya Over Al - Shabaab",
+  "url": "https://www.riotimesonline.com/somali-speaker-accuses-kenya-spy-chief-al-shabaab/",
+  "outlet": "riotimesonline.com",
+  "t": "2026-12-22T13:59:37+00:00",
+  "hash": 216467572353138463
  }
 ]

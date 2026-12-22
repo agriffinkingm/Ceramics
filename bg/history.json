@@ -677,5 +677,12 @@
   "url": "https://www.freemalaysiatoday.com/category/world/2026/12/19/powerful-floods-leave-11-dead-12-missing-in-ecuador",
   "outlet": "freemalaysiatoday.com",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-23",
+  "headline": "Mauritania Miner Said to Set Sales Record",
+  "url": "https://www.riotimesonline.com/mauritania-snim-record-iron-ore-sales-2026/",
+  "outlet": "riotimesonline.com",
+  "method": "crop-flat"
  }
 ]
