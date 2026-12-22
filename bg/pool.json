@@ -1,25 +1,5 @@
 [
  {
-  "id": "2026-12-18-0926-0",
-  "image": "pool-2026-12-18-0926-0.jpg",
-  "headline": "Where to Go in Israel : From Safed to the Negev",
-  "url": "https://www.afar.com/magazine/where-to-go-in-israel-from-safed-to-the-negev",
-  "outlet": "afar.com",
-  "t": "2026-12-18T14:26:19+00:00",
-  "vista": 8.0,
-  "hash": 9150399658370297918
- },
- {
-  "id": "2026-12-18-0926-1",
-  "image": "pool-2026-12-18-0926-1.jpg",
-  "headline": "Oceans did not lose in Antalya , as many might think - Academia",
-  "url": "http://www.thejakartapost.com/opinion/2026/12/16/oceans-did-not-lose-in-antalya-as-many-might-think",
-  "outlet": "thejakartapost.com",
-  "t": "2026-12-18T14:26:19+00:00",
-  "vista": 8.0,
-  "hash": 4627873666573770655
- },
- {
   "id": "2026-12-18-0926-2",
   "image": "pool-2026-12-18-0926-2.jpg",
   "headline": "AN ICONIC DUNE SANDWORM COMES TO LIFE IN ABU DHABI LIWA DESERT , HOME OF ARRAKIS",
@@ -166,5 +146,25 @@
   "outlet": "riotimesonline.com",
   "t": "2026-12-22T13:59:37+00:00",
   "hash": 216467572353138463
+ },
+ {
+  "id": "2026-12-22-0936-0",
+  "image": "pool-2026-12-22-0936-0.jpg",
+  "headline": "Winter Break 2026 : Things To Do For Baltimore Teens",
+  "url": "https://92q.com/5922904/baltimore-teens-winter-break-activities-2026/",
+  "outlet": "92q.com",
+  "t": "2026-12-22T14:36:02+00:00",
+  "vista": 9.0,
+  "hash": 144678138163494911
+ },
+ {
+  "id": "2026-12-22-0936-1",
+  "image": "pool-2026-12-22-0936-1.jpg",
+  "headline": "US Travel Warnings Across Latin America Now",
+  "url": "https://www.riotimesonline.com/us-travel-warnings-latin-america-christmas-2026/",
+  "outlet": "riotimesonline.com",
+  "t": "2026-12-22T14:36:03+00:00",
+  "vista": 8.0,
+  "hash": 280371169919232
  }
 ]
