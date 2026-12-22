@@ -449,6 +449,13 @@
 /* Planted: rows of 4 */
 #plGrid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 @media (max-width: 900px) { #plGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+#coGrid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; align-items: center; }
+#coGrid .gallery-item { aspect-ratio: auto; background: none; }
+#coGrid .gallery-item img { height: auto; display: block; }
+#coGrid .gallery-item:first-child { grid-column: 1/-1; }
+#coGrid .gallery-item:nth-child(5) img { max-height: 55vh; object-fit: contain; }
+#coGrid .gallery-item:hover img { transform:none; }
+@media(max-width:700px){ #coGrid { grid-template-columns: minmax(0,1fr); gap:1rem; } }
 /* aobjects: show the complete photographs at their natural proportions. */
 #suGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 #suGrid .gallery-item { aspect-ratio: 1088 / 1445; background: transparent; }
@@ -540,7 +547,7 @@
             <a href="#sketchbook" class="sub-link">sketchbook</a>
             <a href="#of-me" class="sub-link">of me</a>
             <a href="compendium.html">compendium</a>
-            <a href="#collages" class="sub-link">collages</a>
+            <a href="#collage" class="sub-link">collage</a>
         </div>
         <div class="sub-nav" id="subMusic" hidden>
             <a href="music.html">songs</a>
@@ -550,7 +557,9 @@
         <!-- Pothandplant Section -->
         <section id="pothandplant-section">
             <div class="gallery-grid">
-                <!-- Placeholder for images -->
+                <div class="gallery-item">
+                    <img src="images/page/olive-variegated.jpg" alt="Hand holding an olive green glazed pot with a cream-edged variegated plant">
+                </div>
                 <div class="gallery-item">
                     <img src="images/page/oxalis.jpg" alt="Ceramic">
                 </div>
@@ -602,6 +611,7 @@
         { src: 'images/page/hoya-burtoniae.jpg', alt: 'Hoya burtoniae trailing from a small thrown pot glazed olive green over pale grey, bare foot', title: 'planted', href: '#planted' },
         { src: 'images/page/boxthing-6.jpg', alt: 'Slipcast form, ochre-olive shoulder breaking blue over a speckled grey base with iron drips', title: 'slipcast', href: '#slipcast' }, /* whole: show the entire pot on its own backdrop colour, no crop */
         { src: 'images/accumulators/amber-column.webp', alt: 'Slender amber and brown accumulator with pink crimped ribbons, silver glints, fine white fibers and uneven projecting feet', title: 'aobjects', href: '#aobjects', whole: 'transparent' },
+        { src: 'images/collage/storm-island.jpg', alt: 'Wooden skyline beneath storm clouds over dark water', title: 'collage', href: '#collage' },
         { src: 'images/page/oxalis.jpg', alt: 'Hand holding a purple oxalis in a dark glazed bowl', title: 'pot\u{1F3FA}hand\u{1FAF4}plant\u{1F331}', href: '#pothandplant' },
         { graff: true, title: 'compendium', href: 'compendium.html' },
         { art: 'sgriffle', label: 'sgriffle', href: 'sgriffle.html' },
@@ -1276,7 +1286,7 @@
         <!-- Collages Section -->
         <section id="collages-section">
             <div class="gallery-grid" id="coGrid"></div>
-            <p class="empty-note">collages coming soon</p>
+            
         </section>
 
         <!-- Thrown Section -->
@@ -1443,16 +1453,28 @@
         document.getElementById('suN').textContent = n > 1 ? (idx + 1) + ' / ' + n : '';
         piece.photos.forEach(function (ph, k) { if (Math.abs(k - idx) === 1) new Image().src = ph[0]; });
     }
-    function open(pi) {
-        piece = AOBJECTS[pi];
-        box.opener = grid.children[pi];
+    var collage = {title:'', meta:'', text:'', photos:[["images/collage/storm-island.jpg","Wooden skyline beneath storm clouds over dark water"],["images/collage/pale-island.jpg","Pale toothpicks rise above a low island"],["images/collage/moss-paris.jpg","Moss covers the Arc de Triomphe and Eiffel Tower"],["images/collage/moss-obelisk.jpg","Moss obelisk against a blue sky"],["images/collage/pine-coast.jpg","A spruce frames a toothpick shoreline"],["images/collage/sunset-channel.jpg","A channel opens between two wooden shores at sunset"],["images/collage/branches.jpg","Evergreen branches over a wooden horizon"]]};
+    collage.photos.forEach(function (photo, i) {
+        var tile = document.createElement('button'), thumb = document.createElement('img');
+        tile.className = 'gallery-item sp-item';
+        thumb.loading = 'lazy';
+        thumb.src = photo[0];
+        thumb.alt = photo[1];
+        tile.appendChild(thumb);
+        tile.addEventListener('click', function () { displayPiece(collage, i, tile); });
+        document.getElementById('coGrid').appendChild(tile);
+    });
+    function open(pi) { displayPiece(AOBJECTS[pi], 0, grid.children[pi]); }
+    function displayPiece(work, start, opener) {
+        piece = work;
+        box.opener = opener;
         document.getElementById('suT').textContent = piece.title;
         document.getElementById('suM').textContent = piece.meta;
         document.getElementById('suD').textContent = piece.text;
         var multi = piece.photos.length > 1;
         document.getElementById('suPrev').style.display = multi ? '' : 'none';
         document.getElementById('suNext').style.display = multi ? '' : 'none';
-        show(0);
+        show(start);
         box.classList.add('on');
         document.getElementById('suClose').focus();
         document.body.style.overflow = 'hidden';
@@ -3201,12 +3223,12 @@ else init();
     'games': document.getElementById('games-section'),
     'sketchbook': document.getElementById('sketchbook-section'),
     'of-me': document.getElementById('of-me-section'),
-    'collages': document.getElementById('collages-section'),
+    'collage': document.getElementById('collages-section'),
     'aobjects': document.getElementById('aobjects-section')
 };
 
-        const PARENT = { home: 'home', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', sketchbook: '2d', 'of-me': '2d', collages: '2d', aobjects: 'aobjects' };
-        const ALIAS = { accumulators: 'aobjects', portraits: 'sketchbook', sculptures: 'aobjects', drawings: 'sketchbook', '2d': 'sketchbook', tiles: 'pets', ceramics: 'pothandplant', specials: 'pothandplant', gallery: 'pothandplant' };
+        const PARENT = { home: 'home', pothandplant: 'ceramics', planted: 'ceramics', thrown: 'ceramics', pets: 'ceramics', griffins: 'ceramics', 'serpent-disco': 'ceramics', slipcast: 'ceramics', animated: 'ceramics', models: 'ceramics', fingerstrument: 'music', music: 'music', games: 'games', sketchbook: '2d', 'of-me': '2d', collage: 'collage', aobjects: 'aobjects' };
+        const ALIAS = { collages: 'collage', accumulators: 'aobjects', portraits: 'sketchbook', sculptures: 'aobjects', drawings: 'sketchbook', '2d': 'sketchbook', tiles: 'pets', ceramics: 'pothandplant', specials: 'pothandplant', gallery: 'pothandplant' };
         const subC = document.getElementById('subCeramics'), subM = document.getElementById('subMusic'), subT = document.getElementById('subTiles'), sub2 = document.getElementById('sub2d');
         const SUBPARENT = { pets: 'tiles', griffins: 'tiles', 'serpent-disco': 'tiles' };
         function show(key, scroll) {
