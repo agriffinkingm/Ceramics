@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-18-0926-2",
-  "image": "pool-2026-12-18-0926-2.jpg",
-  "headline": "AN ICONIC DUNE SANDWORM COMES TO LIFE IN ABU DHABI LIWA DESERT , HOME OF ARRAKIS",
-  "url": "https://www.prnewswire.com/news-releases/an-iconic-dune-sandworm-comes-to-life-in-abu-dhabis-liwa-desert-home-of-arrakis-302967404.html",
-  "outlet": "prnewswire.com",
-  "t": "2026-12-18T14:26:19+00:00",
-  "vista": 8.0,
-  "hash": 9350530013352921985
- },
- {
-  "id": "2026-12-20",
-  "image": "pool-2026-12-20.jpg",
-  "headline": "Texans injury updates : Kayshon Boutte back , Blake Fisher to IR , Christian Barmore out",
-  "url": "https://torotimes.com/texans-injury-updates-kayshon-boutte-back-blake-fisher-to-ir-christian-barmore-out",
-  "outlet": "torotimes.com",
-  "t": "2026-12-19T11:58:04+00:00",
-  "hash": 3494495100664283391
- },
- {
-  "id": "2026-12-20-b",
-  "image": "pool-2026-12-20-b.jpg",
-  "headline": "Where to welcome 2027 with New Year Eve events around the country",
-  "url": "https://www.citizen.co.za/lifestyle/entertainment/where-to-welcome-2027-with-new-years-eve-events-around-the-country/",
-  "outlet": "citizen.co.za",
-  "t": "2026-12-19T11:58:04+00:00",
-  "hash": 5692833396032101120
- },
- {
   "id": "2026-12-20-c",
   "image": "pool-2026-12-20-c.jpg",
   "headline": "Pacific MCS practitioners strengthen data analysis and maritime surveillance capabilities",
@@ -166,5 +138,32 @@
   "t": "2026-12-22T14:36:03+00:00",
   "vista": 8.0,
   "hash": 280371169919232
+ },
+ {
+  "id": "2026-12-24",
+  "image": "pool-2026-12-24.jpg",
+  "headline": "Colorado River water cuts , federal grazing regulations and Las Vegas jobs",
+  "url": "https://knpr.org/daily-rundown/2026-12-21/colorado-river-water-cuts-federal-grazing-regulations-and-las-vegas-jobs",
+  "outlet": "knpr.org",
+  "t": "2026-12-23T13:42:16+00:00",
+  "hash": 9114740288267384639
+ },
+ {
+  "id": "2026-12-24-b",
+  "image": "pool-2026-12-24-b.jpg",
+  "headline": "California in 2026 : The year in pictures",
+  "url": "https://www.mv-voice.com/calmatters/2026/12/22/california-in-2026-the-year-in-pictures/",
+  "outlet": "mv-voice.com",
+  "t": "2026-12-23T13:42:16+00:00",
+  "hash": 10199261228105770919
+ },
+ {
+  "id": "2026-12-24-c",
+  "image": "pool-2026-12-24-c.jpg",
+  "headline": "MQ - 25A Stingray makes historic flight to NAS Patuxent River",
+  "url": "https://seapowermagazine.org/mq-25a-stingray-makes-historic-flight-to-nas-patuxent-river/",
+  "outlet": "seapowermagazine.org",
+  "t": "2026-12-23T13:42:16+00:00",
+  "hash": 4294967295
  }
 ]

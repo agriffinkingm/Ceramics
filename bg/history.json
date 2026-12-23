@@ -684,5 +684,12 @@
   "url": "https://www.riotimesonline.com/mauritania-snim-record-iron-ore-sales-2026/",
   "outlet": "riotimesonline.com",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-24",
+  "headline": "Colorado River water cuts , federal grazing regulations and Las Vegas jobs",
+  "url": "https://knpr.org/daily-rundown/2026-12-21/colorado-river-water-cuts-federal-grazing-regulations-and-las-vegas-jobs",
+  "outlet": "knpr.org",
+  "method": "crop"
  }
 ]
