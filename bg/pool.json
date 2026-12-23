@@ -1,24 +1,5 @@
 [
  {
-  "id": "2026-12-20-c",
-  "image": "pool-2026-12-20-c.jpg",
-  "headline": "Pacific MCS practitioners strengthen data analysis and maritime surveillance capabilities",
-  "url": "https://www.postcourier.com.pg/pacific-mcs-practitioners-strengthen-data-analysis-and-maritime-surveillance-capabilities/",
-  "outlet": "postcourier.com.pg",
-  "t": "2026-12-19T11:58:04+00:00",
-  "hash": 4548510831775083876
- },
- {
-  "id": "2026-12-19-1203-0",
-  "image": "pool-2026-12-19-1203-0.jpg",
-  "headline": "US officials warn tourists popular island hot spot Barbados carries new safety warning",
-  "url": "https://nypost.com/2026/12/14/world-news/us-officials-warn-tourists-popular-island-hot-spot-barbados-carries-new-safety-warning/",
-  "outlet": "nypost.com",
-  "t": "2026-12-19T17:03:36+00:00",
-  "vista": 8.0,
-  "hash": 18229511366559926016
- },
- {
   "id": "2026-12-21",
   "image": "pool-2026-12-21.jpg",
   "headline": "Measles outbreak in eastern Wyoming jumps to 29 infections",
@@ -165,5 +146,25 @@
   "outlet": "seapowermagazine.org",
   "t": "2026-12-23T13:42:16+00:00",
   "hash": 4294967295
+ },
+ {
+  "id": "2026-12-23-0920-0",
+  "image": "pool-2026-12-23-0920-0.jpg",
+  "headline": "Texas lawmaker wants to rename Mexican free - tailed bat",
+  "url": "https://www.fox7austin.com/news/texas-lawmaker-wants-rename-mexican-free-tailed-bat",
+  "outlet": "fox7austin.com",
+  "t": "2026-12-23T14:20:02+00:00",
+  "vista": 8.0,
+  "hash": 18012419873627488448
+ },
+ {
+  "id": "2026-12-23-0920-1",
+  "image": "pool-2026-12-23-0920-1.jpg",
+  "headline": "Russia calls for immediate halt to hostilities in Yemen",
+  "url": "https://aa.com.tr/en/middle-east/russia-calls-for-immediate-halt-to-hostilities-in-yemen/4167407",
+  "outlet": "aa.com.tr",
+  "t": "2026-12-23T14:20:02+00:00",
+  "vista": 7.0,
+  "hash": 7558438757813141263
  }
 ]
