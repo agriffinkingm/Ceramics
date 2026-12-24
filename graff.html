@@ -1172,7 +1172,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-24h";
+const BUILD = "2026-12-24i";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -3050,7 +3050,7 @@ display.addEventListener("pointerdown", (e) => {
       /* shift-drag adds another region to the selection for a more precise fill;
          after a preview it keeps the regions and re-arms the prompt */
       if (fillPrev) resetGenUi();
-      rectSel.cur = [x, y]; rectSel.drag = true; rectSel.a = [x, y];
+      rectSel.cur = [x, y]; rectSel.drag = true; rectSel.a = [x, y]; rectSel.addHeld = true;
     } else {
       resetGenUi();
       rectSel = { paths: [], cur: [x, y], drag: true, a: [x, y] };
@@ -3187,8 +3187,15 @@ display.addEventListener("pointermove", (e) => {
     return;
   }
   if (rectSel && rectSel.drag) {
-    const [x, y] = toWall(e);
+    let [x, y] = toWall(e);
     const p = rectSel.cur, n = p.length;
+    /* ⇧ while dragging a Box or an Oval keeps it a square / a circle. (In AI Fill ⇧ also starts an
+       extra region: there it only squares up once ⇧ has been let go and pressed again.) */
+    if (!e.shiftKey) rectSel.addHeld = false;
+    if (e.shiftKey && !rectSel.addHeld && genShape !== "lasso" && rectSel.a) {
+      const [ax, ay] = rectSel.a, dx = x - ax, dy = y - ay, m = Math.max(Math.abs(dx), Math.abs(dy));
+      x = ax + (dx < 0 ? -m : m); y = ay + (dy < 0 ? -m : m);
+    }
     if (genShape === "rect") {
       /* box from the anchor to the pointer, as a 4-corner path — everything
          downstream (bbox, mask, punch) treats it like any other lasso */
