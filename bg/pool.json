@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-22-c",
-  "image": "pool-2026-12-22-c.jpg",
-  "headline": "SPD : 12 people tried to scam fire relief fund",
-  "url": "https://kxly920.com/2026/12/15/spd-12-people-tried-to-scam-fire-relief-fund/",
-  "outlet": "kxly920.com",
-  "t": "2026-12-21T15:03:44+00:00",
-  "hash": 17294948391595311232
- },
- {
   "id": "2026-12-21-1104-0",
   "image": "pool-2026-12-21-1104-0.jpg",
   "headline": "Next Gen , from flop to record is a moment : Reggio Calabria is always a surprise",
@@ -168,5 +159,15 @@
   "outlet": "jamn1075.iheart.com",
   "t": "2026-12-24T13:48:22+00:00",
   "hash": 33243518533375
+ },
+ {
+  "id": "2026-12-24-0921-0",
+  "image": "pool-2026-12-24-0921-0.jpg",
+  "headline": "Officials Urging Caution Ahead Of Approaching  Strong Storm System",
+  "url": "https://www.newtownbee.com/12232026/officials-urging-caution-ahead-of-approaching-strong-storm-system/",
+  "outlet": "newtownbee.com",
+  "t": "2026-12-24T14:21:12+00:00",
+  "vista": 10.0,
+  "hash": 1474571784159360
  }
 ]
