@@ -6,9 +6,9 @@
 <title>graff — the wall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- roster fonts + (second link) retired ones, kept declared so old marks still replay in their font -->
+<!-- the first graffiti fonts, declared up front so old marks replay at once; the Text tool pulls any other font in when it is needed -->
 <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Modak&family=Permanent+Marker&family=Rubik+Dirt&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Calligraffiti&family=Lacquer&family=Rock+Salt&family=Sedgwick+Ave&family=Sedgwick+Ave+Display&family=Wallpoet&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Calligraffitti&family=Lacquer&family=Rock+Salt&family=Sedgwick+Ave&family=Sedgwick+Ave+Display&family=Wallpoet&display=swap" rel="stylesheet">
 <style>
   :root {
     --panel: #3c3c3c;
@@ -330,7 +330,7 @@
   #pb-gdel { background: #5a1f1f; border: 1px solid #7a2a2a; color: #fff; padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px; }
   #pb-route, #pb-unroute { background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text); padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px; }
   #pb-route.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
-  #pb-lasso, #pb-unlasso {
+  #pb-lasso, #pb-unlasso, #pb-copy {
     background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text);
     padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px;
   }
@@ -387,6 +387,76 @@
     padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px; white-space: nowrap;
   }
   #pb-reroll:disabled, #gen-reroll:disabled { opacity: .6; cursor: wait; }
+
+  /* ---------- Text bar (type, font crate, looks) ---------- */
+  #text-bar {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    top: calc(14px + env(safe-area-inset-top));
+    background: var(--panel); border: 1px solid var(--panel-border);
+    box-shadow: 0 6px 22px rgba(0,0,0,.55);
+    padding: 8px 10px;
+    display: none; flex-direction: column; gap: 7px;
+    width: min(94vw, 620px); max-height: calc(100dvh - 28px); overflow-y: auto; z-index: 27;
+  }
+  #text-bar.open { display: flex; }
+  #text-bar .tx-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #text-bar label { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--panel-dim); white-space: nowrap; }
+  #text-bar input[type=range] { width: 92px; }
+  #text-bar input[type=color] { width: 26px; height: 22px; padding: 0; border: 1px solid var(--panel-border); background: none; cursor: pointer; }
+  #text-bar select {
+    background: var(--panel-dark); border: 1px solid var(--panel-border); color: var(--panel-text);
+    font: inherit; padding: 4px 5px; border-radius: 2px; outline: none;
+  }
+  #tx-in, #fp-q {
+    flex: 1; min-width: 0; box-sizing: border-box;
+    background: var(--panel-dark); border: 1px solid var(--panel-border);
+    color: var(--panel-text); font: inherit; font-size: 13px; padding: 7px 8px; border-radius: 2px; outline: none;
+  }
+  #tx-in { resize: none; line-height: 1.3; min-height: 32px; }
+  #tx-in:focus, #fp-q:focus { border-color: var(--hilite); }
+  #tx-ok {
+    border: 1px solid #2b6cb0; color: #fff; padding: 7px 14px;
+    cursor: pointer; font: inherit; border-radius: 2px; background: var(--hilite); white-space: nowrap;
+  }
+  #tx-x, #tx-font, #tx-dice, #tx-more, #tx-looks button, #fp-cats button {
+    background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text);
+    padding: 7px 10px; cursor: pointer; font: inherit; border-radius: 2px; white-space: nowrap;
+  }
+  #tx-font { flex: 1 1 150px; min-width: 0; text-align: left; font-size: 15px; padding: 4px 10px; height: 31px; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+  #tx-font.on, #tx-more.on, #fp-cats button.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
+  #text-bar .seg { display: flex; flex: none; }
+  #text-bar .seg button { flex: none; min-width: 30px; padding: 6px 8px; }
+  #tx-looks button, #fp-cats button { padding: 5px 9px; font-size: 11px; }
+  #font-panel, #tx-extra { display: none; flex-direction: column; gap: 7px; }
+  #text-bar.fonts #font-panel, #text-bar.more #tx-extra { display: flex; }
+  #fp-cats { display: flex; gap: 5px; flex-wrap: wrap; }
+  #fp-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 5px;
+    height: min(38vh, 300px); overflow-y: auto; align-content: start;
+    background: var(--panel-dark); border: 1px solid var(--panel-border); padding: 5px;
+  }
+  .fp-t {
+    display: flex; flex-direction: column; justify-content: center; gap: 1px; height: 52px; min-width: 0;
+    background: var(--panel); border: 1px solid transparent; border-radius: 2px;
+    color: #fff; cursor: pointer; padding: 3px 7px; text-align: left; overflow: hidden;
+  }
+  .fp-t:hover { border-color: var(--panel-border); background: var(--panel-light); }
+  .fp-t.on { border-color: var(--hilite); background: var(--panel-light); }
+  .fp-t span { font-size: 19px; line-height: 26px; height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fp-t small { font: 9px/1.2 "Segoe UI", system-ui, sans-serif; color: var(--panel-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fp-msg { grid-column: 1 / -1; color: var(--panel-dim); font-size: 11px; padding: 10px 6px; }
+  /* room to spare: the bar docks down the right edge, so the middle of the wall stays in view */
+  @media (min-width: 980px) and (min-height: 560px) {
+    #text-bar { left: auto; right: 14px; transform: none; width: 348px; }
+    #fp-grid { height: min(36vh, 340px); grid-template-columns: 1fr 1fr; }
+    #text-bar input[type=range] { width: 84px; }
+  }
+  @media (max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 520px) {
+    #text-bar { top: calc(8px + env(safe-area-inset-top)); width: calc(100vw - 16px); padding: 7px 8px; max-height: calc(100dvh - 76px); }
+    #tx-in, #fp-q { font-size: 16px; } /* under 16px an iPhone zooms the page when the keyboard comes up */
+    #text-bar input[type=range] { width: 76px; }
+    #fp-grid { height: min(30vh, 220px); grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  }
 
   /* ---------- GIF source bar (link or file) ---------- */
   #gif-bar {
@@ -667,7 +737,7 @@
     <div class="tool" data-tool="erase" title="Eraser (E) — rubs out whichever layers are ticked under Erases: paint, photos, AI images, GIFs, the backdrop. Uses the same tips as the brush">
       <svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L10 19H6l-2.5-2.5a1.4 1.4 0 0 1 0-2L14.5 4.5z"/><path d="M9 10l5 5"/><path d="M10 19h10"/></svg>
     </div>
-    <div class="tool" data-tool="text" title="Text (T) — random graffiti font every hit">
+    <div class="tool" data-tool="text" title="Text (T) — type it, pick from hundreds of fonts, then outline, shadow, glow, curve, drip; drag it on the wall to move, size and turn">
       <svg viewBox="0 0 24 24"><path d="M4 9 L3.4 4.6 L20.6 3.4 L20 7.8 L14.6 8.2 L15.4 18.6 Q15.5 20.8 13.2 20.8 Q11 20.8 10.9 18.8 L10 8.6 Z"/><path d="M18.3 8.4 C18.7 10.6 18.6 12.2 17.3 12.2 C16.2 12.2 16 10.8 16.6 9.3"/></svg>
     </div>
     <div class="tool" data-tool="image" title="Image (I) — add a photo, or right-click the wall / Ctrl+V to paste one. Tick Stencil while placing (or press K) to turn it into a cutout in your colour">
@@ -723,7 +793,7 @@
       </div>
       <div id="can-hint"></div>
     </div>
-    <div class="slider-row" id="drip-row" title="How much the paint runs — 0 is ordinary paint, higher drips more and further (W toggles). With Text, the letters drip when you press Enter.">
+    <div class="slider-row" id="drip-row" title="How much the paint runs — 0 is ordinary paint, higher drips more and further (W toggles). With Text, the letters drip once they are painted.">
       <div class="sr-head"><span>Runniness</span><span class="sr-val" id="drip-val">0</span></div>
       <input type="range" id="drip" min="0" max="300" step="5" value="0">
     </div>
@@ -848,6 +918,7 @@
   <button id="pb-unroute" style="display:none" title="Drop the route — it stands still again">✕ Route</button>
   <button id="pb-lasso" title="Draw a loop round the part of the picture you want — the rest is dropped (L)">⌒ Lasso</button>
   <button id="pb-unlasso" style="display:none" title="Bring back the whole picture">↺ Whole</button>
+  <button id="pb-copy" title="Copy this picture to your clipboard, as it looks now — paste it back on the wall or into anything else (Ctrl/⌘+C)">⧉ Copy</button>
   <button id="pb-reroll" style="display:none" title="Generate a different version">🎲 Re-roll</button>
   <button id="pb-place">Place</button>
   <button id="pb-gdel" style="display:none" title="Take this GIF / video off the wall">🗑 Remove</button>
@@ -891,6 +962,71 @@
   <button id="gen-keep" style="display:none">✓ Keep</button>
   <button id="gen-reroll" style="display:none">🎲 Re-roll</button>
   <button id="gen-cancel">✕</button>
+</div>
+
+<div id="text-bar">
+  <div class="tx-row">
+    <span class="grip" title="drag this bar out of the way">⠿</span>
+    <textarea id="tx-in" rows="1" maxlength="400" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <button type="button" id="tx-ok" title="Paint it on the wall (Enter)">✓ Paint</button>
+    <button type="button" id="tx-x" title="Clear what's typed (Esc)">✕</button>
+  </div>
+  <div class="tx-row">
+    <button type="button" id="tx-font" title="Pick a font"><span>Permanent Marker</span> ▾</button>
+    <button type="button" id="tx-dice" title="Surprise me — a random font">🎲</button>
+    <div class="seg" id="tx-style">
+      <button type="button" id="tx-b" title="Bold"><b>B</b></button>
+      <button type="button" id="tx-i" title="Slanted"><i>I</i></button>
+      <button type="button" id="tx-up" title="ALL CAPS">AA</button>
+    </div>
+    <div class="seg" id="tx-al" title="How the lines line up">
+      <button type="button" data-al="l" title="Left">⇤</button>
+      <button type="button" data-al="c" title="Centred">↔</button>
+      <button type="button" data-al="r" title="Right">⇥</button>
+    </div>
+    <button type="button" id="tx-more" title="Outline, shadow, glow, curve, spacing…">Style ▾</button>
+  </div>
+  <div id="font-panel">
+    <div class="tx-row">
+      <input type="text" id="fp-q" autocomplete="off" spellcheck="false">
+      <label title="Each time you paint, the next words get a new random font"><input type="checkbox" id="tx-every"> 🎲 new font every time</label>
+    </div>
+    <div id="fp-cats"></div>
+    <div id="fp-grid"></div>
+  </div>
+  <div id="tx-extra">
+    <div class="tx-row" id="tx-looks">
+      <button type="button" data-look="plain">Plain</button>
+      <button type="button" data-look="outline">Outline</button>
+      <button type="button" data-look="bubble">Bubble</button>
+      <button type="button" data-look="block">3-D</button>
+      <button type="button" data-look="shadow">Shadow</button>
+      <button type="button" data-look="neon">Neon</button>
+      <button type="button" data-look="hollow">Hollow</button>
+      <button type="button" data-look="sticker">Sticker</button>
+      <button type="button" data-look="fade">Fade</button>
+    </div>
+    <div class="tx-row">
+      <label title="Thickness of the line round the letters">Outline <input type="range" id="tx-ow" min="0" max="30" value="0"> <input type="color" id="tx-oc" value="#000000"></label>
+      <label title="Letters drawn as outlines only, in your colour"><input type="checkbox" id="tx-nf"> Hollow</label>
+      <label title="Your colour at the top of each line fading to this one at the bottom"><input type="checkbox" id="tx-g"> Fade to <input type="color" id="tx-c2" value="#ff2d95"></label>
+    </div>
+    <div class="tx-row">
+      <label>Shadow
+        <select id="tx-sh">
+          <option value="">none</option>
+          <option value="d">drop</option>
+          <option value="b">3-D block</option>
+          <option value="g">glow</option>
+        </select>
+        <input type="range" id="tx-sd" min="2" max="40" value="8"> <input type="color" id="tx-sc" value="#000000"></label>
+    </div>
+    <div class="tx-row">
+      <label title="Space between letters (double-click to reset)">Spacing <input type="range" id="tx-ls" min="-10" max="100" value="0"></label>
+      <label title="Space between lines (double-click to reset)">Lines <input type="range" id="tx-lh" min="70" max="250" value="115"></label>
+      <label title="Bend the words round a circle — right arches up, left sags (double-click to straighten)">Curve <input type="range" id="tx-arc" min="-360" max="360" step="5" value="0"></label>
+    </div>
+  </div>
 </div>
 
 <div id="flat-menu">
@@ -948,7 +1084,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-14a";
+const BUILD = "2026-12-23b";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1055,6 +1191,7 @@ function render() {
   }
   if (drawing && tool === "smudge" && smLine) dctx.drawImage(strokeCv, 0, 0); /* ⇧ ruler guide */
   if (placing) drawPlacing(dctx);
+  if (tool === "text") drawTextEdit(dctx);
   if (fillPrev) {
     dctx.save();
     dctx.translate(fillPrev.x, fillPrev.y);
@@ -1161,6 +1298,234 @@ function dripRun(ctx, px, py, r, rng, dr) {
   }
   ctx.beginPath(); ctx.arc(x, y0 + len + w0 * 0.3, w0 * 0.6, 0, 6.2832); ctx.fill(); /* the bead */
 }
+/* ---------- Text v2 (Dec 2026): the font crate + one renderer for preview and replay ----------
+   A v2 text op: { t:"t", v:2, x, y (CENTRE of the block), c, sz, op, txt (may hold \n), f,
+     rot?, b?, i?, al? ("l" | "r", centred when absent), ls? (letter spacing, em), lh? (line height, em),
+     arc? (degrees the longest line bends through; + arches up, − sags), ow? + oc? (outline, em + colour),
+     nf? (hollow: outline only, in c), sh? ("d" drop | "b" 3-D block | "g" glow) + sd? (em) + sc?,
+     c2? (fade: c at the top of each line → c2 at the bottom), dr / dw / dp / seed (drips, as before) }.
+   Ops without v:2 are the old single-line text and replay through the old branch untouched.
+   Fonts are Google Fonts loaded one family at a time, only when a mark or the picker needs it. */
+const FONT_LIST = ["Abel","Abril Fatface","Advent Pro|ital,wght@0,400;0,700;1,400;1,700","Afacad|ital,wght@0,400;0,700;1,400;1,700","Agbalumo","Aguafina Script","Akronim","Aladin","Albert Sans|ital,wght@0,400;0,700;1,400;1,700","Aldrich","Aleo|ital,wght@0,400;0,700;1,400;1,700","Alex Brush","Alfa Slab One","Alike Angular","Allerta Stencil","Allison","Allura","Almendra|ital,wght@0,400;0,700;1,400;1,700","Almendra Display","Almendra SC","Alumni Sans|ital,wght@0,400;0,700;1,400;1,700","Alumni Sans Collegiate One|ital,wght@0,400;1,400","Alumni Sans Inline One|ital,wght@0,400;1,400","Alumni Sans Pinstripe|ital,wght@0,400;1,400","Amatic SC|wght@400;700","Annie Use Your Telescope","Anonymous Pro|ital,wght@0,400;0,700;1,400;1,700","Anton","Antonio|wght@400;700","Anybody|ital,wght@0,400;0,700;1,400;1,700","Arbutus","Architects Daughter","Archivo Black","Archivo Narrow|ital,wght@0,400;0,700;1,400;1,700","Are You Serious","Arizonia","Arvo|ital,wght@0,400;0,700;1,400;1,700","Asset","Astloch|wght@400;700","Atomic Age","Audiowide","Averia Libre|ital,wght@0,400;0,700;1,400;1,700","Averia Serif Libre|ital,wght@0,400;0,700;1,400;1,700","Babylonica","Bacasime Antique","Bad Script","Bagel Fat One","Bahiana","Bahianita","Ballet","Baloo 2|wght@400;700","Baloo Bhai 2|wght@400;700","Balthazar","Bangers","Barlow Condensed|ital,wght@0,400;0,700;1,400;1,700","Barriecito","Barrio","Be Vietnam Pro|ital,wght@0,400;0,700;1,400;1,700","Beau Rivage","Bebas Neue","Bellefair","Berkshire Swash","Besley|ital,wght@0,400;0,700;1,400;1,700","Bevan|ital,wght@0,400;1,400","Big Shoulders Stencil|wght@400;700","Bigelow Rules","Bilbo Swash Caps","Birthstone","Birthstone Bounce","Bitcount Grid Double|wght@400;700","Bitcount Prop Double|wght@400;700","Bitcount Single|wght@400;700","Bitter|ital,wght@0,400;0,700;1,400;1,700","Black And White Picture","Black Han Sans","Black Ops One","Blaka","Blaka Hollow","Blaka Ink","Bodoni Moda|ital,wght@0,400;0,700;1,400;1,700","Bodoni Moda SC|ital,wght@0,400;0,700;1,400;1,700","Bonbon","Bonheur Royale","Boogaloo","Borel","Bowlby One","Bowlby One SC","Bree Serif","Bricolage Grotesque|wght@400;700","Bruno Ace","Bruno Ace SC","Brygada 1918|ital,wght@0,400;0,700;1,400;1,700","Bubblegum Sans","Bubbler One","Buda|wght@300","Bungee","Bungee Hairline","Bungee Inline","Bungee Outline","Bungee Shade","Bungee Spice","Bungee Tint","Butcherman","Butterfly Kids","Cabin Sketch|wght@400;700","Caesar Dressing","Cagliostro","Cantata One","Caprasimo","Caramel","Carattere","Cardo|wght@400;700","Carter One","Castoro Titling","Caudex|ital,wght@0,400;0,700;1,400;1,700","Caveat|wght@400;700","Caveat Brush","Cedarville Cursive","Chakra Petch|ital,wght@0,400;0,700;1,400;1,700","Changa One|ital,wght@0,400;1,400","Chango","Charm|wght@400;700","Charmonman|wght@400;700","Chela One","Cherish","Cherry Bomb One","Cherry Cream Soda","Chewy","Chicle","Chilanka","Chivo|ital,wght@0,400;0,700;1,400;1,700","Chonburi","Cinzel|wght@400;700","Cinzel Decorative|wght@400;700","Clicker Script","Climate Crisis","Codystar","Coiny","Combo","Comfortaa|wght@400;700","Comforter","Comforter Brush","Comic Neue|ital,wght@0,400;0,700;1,400;1,700","Comic Relief|wght@400;700","Coming Soon","Concert One","Condiment","Cookie","Corben|wght@400;700","Corinthia|wght@400;700","Cormorant Garamond|ital,wght@0,400;0,700;1,400;1,700","Cormorant Infant|ital,wght@0,400;0,700;1,400;1,700","Cormorant SC|wght@400;700","Cormorant Unicase|wght@400;700","Cormorant Upright|wght@400;700","Courgette","Courier Prime|ital,wght@0,400;0,700;1,400;1,700","Coustard|wght@400;900","Covered By Your Grace","Crafty Girls","Creepster","Crimson Text|ital,wght@0,400;0,700;1,400;1,700","Crushed","Cute Font","Cutive","Cutive Mono","DM Sans|ital,wght@0,400;0,700;1,400;1,700","DM Serif Display|ital,wght@0,400;1,400","DM Serif Text|ital,wght@0,400;1,400","Damion","Dancing Script|wght@400;700","Danfo","Darker Grotesque|wght@400;700","Darumadrop One","Dawning of a New Day","Days One","Dekko","Dela Gothic One","Delicious Handrawn","Della Respira","Devonshire","Diplomata","Diplomata SC","Do Hyeon","Dokdo","Dongle|wght@400;700","Dosis|wght@400;700","DotGothic16","Doto|wght@400;700","Dr Sugiyama","EB Garamond|ital,wght@0,400;0,700;1,400;1,700","Eagle Lake","East Sea Dokdo","Eater","Economica|ital,wght@0,400;0,700;1,400;1,700","Edu SA Beginner|wght@400;700","Electrolize","Elsie|wght@400;900","Elsie Swash Caps|wght@400;900","Emblema One","Emilys Candy","Encode Sans Condensed|wght@400;700","Encode Sans Expanded|wght@400;700","Engagement","Enriqueta|wght@400;700","Ephesis","Epilogue|ital,wght@0,400;0,700;1,400;1,700","Erica One","Estonia","Euphoria Script","Ewert","Exo 2|ital,wght@0,400;0,700;1,400;1,700","Explora","Familjen Grotesk|ital,wght@0,400;0,700;1,400;1,700","Fanwood Text|ital,wght@0,400;1,400","Fascinate","Fascinate Inline","Faster One","Federo","Felipa","Figtree|ital,wght@0,400;0,700;1,400;1,700","Finger Paint","Fira Code|wght@400;700","Fjalla One","Fjord One","Flamenco","Flavors","Fleur De Leah","Flow Block","Flow Circular","Flow Rounded","Foldit|wght@400;700","Fondamento|ital,wght@0,400;1,400","Fontdiner Swanky","Forum","Fraunces|ital,wght@0,400;0,700;1,400;1,700","Freckle Face","Fredericka the Great","Fredoka|wght@400;700","Frijole","Fruktur|ital,wght@0,400;1,400","Fugaz One","Fuggles","Funnel Display|wght@400;700","Fuzzy Bubbles|wght@400;700","Gabarito|wght@400;700","Gaegu|wght@400;700","Galindo","Gamja Flower","Gasoek One","Gemunu Libre|wght@400;700","Geo|ital,wght@0,400;1,400","Geologica|wght@400;700","Geostar","Geostar Fill","Germania One","Gilda Display","Give You Glory","Gloock","Gloria Hallelujah","Gluten|wght@400;700","Goblin One","Gochi Hand","Goldman|wght@400;700","Golos Text|wght@400;700","Gorditas|wght@400;700","Gothic A1|wght@400;700","Goudy Bookletter 1911","Graduate","Grand Hotel","Grandstander|ital,wght@0,400;0,700;1,400;1,700","Gravitas One","Great Vibes","Grechen Fuemen","Grenze Gotisch|wght@400;700","Grey Qo","Griffy","Gruppo","Gugi","Gupter|wght@400;700","Gwendolyn|wght@400;700","Habibi","Hachi Maru Pop","Hanalei","Hanalei Fill","Handjet|wght@400;700","Handlee","Hanken Grotesk|ital,wght@0,400;0,700;1,400;1,700","Henny Penny","Hepta Slab|wght@400;700","Herr Von Muellerhoff","Hi Melody","Hina Mincho","Hind|wght@400;700","Holtwood One SC","Homemade Apple","Honk","Host Grotesk|ital,wght@0,400;0,700;1,400;1,700","Hubot Sans|ital,wght@0,400;0,700;1,400;1,700","Hurricane","IBM Plex Mono|ital,wght@0,400;0,700;1,400;1,700","IM Fell DW Pica SC","IM Fell Double Pica|ital,wght@0,400;1,400","IM Fell English|ital,wght@0,400;1,400","IM Fell English SC","IM Fell French Canon SC","IM Fell Great Primer SC","Iceberg","Iceland","Imperial Script","Indie Flower","Inknut Antiqua|wght@400;700","Inria Serif|ital,wght@0,400;0,700;1,400;1,700","Inspiration","Instrument Sans|ital,wght@0,400;0,700;1,400;1,700","Instrument Serif|ital,wght@0,400;1,400","Inter|ital,wght@0,400;0,700;1,400;1,700","Irish Grover","Island Moments","Italiana","Italianno","Itim","Jacquard 12","Jacquard 12 Charted","Jacquard 24","Jacquarda Bastarda 9","Jacquarda Bastarda 9 Charted","Jaro","Jersey 10","Jersey 10 Charted","Jersey 15","Jersey 20","Jersey 25","JetBrains Mono|ital,wght@0,400;0,700;1,400;1,700","Jim Nightshade","Jolly Lodger","Josefin Sans|ital,wght@0,400;0,700;1,400;1,700","Josefin Slab|ital,wght@0,400;0,700;1,400;1,700","Jost|ital,wght@0,400;0,700;1,400;1,700","Joti One","Jua","Julius Sans One","Junge","Just Another Hand","Just Me Again Down Here","Kablammo","Kaisei Decol|wght@400;700","Kaisei Tokumin|wght@400;700","Kalam|wght@400;700","Kalnia Glaze|wght@400;700","Kameron|wght@400;700","Kanit|ital,wght@0,400;0,700;1,400;1,700","Kaushan Script","Kavivanar","Kavoon","Keania One","Kelly Slab","Kenia","Khand|wght@400;700","Kings","Kirang Haerang","Kiwi Maru","Klee One|wght@400;600","Knewave","Kode Mono|wght@400;700","Kolker Brush","Kosugi Maru","Kotta One","Kranky","Kreon|wght@400;700","Kristi","Krona One","Kumar One","Kumar One Outline","Kumbh Sans|wght@400;700","La Belle Aurore","Lacquer","Lakki Reddy","Lato|ital,wght@0,400;0,700;1,400;1,700","Lavishly Yours","League Gothic","League Script","League Spartan|wght@400;700","Leckerli One","Ledger","Lemon","Lexend|wght@400;700","Lexend Giga|wght@400;700","Lexend Peta|wght@400;700","Lexend Zetta|wght@400;700","Libre Barcode 128 Text","Libre Barcode 39 Text","Libre Baskerville|ital,wght@0,400;0,700;1,400;1,700","Libre Bodoni|ital,wght@0,400;0,700;1,400;1,700","Libre Caslon Display","Libre Caslon Text|wght@400;700","Licorice","Life Savers|wght@400;700","Lilita One","Lily Script One","Limelight","Linden Hill|ital,wght@0,400;1,400","Linefont|wght@400;700","Literata|ital,wght@0,400;0,700;1,400;1,700","Liu Jian Mao Cao","Lobster","Lobster Two|ital,wght@0,400;0,700;1,400;1,700","Londrina Outline","Londrina Shadow","Londrina Sketch","Londrina Solid|wght@400;900","Long Cang","Lora|ital,wght@0,400;0,700;1,400;1,700","Love Light","Love Ya Like A Sister","Loved by the King","Lovers Quarrel","Luckiest Guy","Lustria","Luxurious Script","M PLUS Rounded 1c|wght@400;700","Ma Shan Zheng","Macondo","Macondo Swash Caps","Major Mono Display","Mali|ital,wght@0,400;0,700;1,400;1,700","Manrope|wght@400;700","Mansalva","Manufacturing Consent","Marcellus","Marcellus SC","Marck Script","Margarine","Marhey|wght@400;700","Martian Mono|wght@400;700","Mate SC","McLaren","Mea Culpa","Meddon","MedievalSharp","Megrim","Meow Script","Merriweather|ital,wght@0,400;0,700;1,400;1,700","Metal Mania","Metamorphous","Michroma","Micro 5","Milonga","Miltonian","Miltonian Tattoo","Miniver","Miss Fajardose","Mitr|wght@400;700","Mochiy Pop One","Modak","Modern Antiqua","Mogra","Molle|ital,wght@0,400;1,400","Mona Sans|ital,wght@0,400;0,700;1,400;1,700","Monofett","Monoton","Monsieur La Doulaise","Montez","Montserrat|ital,wght@0,400;0,700;1,400;1,700","Montserrat Alternates|ital,wght@0,400;0,700;1,400;1,700","Moo Lah Lah","Moon Dance","Mouse Memoirs","Mr Dafoe","Mrs Saint Delafield","Mrs Sheppards","Ms Madi","Mukta|wght@400;700","My Soul","Mynerve","Mystery Quest","Nabla","Nanum Brush Script","Nanum Gothic|wght@400;700","Nanum Gothic Coding|wght@400;700","Nanum Pen Script","Neonderthaw","Nerko One","Neucha","New Rocker","New Tegomin","Newsreader|ital,wght@0,400;0,700;1,400;1,700","Niconne","Norican","Nosifer","Nothing You Could Do","Noto Serif|ital,wght@0,400;0,700;1,400;1,700","Noto Serif Display|ital,wght@0,400;0,700;1,400;1,700","Nova Cut","Nova Mono","Nova Round","Nova Square","Nunito|ital,wght@0,400;0,700;1,400;1,700","Oi","Ojuju|wght@400;700","Old Standard TT|wght@400;700","Oldenburg","Ole","Oleo Script|wght@400;700","Oleo Script Swash Caps|wght@400;700","Onest|wght@400;700","Oooh Baby","Open Sans|ital,wght@0,400;0,700;1,400;1,700","Orbit","Orbitron|wght@400;700","Oregano|ital,wght@0,400;1,400","Original Surfer","Oswald|wght@400;700","Outfit|wght@400;700","Over the Rainbow","Ovo","Oxanium|wght@400;700","Pacifico","Pangolin","Parisienne","Parkinsans|wght@400;700","Passero One","Passion One|wght@400;700","Passions Conflict","Pathway Gothic One","Patrick Hand","Patrick Hand SC","Pattaya","Patua One","Paytone One","Peralta","Permanent Marker","Petit Formal Script","Petrona|ital,wght@0,400;0,700;1,400;1,700","Piazzolla|ital,wght@0,400;0,700;1,400;1,700","Piedra","Pinyon Script","Pirata One","Pixelify Sans|wght@400;700","Plaster","Playball","Playfair|ital,wght@0,400;0,700;1,400;1,700","Playfair Display|ital,wght@0,400;0,700;1,400;1,700","Playfair Display SC|ital,wght@0,400;0,700;1,400;1,700","Playpen Sans|wght@400;700","Playwrite DE Grund","Playwrite IT Moderna","Playwrite US Trad","Plus Jakarta Sans|ital,wght@0,400;0,700;1,400;1,700","Podkova|wght@400;700","Poiret One","Poller One","Poly|ital,wght@0,400;1,400","Pompiere","Poor Story","Poppins|ital,wght@0,400;0,700;1,400;1,700","Potta One","Pragati Narrow|wght@400;700","Prata","Press Start 2P","Princess Sofia","Prompt|ital,wght@0,400;0,700;1,400;1,700","Protest Guerrilla","Protest Revolution","Protest Riot","Protest Strike","Puppies Play","Purple Purse","Quando","Quantico|ital,wght@0,400;0,700;1,400;1,700","Quicksand|wght@400;700","Quintessential","Qwigley","Qwitcher Grypen|wght@400;700","Racing Sans One","Radley|ital,wght@0,400;1,400","Rajdhani|wght@400;700","Rakkas","Raleway|ital,wght@0,400;0,700;1,400;1,700","Rammetto One","Rampart One","Ranchers","Rancho","Red Hat Display|ital,wght@0,400;0,700;1,400;1,700","Redacted Script|wght@400;700","Reddit Mono|wght@400;700","Reddit Sans|ital,wght@0,400;0,700;1,400;1,700","Redressed","Reenie Beanie","Reggae One","Rethink Sans|ital,wght@0,400;0,700;1,400;1,700","Revalia","Ribeye","Ribeye Marrow","Righteous","Risque","Road Rage","Roboto|ital,wght@0,400;0,700;1,400;1,700","Roboto Serif|ital,wght@0,400;0,700;1,400;1,700","Roboto Slab|wght@400;700","Rochester","Rock 3D","Rock Salt","RocknRoll One","Rokkitt|ital,wght@0,400;0,700;1,400;1,700","Romanesco","Rosarivo|ital,wght@0,400;1,400","Rouge Script","Rozha One","Rubik|ital,wght@0,400;0,700;1,400;1,700","Rubik 80s Fade","Rubik Beastly","Rubik Broken Fax","Rubik Bubbles","Rubik Burned","Rubik Dirt","Rubik Distressed","Rubik Doodle Shadow","Rubik Gemstones","Rubik Glitch","Rubik Glitch Pop","Rubik Iso","Rubik Lines","Rubik Maps","Rubik Marker Hatch","Rubik Maze","Rubik Microbe","Rubik Mono One","Rubik Moonrocks","Rubik Pixels","Rubik Puddles","Rubik Scribble","Rubik Spray Paint","Rubik Storm","Rubik Vinyl","Rubik Wet Paint","Ruda|wght@400;700","Rufina|wght@400;700","Ruge Boogie","Rum Raisin","Ruslan Display","Russo One","Ruthie","Rye","SUSE|ital,wght@0,400;0,700;1,400;1,700","Sacramento","Saira Extra Condensed|wght@400;700","Saira Stencil One","Salsa","Sancreek","Sansita|ital,wght@0,400;0,700;1,400;1,700","Sansita Swashed|wght@400;700","Sarabun|ital,wght@0,400;0,700;1,400;1,700","Sarina","Sassy Frass","Satisfy","Sawarabi Gothic","Schibsted Grotesk|ital,wght@0,400;0,700;1,400;1,700","Schoolbell","Seaweed Script","Sedan SC","Sedgwick Ave","Sedgwick Ave Display","Sen|wght@400;700","Send Flowers","Sevillana","Seymour One","Shadows Into Light","Shadows Into Light Two","Shalimar","Shantell Sans|ital,wght@0,400;0,700;1,400;1,700","Share|ital,wght@0,400;0,700;1,400;1,700","Share Tech Mono","Shippori Antique","Shippori Mincho B1|wght@400;700","Shojumaru","Short Stack","Shrikhand","Sigmar","Sigmar One","Signika|wght@400;700","Silkscreen|wght@400;700","Simonetta|ital,wght@0,400;0,900;1,400;1,900","Single Day","Sirin Stencil","Six Caps","Sixtyfour","Sixtyfour Convergence","Slabo 27px","Slackey","Slackside One","Smokum","Smooch","Smooch Sans|wght@400;700","Sniglet|wght@400;800","Snowburst One","Sofia","Sofia Sans Extra Condensed|ital,wght@0,400;0,700;1,400;1,700","Solitreo","Sometype Mono|ital,wght@0,400;0,700;1,400;1,700","Sonsie One","Sora|wght@400;700","Sorts Mill Goudy|ital,wght@0,400;1,400","Sour Gummy|ital,wght@0,400;0,700;1,400;1,700","Source Serif 4|ital,wght@0,400;0,700;1,400;1,700","Space Grotesk|wght@400;700","Space Mono|ital,wght@0,400;0,700;1,400;1,700","Special Elite","Spectral|ital,wght@0,400;0,700;1,400;1,700","Spicy Rice","Spirax","Splash","Squada One","Square Peg","Sriracha","Staatliches","Stalemate","Stalinist One","Stardos Stencil|wght@400;700","Stick","Stint Ultra Expanded","Stoke","Style Script","Stylish","Sue Ellen Francisco","Sunshiney","Supermercado One","Suranna","Swanky and Moo Moo","Syncopate|wght@400;700","Syne|wght@400;700","Syne Mono","Tangerine|wght@400;700","Tapestry","Teko|wght@400;700","Tektur|wght@400;700","Tenor Sans","Texturina|ital,wght@0,400;0,700;1,400;1,700","The Girl Next Door","The Nautigal|wght@400;700","Tillana|wght@400;700","Tilt Neon","Tilt Prism","Tilt Warp","Tinos|ital,wght@0,400;0,700;1,400;1,700","Tiny5","Tiro Devanagari Hindi|ital,wght@0,400;1,400","Titan One","Titillium Web|ital,wght@0,400;0,700;1,400;1,700","Tomorrow|ital,wght@0,400;0,700;1,400;1,700","Tourney|ital,wght@0,400;0,700;1,400;1,700","Trade Winds","Train One","Trirong|ital,wght@0,400;0,700;1,400;1,700","Trispace|wght@400;700","Trochut|wght@400;700","Trykker","Turret Road|wght@400;700","Twinkle Star","Ultra","Unbounded|wght@400;700","Uncial Antiqua","Underdog","Unica One","UnifrakturCook|wght@700","UnifrakturMaguntia","Unkempt|wght@400;700","Unlock","Updock","Urbanist|ital,wght@0,400;0,700;1,400;1,700","VT323","Vampiro One","Varela Round","Varta|wght@400;700","Vast Shadow","Vibur","Victor Mono|ital,wght@0,400;0,700;1,400;1,700","Vidaloka","Viga","Vollkorn|ital,wght@0,400;0,700;1,400;1,700","Vollkorn SC|wght@400;700","Vujahday Script","Waiting for the Sunrise","Wallpoet","Walter Turncoat","Warnes","Water Brush","Waterfall","Wavefont|wght@400;700","Wellfleet","Wendy One","Whisper","WindSong","Wire One","Wix Madefor Display|wght@400;700","Work Sans|ital,wght@0,400;0,700;1,400;1,700","Workbench","Xanh Mono|ital,wght@0,400;1,400","Yanone Kaffeesatz|wght@400;700","Yatra One","Yellowtail","Yeon Sung","Yeseva One","Yesteryear","Yomogi","Young Serif","Yrsa|ital,wght@0,400;0,700;1,400;1,700","Yuji Boku","Yuji Mai","Yuji Syuku","Yusei Magic","Zain|wght@400;700","Zen Antique","Zen Antique Soft","Zen Dots","Zen Kurenaido","Zen Loop|ital,wght@0,400;1,400","Zen Maru Gothic|wght@400;700","Zen Tokyo Zoo","Zeyada","Zhi Mang Xing","Zilla Slab|ital,wght@0,400;0,700;1,400;1,700","Zilla Slab Highlight|wght@400;700"];
+const FONT_CATS = {"street":[531,363,635,615,454,662,661,602,376,632,624,631,616,634,630,613,617,627,53,417,127,747,95,99,97,98,410,408,407,409,563,562,564,565,158,588,477,116,221,689,678,679,677,581,207,365,262,233,171,48,47,56,55,128,398,522,112,579,46,177,603,589,556,580,184,192,807,820,404,421,411,465,135,498,4,108,249,73,360,801,284,283,427,628,611,618,633],"gothic":[765,764,537,484,443,274,324,322,325,737,17,18,19,439,761,255,240,359,133,191,422,423,105,303,304,302,301,38,428,76,77,78,448,449,640,356,732,625,7,334,219,232,65,695,198,571,587,444,447,106,311,553],"horror":[160,489,102,193,335,239,276,288,475,535,751,377,236,226,317,709,200,762,614,619,626,621,610,612,623,622,707,822,6,368,638,725,819,339,595,567,470,592,593,691,485,808,170,596,660,273,409,620,345,629,771,690,173,804,282],"retro":[460,215,216,217,594,85,86,12,1,759,120,675,405,406,517,800,400,550,440,218,278,574,385,763,539,717,308,307,251,253,254,277,459,136,432,511,247,265,123,39,81,103,138,225,357,450,457,493,495,496,501,521,530,591,653,666,665,700,726,755,785,790,752,719,453,810,185,741,742,743,296,476,100,101,349,231,750,50,238,694,83,92,125,126,137,145,148,162,175,241,268,271,294,354,355,363,371,399,414,436,467,488,503,504,529,551,527,639,648,649,643,210,181,182,774,677,710,712,720,799,577,775,803,468,169,269,383,540,61,352,155,147,655,199,203,30,37,63,157,261,455,475,581,579,640,767,789,818,816,96],"pixel":[559,770,681,538,745,328,330,331,332,446,285,187,188,686,687,796,71,69,70,509,40,729,445,424,494,672,706,797,731,364,757,569,516,783,814,9,196,749,263,118,211,576,734,508,89,90,250,308,75,647,718,14,684,64,391,390,229,228,230,584,402,788,165,156,26,300,333,222,479,699,434,776,585,459,629,253,499,327,323,326,329,48],"script":[272,536,16,11,645,519,170,352,655,468,469,290,461,642,438,381,320,607,487,431,66,532,572,35,134,209,416,5,67,68,49,664,792,786,791,781,768,739,711,713,566,523,502,506,481,437,379,318,313,275,227,208,205,140,141,124,109,43,34,299,309,396,413,419,466,473,471,573,654,692,733,758,787,82,110,149,189,212,280,365,441,470,601,669,722,15,58,121,122,696,659,716,451,457,462,490,295,375,117,174,819,370,45,588,600,605,582,587,800,517,405,732,665,203,180,146,103,81,84,547,546,545],"hand":[115,310,667,668,525,526,31,259,348,343,782,658,724,415,514,728,159,25,344,257,738,176,246,24,480,676,784,766,129,178,104,237,144,518,544,142,143,291,248,683,362,670,286,483,714,321,425,270,260,195,244,242,631,368,725,638,723,554,163,340,183,804,815,361,127,694,602,531,158,262,474,396,698,482,510,377,353,456,433,409,661,775,740,93,397,200,560,607,592,517,116,173,690,282,809,812,346],"serif":[542,543,132,150,153,154,190,79,392,167,1,802,608,258,235,805,315,72,36,599,161,500,707,394,319,429,430,234,60,256,131,727,197,777,558,492,708,486,412,442,821,12,63,759,400,643,268,294,552,637,702,267,401,214,111,114,753,152,151,80,393,168,87,528,688,604,337,13,42,41,303,305,306,17,200,367,94,179,435,52,721,756,224,281,342,384,418,515,533,549,568,575,606,682,779,780,806,113,133,541,44,279,737,761,744,156,164,369,289,10,62,91,534,403,598,704,491,395,107,204,312,350,674,813,347,292,673],"sans":[59,27,512,32,463,555,316,597,705,730,760,380,223,715,734,54,28,685,646,522,529,398,238,497,570,139,772,641,74,513,386,701,426,166,795,578,336,341,736,371,186,338,769,351,748,119,33,524,194,693,697,29,20,22,23,21,85,177,609,627,378,507,464,460,445,729,277,550,440,793,2,0,358,557,798,53,50,130,583,548,220,505,88,314,657,213,287,8,206,57,202,201,650,651,382,374,387,388,389,135,752,743,172,245,264,252,794,590,3,586,243,297,520,703,811,644,458,298,778,636,574,712,95,410,452,561,652,680,663,671,735,754,773,817,420,366,656,478,266,183,340,46,372,373,51,293,472,746,799],"west":[643,649,210,691,181,182,294,774,268,75,718,647,14,684,64,199,355,783,569,707,12,759,63,30,37,261,271,551,608,120,216,97,99,408,617,22,460,539,373,98,407,580,283,593,77,742,818,752,237,104,357,717,640,217,6,136,226,489,625,622,623,322,750,231,476,296,100,687,23,391,229,584,402,788,796,345,465,498,601,620,610,621,612,822,253,459,102,193]};
+const FONT_SPEC = new Map(FONT_LIST.map((s) => { const i = s.indexOf("|"); return i < 0 ? [s, ""] : [s.slice(0, i), s.slice(i + 1)]; }));
+const FONT_NAMES = [...FONT_SPEC.keys()];
+const FONT_ALIAS = { "Calligraffiti": "Calligraffitti" }; /* the old roster spelled it wrong, so it never loaded */
+const FONT_HEAD = new Set(["Knewave", "Modak", "Permanent Marker", "Rubik Dirt", "Rubik Wet Paint", "Calligraffitti", "Lacquer", "Rock Salt", "Sedgwick Ave", "Sedgwick Ave Display", "Wallpoet"]);
+const famOf = (f) => { f = FONT_ALIAS[f] || f; return /^[\w ]{1,48}$/.test(f) ? f : "Permanent Marker"; };
+const fontCss = new Map(), faceDone = new Set();
+function ensureFont(fam) {
+  if (FONT_HEAD.has(fam)) return Promise.resolve();
+  let p = fontCss.get(fam);
+  if (!p) {
+    const sp = FONT_SPEC.get(fam);
+    p = new Promise((res) => {
+      const l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=" + fam.replace(/ /g, "+") + (sp ? ":" + sp : "") + "&display=swap";
+      l.onload = l.onerror = () => res();
+      document.head.appendChild(l);
+    });
+    fontCss.set(fam, p);
+  }
+  return p;
+}
+/* resolves once the face can be drawn with (or after 6 s, so a slow font never jams the wall's queue) */
+function loadFace(fam, b, i, txt) {
+  const plain = !txt || /^[\x20-\x7e\n]*$/.test(txt); /* other scripts live in their own font files */
+  const key = fam + (b ? "|b" : "") + (i ? "|i" : "");
+  if (plain && faceDone.has(key)) return Promise.resolve();
+  const go = ensureFont(fam)
+    .then(() => document.fonts.load((i ? "italic " : "") + (b ? "bold " : "") + "40px '" + fam + "'", plain ? "Aa" : txt))
+    .then(() => { if (plain) faceDone.add(key); }, () => {});
+  return Promise.race([go, new Promise((r) => setTimeout(r, 6000))]);
+}
+/* ops come off the network: clamp everything before it reaches the canvas */
+function normText(o) {
+  const cl = (v, a, b, d) => { v = +v; return isFinite(v) ? Math.min(b, Math.max(a, v)) : d; };
+  const n = {
+    x: cl(o.x, -1e5, 1e5, 0), y: cl(o.y, -1e5, 1e5, 0), c: String(o.c || "#000"), sz: cl(o.sz, 4, 1600, 40), op: cl(o.op, 0, 1, 1),
+    txt: String(o.txt == null ? "" : o.txt).slice(0, 600), f: famOf(String(o.f || "")), rot: cl(o.rot, -7, 7, 0),
+    b: o.b ? 1 : 0, i: o.i ? 1 : 0, al: (o.al === "l" || o.al === "r") ? o.al : "c",
+    ls: cl(o.ls, -0.3, 3, 0), lh: cl(o.lh, 0.5, 4, 1.15), arc: cl(o.arc, -360, 360, 0),
+    ow: cl(o.ow, 0, 0.4, 0), oc: String(o.oc || "#000"), nf: o.nf ? 1 : 0,
+    sh: (o.sh === "d" || o.sh === "b" || o.sh === "g") ? o.sh : "", sd: cl(o.sd, 0, 0.6, 0.08), sc: String(o.sc || "#000"),
+    c2: o.c2 ? String(o.c2) : null,
+    dr: cl(o.dr, 0, 3, 0), dw: cl(o.dw, 0, 200, 0), dp: Array.isArray(o.dp) ? o.dp.slice(0, 400) : null, seed: o.seed >>> 0,
+  };
+  if (n.nf && n.ow < 0.01) n.ow = 0.03;
+  return n;
+}
+const tMeas = document.createElement("canvas").getContext("2d");
+const tFont = (o) => (o.i ? "italic " : "") + (o.b ? "bold " : "") + o.sz + "px '" + o.f + "', sans-serif";
+const tSeg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+const graphemes = (s) => tSeg ? Array.from(tSeg.segment(s), (x) => x.segment) : Array.from(s);
+/* where every line (and, when spaced or bent, every letter) sits, in the block's own frame:
+   origin = the block's centre, x right, y down. box = the tight frame the handles sit on. */
+function textLayout(o) {
+  tMeas.font = tFont(o);
+  const ls = o.ls * o.sz, lh = o.lh * o.sz, per = ls !== 0 || o.arc !== 0;
+  const lines = o.txt.split("\n").map((s) => {
+    if (!per) return { s, w: tMeas.measureText(s).width };
+    const ch = graphemes(s), adv = [];
+    let acc = "", prev = 0;
+    for (const c of ch) { acc += c; const w = tMeas.measureText(acc).width; adv.push(w - prev); prev = w; }
+    return { s, ch, adv, w: prev + ls * Math.max(0, ch.length - 1) };
+  });
+  const n = lines.length, Wd = Math.max(1, ...lines.map((l) => l.w));
+  const R = o.arc ? Wd / (Math.abs(o.arc) * Math.PI / 180) : 0, up = o.arc > 0;
+  const hh = o.sz * 0.6;
+  let x0 = -Wd / 2, x1 = Wd / 2, y0 = -(lh * (n - 1)) / 2 - hh, y1 = (lh * (n - 1)) / 2 + hh;
+  if (o.arc) { x0 = y0 = Infinity; x1 = y1 = -Infinity; }
+  lines.forEach((l, li) => {
+    l.y = (li - (n - 1) / 2) * lh;
+    l.x = o.al === "l" ? -Wd / 2 : o.al === "r" ? Wd / 2 - l.w : -l.w / 2;
+    if (!o.arc) return;
+    /* on a circle: + arches up (centre below the text), − sags (centre above) */
+    const Rl = up ? R - l.y : R + l.y;
+    l.g = [];
+    let x = l.x;
+    l.ch.forEach((c, i) => {
+      const th = (x + l.adv[i] / 2) / R;
+      const px = Rl * Math.sin(th), py = up ? R - Rl * Math.cos(th) : -R + Rl * Math.cos(th);
+      l.g.push(px, py, up ? th : -th, Rl > o.sz * 0.25 ? 1 : 0);
+      const e = hh + l.adv[i] / 2;
+      x0 = Math.min(x0, px - e); x1 = Math.max(x1, px + e); y0 = Math.min(y0, py - e); y1 = Math.max(y1, py + e);
+      x += l.adv[i] + ls;
+    });
+  });
+  if (!isFinite(x0)) { x0 = -hh; x1 = hh; y0 = -hh; y1 = hh; }
+  const pad = o.sz * 0.3 + o.ow * o.sz + (o.sh ? o.sd * o.sz * (o.sh === "g" ? 2.4 : 1) : 0) + 2;
+  return { lines, ls, box: [x0, y0, x1, y1], pad };
+}
+/* draws the block around (0, 0); the caller has already moved / turned the context.
+   k = device pixels per wall pixel (only the glow and the 3-D steps need it). */
+function paintText(cx, o, lay, k) {
+  cx.font = tFont(o);
+  cx.textBaseline = "middle";
+  cx.lineJoin = "round"; cx.lineCap = "round";
+  const sz = o.sz, ow = o.ow * sz, sd = o.sd * sz, ls = lay.ls;
+  const each = (fn) => {
+    for (const l of lay.lines) {
+      if (!l.ch) { cx.textAlign = "left"; fn(l.s, l.x, l.y); continue; }
+      if (l.g) {
+        cx.textAlign = "center";
+        for (let i = 0; i < l.ch.length; i++) {
+          if (!l.g[i * 4 + 3]) continue;
+          cx.save(); cx.translate(l.g[i * 4], l.g[i * 4 + 1]); cx.rotate(l.g[i * 4 + 2]);
+          fn(l.ch[i], 0, 0);
+          cx.restore();
+        }
+      } else {
+        cx.textAlign = "left";
+        let x = l.x;
+        for (let i = 0; i < l.ch.length; i++) { fn(l.ch[i], x, l.y); x += l.adv[i] + ls; }
+      }
+    }
+  };
+  /* the whole shape (outline + letters) in one flat colour — what a shadow is made of */
+  const sil = (col, dx, dy) => {
+    cx.save(); cx.translate(dx, dy);
+    cx.fillStyle = col; cx.strokeStyle = col; cx.lineWidth = ow * 2;
+    each((s, x, y) => { if (ow > 0) cx.strokeText(s, x, y); if (!o.nf) cx.fillText(s, x, y); });
+    cx.restore();
+  };
+  if (o.sh === "d") sil(o.sc, sd * 0.7, sd * 0.7);
+  else if (o.sh === "b") {
+    const n = Math.min(90, Math.max(2, Math.ceil(sd * 0.7 * k)));
+    for (let j = n; j >= 1; j--) sil(o.sc, sd * 0.7 * j / n, sd * 0.7 * j / n);
+  } else if (o.sh === "g") {
+    cx.save(); cx.shadowColor = o.sc; cx.shadowBlur = sd * 1.6 * k;
+    sil(o.sc, 0, 0); sil(o.sc, 0, 0);
+    cx.restore();
+  }
+  if (ow > 0) {
+    cx.strokeStyle = o.nf ? o.c : o.oc; cx.lineWidth = ow * 2;
+    each((s, x, y) => cx.strokeText(s, x, y));
+  }
+  if (!o.nf) {
+    each((s, x, y) => {
+      let fill = o.c;
+      if (o.c2) {
+        try {
+          const g = cx.createLinearGradient(0, y - sz * 0.42, 0, y + sz * 0.42);
+          g.addColorStop(0, o.c); g.addColorStop(1, o.c2);
+          fill = g;
+        } catch (e) {}
+      }
+      cx.fillStyle = fill;
+      cx.fillText(s, x, y);
+    });
+  }
+}
+const textDripCol = (o) => o.nf ? o.c : o.ow > 0 ? o.oc : (o.c2 || o.c);
+/* the finished text (shadow, outline, letters, drips) inked solid on its own canvas.
+   k = canvas pixels per wall pixel; clip = [x0, y0, x1, y1] on the wall, or null.
+   Returns { cv, x0, y0, w, h } in wall units, or null when nothing of it is inside clip. */
+function textRaster(o, k, clip) {
+  const lay = textLayout(o), [bx0, by0, bx1, by1] = lay.box, p = lay.pad;
+  const co = Math.cos(o.rot), si = Math.sin(o.rot);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [lx, ly] of [[bx0 - p, by0 - p], [bx1 + p, by0 - p], [bx0 - p, by1 + p], [bx1 + p, by1 + p]]) {
+    const x = o.x + lx * co - ly * si, y = o.y + lx * si + ly * co;
+    x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+  }
+  const drips = o.dp && o.dp.length && o.dw > 0 && o.dr > 0;
+  if (drips) {
+    const reach = (o.dw * 11) * o.dr + o.dw * 2;
+    for (let j = 0; j + 1 < o.dp.length; j += 2) {
+      x0 = Math.min(x0, o.dp[j] - reach * 0.4 - o.dw * 3); x1 = Math.max(x1, o.dp[j] + reach * 0.4 + o.dw * 3);
+      y1 = Math.max(y1, o.dp[j + 1] + reach);
+    }
+  }
+  if (clip) { x0 = Math.max(clip[0], x0); y0 = Math.max(clip[1], y0); x1 = Math.min(clip[2], x1); y1 = Math.min(clip[3], y1); }
+  x0 = Math.floor(x0); y0 = Math.floor(y0); x1 = Math.ceil(x1); y1 = Math.ceil(y1);
+  if (!(x1 > x0 && y1 > y0)) return null;
+  const area = (x1 - x0) * (y1 - y0) * k * k;
+  if (area > 16e6) k *= Math.sqrt(16e6 / area);
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.ceil((x1 - x0) * k)); cv.height = Math.max(1, Math.ceil((y1 - y0) * k));
+  const cx = cv.getContext("2d");
+  cx.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
+  cx.save();
+  cx.translate(o.x, o.y); cx.rotate(o.rot);
+  paintText(cx, o, lay, k);
+  cx.restore();
+  if (drips) { cx.fillStyle = textDripCol(o); drawTextDrips(cx, o); }
+  return { cv, x0, y0, w: x1 - x0, h: y1 - y0, k };
+}
+/* where a v2 text's runs start — same idea as before: every downward-facing edge of the
+   ink (letters + outline, as they sit on the wall, so turned text still drips straight
+   down) is a candidate and a seeded roll picks which ones run. */
+function textDripAnchors2(o, dr, seed) {
+  const m = Object.assign({}, o, { c: "#000", oc: "#000", c2: null, sh: "", dp: null });
+  const lay = textLayout(m), [bx0, by0, bx1, by1] = lay.box;
+  const k0 = Math.min(1, Math.sqrt(6e6 / Math.max(1, (bx1 - bx0 + 2 * lay.pad) * (by1 - by0 + 2 * lay.pad) * 2)));
+  const r0 = textRaster(m, k0, null);
+  if (!r0) return { dp: [], dw: 0 };
+  const cw = r0.cv.width, ch = r0.cv.height, k = r0.k;
+  const a = r0.cv.getContext("2d").getImageData(0, 0, cw, ch).data;
+  const r = Math.max(1.5, o.sz * 0.065);
+  const step = Math.max(1, Math.round(r * 1.1 * k));
+  const prob = Math.min(0.85, 0.09 * dr);
+  const out = [];
+  let n = 0;
+  for (let x = Math.floor(step / 2); x < cw; x += step) {
+    for (let y = 0; y < ch - 1; y++) {
+      if (a[(y * cw + x) * 4 + 3] >= 128 && a[((y + 1) * cw + x) * 4 + 3] < 128) {
+        const rng = mulberry32((seed + n * 7 + 3) >>> 0);
+        n++;
+        if (rng() < prob) out.push(Math.round(r0.x0 + x / k), Math.round(r0.y0 + (y + 1) / k));
+      }
+    }
+  }
+  if (out.length > 160) {
+    const keep = [], mm = out.length / 2;
+    for (let j = 0; j < 80; j++) { const i = Math.floor(j * mm / 80) * 2; keep.push(out[i], out[i + 1]); }
+    return { dp: keep, dw: r };
+  }
+  return { dp: out, dw: r };
+}
 /* ---------- dripping text ----------
    Where the runs start is worked out ONCE, when the text is stamped: the text is
    rasterised and every downward-facing edge (ink above, bare wall below — in wall
@@ -1169,7 +1534,7 @@ function dripRun(ctx, px, py, r, rng, dr) {
    every browser replays exactly the same drips even if its font rendering differs.
    op: dr = runniness, dw = run radius, dp = [x, y, ...] anchors, seed. */
 function textFont(o) {
-  return o.f ? o.sz + "px '" + o.f + "', cursive" : "bold " + o.sz + "px 'Arial Black', Arial, sans-serif";
+  return o.f ? o.sz + "px '" + (FONT_ALIAS[o.f] || o.f) + "', cursive" : "bold " + o.sz + "px 'Arial Black', Arial, sans-serif";
 }
 /* the rotated text's box on the wall */
 function textBounds(o) {
@@ -1183,43 +1548,6 @@ function textBounds(o) {
     x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
   }
   return { x0: Math.floor(x0), y0: Math.floor(y0), x1: Math.ceil(x1), y1: Math.ceil(y1) };
-}
-function textDripAnchors(o, dr, seed) {
-  const b = textBounds(o), bw = b.x1 - b.x0, bh = b.y1 - b.y0;
-  const k = Math.min(1, Math.sqrt(6e6 / Math.max(1, bw * bh)));
-  const cw = Math.max(1, Math.ceil(bw * k)), ch = Math.max(2, Math.ceil(bh * k));
-  const c = document.createElement("canvas");
-  c.width = cw; c.height = ch;
-  const cx = c.getContext("2d", { willReadFrequently: true });
-  cx.scale(k, k);
-  cx.translate(o.x - b.x0, o.y - b.y0);
-  cx.rotate(o.rot || 0);
-  cx.font = textFont(o);
-  cx.textBaseline = "middle";
-  cx.fillStyle = "#000";
-  cx.fillText(o.txt, 0, 0);
-  const a = cx.getImageData(0, 0, cw, ch).data;
-  const r = Math.max(1.5, o.sz * 0.065);
-  const step = Math.max(1, Math.round(r * 1.1 * k));
-  const prob = Math.min(0.85, 0.09 * dr);
-  const out = [];
-  let n = 0;
-  for (let x = Math.floor(step / 2); x < cw; x += step) {
-    for (let y = 0; y < ch - 1; y++) {
-      if (a[(y * cw + x) * 4 + 3] >= 128 && a[((y + 1) * cw + x) * 4 + 3] < 128) {
-        const rng = mulberry32((seed + n * 7 + 3) >>> 0);
-        n++;
-        if (rng() < prob) out.push(Math.round(b.x0 + x / k), Math.round(b.y0 + (y + 1) / k));
-      }
-    }
-  }
-  /* keep it sane on long lines: at most 80 runs, spread evenly */
-  if (out.length > 160) {
-    const keep = [], m = out.length / 2;
-    for (let j = 0; j < 80; j++) { const i = Math.floor(j * m / 80) * 2; keep.push(out[i], out[i + 1]); }
-    return { dp: keep, dw: r };
-  }
-  return { dp: out, dw: r };
 }
 function drawTextDrips(ctx, o) {
   const r = o.dw, dr = o.dr, dp = o.dp;
@@ -1751,7 +2079,7 @@ function beginGifEdit(inst) {
   pbFlip.checked = !!o.fl;
   pbUnderRow.style.display = "";
   pbNegRow.style.display = "none"; pbStRow.style.display = "none"; pbNobgRow.style.display = "none";
-  pbLasso.style.display = "none";
+  pbLasso.style.display = "none"; pbCopy.style.display = "none"; /* a GIF / video is not one picture */
   pbRoute.style.display = "";
   if (o.rt) {
     placing.route = { p: o.rt.p, ts: Date.now() };
@@ -2142,9 +2470,24 @@ async function replayBgErase() {
 async function applyOp(o) {
   if (o.t === "gm") { applyGifEdit(o); if (!batch) render(); return; } /* an edit isn't a new mark */
   if (o.t === "f") { floodFill(paintCtx, o.x, o.y, o.c); }
+  else if (o.t === "t" && o.v === 2) {
+    /* Text v2: inked solid on its own canvas (shadow, outline, letters, drips), then laid
+       on at the mark's opacity — so see-through text never doubles up where parts overlap */
+    const n = normText(o);
+    await loadFace(n.f, n.b, n.i, n.txt);
+    const r = textRaster(n, 1, [0, 0, W, H]);
+    if (r) {
+      paintCtx.globalAlpha = n.op;
+      paintCtx.drawImage(r.cv, r.x0, r.y0, r.w, r.h);
+      paintCtx.globalAlpha = 1;
+    }
+  }
   else if (o.t === "t") {
-    /* o.f = graffiti font family (Graff Text tool); o.rot = radians around the anchor */
-    if (o.f) { try { await document.fonts.load(o.sz + "px '" + o.f + "'"); } catch (e) {} }
+    /* the old single-line text. o.f = font family; o.rot = radians around the anchor (left-middle) */
+    if (o.f) {
+      const fam = famOf(String(o.f));
+      try { await Promise.race([ensureFont(fam).then(() => document.fonts.load(o.sz + "px '" + fam + "'")), new Promise((r) => setTimeout(r, 6000))]); } catch (e) {}
+    }
     const drips = o.dp && o.dp.length && o.dw > 0 && o.dr > 0;
     if (drips && o.op < 1) {
       /* see-through dripping text: ink it solid on a scratch canvas first, so the
@@ -2407,7 +2750,7 @@ display.addEventListener("pointerdown", (e) => {
     }
     dragging = false;
     rotating = null; scaling = null;
-    genDrag = null;
+    genDrag = null; txDrag = null;
     if (placing) { placing.lassoPts = null; placing.routePts = null; }
     startPinch();
     return;
@@ -2458,7 +2801,7 @@ display.addEventListener("pointerdown", (e) => {
     display.classList.add("panning");
     return;
   }
-  if (tool === "text") { beginText(e.clientX, e.clientY, x, y, true); return; }
+  if (tool === "text") { textPointerDown(e); return; }
   if (tool === "image") { fileInput.click(); return; }
   if (tool === "gif") {
     const hit = gifAt(x, y);
@@ -2524,6 +2867,8 @@ display.addEventListener("pointermove", (e) => {
     render();
     return;
   }
+  if (txDrag) { textPointerMove(e); return; }
+  if (tool === "text" && !placing && e.pointerType === "mouse" && !activePts.size) textHover(e);
   if (placing && placing.routePts) {
     const [rx, ry] = toWallRaw(e);
     const a = placing.routePts;
@@ -2725,7 +3070,7 @@ function pointerEnd(e) {
   if (activePts.size === 0) {
     dragging = false;
     rotating = null; scaling = null;
-    genDrag = null;
+    genDrag = null; txDrag = null;
     if (placing && placing.routePts) {
       const pts = placing.routePts;
       placing.routePts = null; placing.routeAnchor = null;
@@ -2897,15 +3242,29 @@ function pickColor(x, y) {
   }
 }
 
-/* text tools: inline input at the click point — Enter stamps it onto the wall, Esc cancels.
-   Graff Text picks a random graffiti font per hit; the font rides in the op (f) so it
-   replays identically for everyone. */
-const GRAFF_FONTS = ["Permanent Marker", "Knewave", "Rubik Wet Paint", "Rubik Dirt", "Modak"];
-/* warm the whole crate of fonts once things settle, so previews + replays are instant */
-setTimeout(() => { GRAFF_FONTS.forEach(f => document.fonts.load("32px '" + f + "'").catch(() => {})); }, 1500);
-let textBox = null;
-/* text rotation: slider in the toolbox, live CSS preview on the input, stamped into the op */
+/* ---------- Text tool (v2) ----------
+   Type in the bar; the words show live on the wall exactly as they'll be painted (same
+   renderer as replay). Click the wall to put them somewhere, drag to move, a corner to
+   size, the round knob to turn. Enter (or ✓) paints them. The style rides in the op. */
+const TX_DEF = { f: "Permanent Marker", every: 0, b: 0, i: 0, up: 0, al: "c", ls: 0, lh: 1.15, arc: 0,
+                 ow: 0, oc: "#000000", nf: 0, sh: "", sd: 0.08, sc: "#000000", g: 0, c2: "#ff2d95" };
+const TS = Object.assign({}, TX_DEF);
+try { Object.assign(TS, JSON.parse(localStorage.getItem("graff.text") || "{}")); } catch (e) {}
+if (!FONT_SPEC.has(TS.f)) TS.f = TX_DEF.f;
+let txRecent = [];
+try { txRecent = JSON.parse(localStorage.getItem("graff.textRecent") || "[]").filter((f) => FONT_SPEC.has(f)).slice(0, 24); } catch (e) {}
+const saveTS = () => { try { localStorage.setItem("graff.text", JSON.stringify(TS)); } catch (e) {} };
+const TX_COARSE = window.matchMedia("(pointer: coarse)").matches;
+/* fonts the dice never lands on: fun to pick on purpose, unreadable by accident */
+const TX_NODICE = new Set(["Libre Barcode 39 Text", "Libre Barcode 128 Text", "Flow Circular", "Flow Block", "Flow Rounded", "Redacted Script", "Linefont", "Wavefont"]);
+let textBox = null;  /* truthy while typed words are waiting to be stamped (the auto-updater checks it) */
+let txPos = null;    /* the block's centre on the wall; null = middle of the view until first typed / clicked */
+let txDrag = null, txCache = null;
+let txSize = 40, txOtherSize = 12; /* the Size slider's two memories: Text's and every other tool's */
 let trot = 0, textDrip = 0; /* textDrip: Runniness for text (0 = clean letters), kept apart from the brush's */
+const textBar = document.getElementById("text-bar"), txIn = document.getElementById("tx-in");
+const txFontBtn = document.getElementById("tx-font"), fontPanel = document.getElementById("font-panel");
+const fpGrid = document.getElementById("fp-grid"), fpQ = document.getElementById("fp-q"), fpCats = document.getElementById("fp-cats");
 const trotEl = document.getElementById("trot");
 trotEl.addEventListener("input", () => {
   trot = +trotEl.value;
@@ -2913,97 +3272,307 @@ trotEl.addEventListener("input", () => {
   styleTextBox();
 });
 function setTrot(deg) {
-  trotEl.value = Math.round(deg);
+  deg = Math.round(deg);
+  deg = ((deg + 180) % 360 + 360) % 360 - 180;
+  trotEl.value = deg;
   trotEl.dispatchEvent(new Event("input"));
 }
-trotEl.addEventListener("dblclick", () => { trotEl.value = 0; trotEl.dispatchEvent(new Event("input")); });
-/* the queued text follows the toolbox live: Size, Opacity, Rotate and the colour
-   swatch restyle it until Enter stamps it. Losing focus (to drag a slider) keeps it. */
-function styleTextBox() {
-  const inp = textBox;
-  if (!inp) return;
-  const fontPx = Math.max(size * 2, 14), wrap = inp._wrap;
-  inp.style.font = inp._fam ? (fontPx * cam.s) + "px '" + inp._fam + "', cursive"
-                            : "bold " + (fontPx * cam.s) + "px 'Arial Black', Arial, sans-serif";
-  inp.style.color = fg;
-  inp.style.opacity = opacity;
-  wrap.style.top = (inp._cy - wrap.offsetHeight / 2) + "px";
-  wrap.style.transform = trot ? "rotate(" + trot + "deg)" : "";
-  /* size the box to what's typed so the turn handle sits right after the last letter */
-  const m = styleTextBox.m || (styleTextBox.m = document.createElement("canvas").getContext("2d"));
-  m.font = inp.style.font;
-  inp.style.width = Math.max(60, Math.ceil(m.measureText(inp.value || inp.placeholder).width) + 8) + "px";
+trotEl.addEventListener("dblclick", () => setTrot(0));
+/* Size, Opacity, Rotate and the colour swatch call this: the waiting words follow them live */
+function styleTextBox() { if (tool === "text") render(); }
+/* middle of the part of the screen the bar isn't covering */
+function txView() {
+  const r = textBar.getBoundingClientRect();
+  const over = r.height && r.left < window.innerWidth / 2 && r.right > window.innerWidth / 2 && r.bottom < window.innerHeight * 0.75;
+  const top = over ? r.bottom : 0;
+  return [cam.x + window.innerWidth / cam.s / 2, cam.y + (top + window.innerHeight) / 2 / cam.s];
 }
-function beginText(cx, cy, wx, wy, graff) {
-  if (textBox) textBox.remove();
-  const fam = graff ? GRAFF_FONTS[(Math.random() * GRAFF_FONTS.length) | 0] : null;
-  if (fam) document.fonts.load(Math.max(size * 2, 14) * cam.s + "px '" + fam + "'").catch(() => {});
-  const inp = document.createElement("input");
-  /* the box + a turn handle ride in one wrapper that rotates about the click point */
-  const wrap = document.createElement("div");
-  wrap.style.cssText = "position:fixed;left:" + cx + "px;top:" + cy + "px;z-index:25;" +
-    "display:flex;align-items:center;gap:6px;transform-origin:0 50%;";
-  const knob = document.createElement("div");
-  knob.title = "Drag to turn the text (⇧ snaps to 15°) · double-click to straighten";
-  knob.textContent = "↻";
-  knob.style.cssText = "flex:none;width:22px;height:22px;border-radius:50%;background:#fff;color:#2b6cb0;" +
-    "border:2px solid #4a90d9;font:bold 14px/18px system-ui,sans-serif;text-align:center;cursor:grab;" +
-    "touch-action:none;user-select:none;box-shadow:0 1px 4px rgba(0,0,0,.4);";
-  wrap.appendChild(inp); wrap.appendChild(knob);
-  textBox = inp;
-  inp._cy = cy; inp._fam = fam; inp._wrap = wrap;
-  inp.remove = () => wrap.remove(); /* every "textBox.remove()" takes the handle with it */
-  inp.type = "text";
-  inp.placeholder = fam ? fam + "…" : "type, then Enter";
-  inp.style.cssText = "background:transparent;border:1px dashed rgba(0,0,0,.4);outline:none;padding:0 2px;" +
-    "min-width:60px;max-width:60vw;";
-  document.body.appendChild(wrap);
-  styleTextBox();
-  inp.addEventListener("input", styleTextBox);
-  let turning = false;
-  knob.addEventListener("pointerdown", (e) => {
-    e.preventDefault(); e.stopPropagation(); /* keep the typing focus */
-    turning = true; knob.style.cursor = "grabbing";
-    try { knob.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-  knob.addEventListener("pointermove", (e) => {
-    if (!turning) return;
-    let d = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI;
-    if (e.shiftKey) d = Math.round(d / 15) * 15;
-    setTrot(d);
-  });
-  const stopTurn = () => { turning = false; knob.style.cursor = "grab"; inp.focus(); };
-  knob.addEventListener("pointerup", stopTurn);
-  knob.addEventListener("pointercancel", stopTurn);
-  knob.addEventListener("dblclick", (e) => { e.preventDefault(); setTrot(0); inp.focus(); });
-  inp.focus();
-  setTimeout(() => inp.focus(), 0);
-  inp.addEventListener("keydown", (e) => {
-    e.stopPropagation();
-    if (e.key === "Enter" && inp.value.trim()) {
-      const fontPx = Math.max(size * 2, 14); /* whatever the sliders say NOW */
-      const op = { t: "t", x: wx, y: wy, c: fg, sz: fontPx, op: round2(opacity), txt: inp.value.slice(0, 120) };
-      if (fam) op.f = fam;
-      if (trot) op.rot = +(trot * Math.PI / 180).toFixed(4);
-      const dr = textDrip;
-      inp.remove(); textBox = null;
-      const stamp = async () => {
-        if (dr > 0) {
-          /* the font has to be in before we can see where the letters' bottoms are */
-          try { await document.fonts.load(textFont(op)); } catch (err) {}
-          op.seed = (Math.random() * 0xffffffff) >>> 0;
-          const d = textDripAnchors(op, dr, op.seed);
-          if (d.dp.length) { op.dr = round2(dr); op.dw = round2(d.dw); op.dp = d.dp; }
-          else delete op.seed;
-        }
-        enqueue(op); publish(op);
-      };
-      stamp();
-    } else if (e.key === "Escape") { inp.remove(); textBox = null; }
-  });
-  /* an empty box that loses focus goes away; one with text waits for Enter */
-  inp.addEventListener("blur", () => { if (textBox === inp && !inp.value.trim()) { inp.remove(); textBox = null; } });
+const txHex = (c) => { tMeas.fillStyle = "#000000"; tMeas.fillStyle = c; return tMeas.fillStyle; };
+/* the op the waiting words would become right now. ghost: with nothing typed, stand in
+   "Aa" at a spot that's been clicked, so the font and style can be seen before typing */
+function curTextOp(ghost) {
+  let s = txIn.value.replace(/\r/g, "").slice(0, 400);
+  if (!s.trim()) { if (!ghost || !txPos) return null; s = "Aa"; }
+  if (TS.up) s = s.toUpperCase();
+  const [x, y] = txPos || txView();
+  const o = { t: "t", v: 2, x: Math.round(x), y: Math.round(y), c: fg, sz: Math.max(size * 2, 14), op: round2(opacity), txt: s, f: TS.f };
+  if (trot) o.rot = +(trot * Math.PI / 180).toFixed(4);
+  if (TS.b) o.b = 1;
+  if (TS.i) o.i = 1;
+  if (TS.al !== "c") o.al = TS.al;
+  if (TS.ls) o.ls = TS.ls;
+  if (TS.lh !== 1.15) o.lh = TS.lh;
+  if (TS.arc) o.arc = TS.arc;
+  if (TS.nf) { o.nf = 1; o.ow = Math.max(0.02, TS.ow); }
+  else if (TS.ow) { o.ow = TS.ow; o.oc = TS.oc; }
+  if (TS.sh) { o.sh = TS.sh; o.sd = TS.sd; o.sc = TS.sc === "fg" ? fg : TS.sc; } /* "fg" = the shadow / glow follows your colour */
+  if (TS.g && !TS.nf) o.c2 = TS.c2;
+  return o;
 }
+/* anything about the waiting words changed: redraw, and again once the font is really in */
+function txTouch() {
+  textBox = txIn.value.trim() ? textBar : null;
+  const o = curTextOp(true);
+  if (o) loadFace(o.f, o.b, o.i, o.txt).then(() => { txCache = null; if (tool === "text") render(); });
+  if (tool === "text") render();
+}
+function drawTextEdit(ctx) {
+  const raw = curTextOp(true);
+  if (!raw) return;
+  const ghost = !txIn.value.trim();
+  const o = normText(raw), lay = textLayout(o), [bx0, by0, bx1, by1] = lay.box, p = lay.pad;
+  let k = cam.s * (display.width / window.innerWidth);
+  const area = (bx1 - bx0 + 2 * p) * (by1 - by0 + 2 * p) * k * k;
+  if (area > 5e6) k *= Math.sqrt(5e6 / area);
+  const key = JSON.stringify([raw.txt, raw.f, raw.c, raw.sz, raw.b, raw.i, raw.al, raw.ls, raw.lh, raw.arc, raw.ow, raw.oc, raw.nf, raw.sh, raw.sd, raw.sc, raw.c2, +k.toFixed(3)]);
+  if (!txCache || txCache.key !== key) txCache = { key, r: textRaster(Object.assign({}, o, { x: 0, y: 0, rot: 0 }), k, null) };
+  const r = txCache.r, u = 1 / cam.s;
+  ctx.save();
+  ctx.translate(o.x, o.y); ctx.rotate(o.rot);
+  if (r) {
+    ctx.globalAlpha = o.op * (ghost ? 0.35 : 1);
+    ctx.drawImage(r.cv, r.x0, r.y0, r.w, r.h);
+    ctx.globalAlpha = 1;
+  }
+  /* frame + handles, the same language as a placed picture */
+  ctx.lineWidth = 1.5 * u;
+  ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.strokeRect(bx0, by0, bx1 - bx0, by1 - by0);
+  ctx.setLineDash([6 * u, 5 * u]);
+  ctx.strokeStyle = "#fff"; ctx.strokeRect(bx0, by0, bx1 - bx0, by1 - by0);
+  ctx.setLineDash([]);
+  const mx = (bx0 + bx1) / 2, ky = by0 - 28 * u;
+  ctx.strokeStyle = "#4a90d9"; ctx.fillStyle = "#fff"; ctx.lineWidth = 2 * u;
+  ctx.beginPath(); ctx.moveTo(mx, by0); ctx.lineTo(mx, ky); ctx.stroke();
+  for (const [hx, hy] of [[bx0, by0], [bx1, by0], [bx0, by1], [bx1, by1]]) {
+    ctx.beginPath(); ctx.rect(hx - 5 * u, hy - 5 * u, 10 * u, 10 * u); ctx.fill(); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(mx, ky, 7 * u, 0, 6.2832); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+/* what's under the pointer: "rot" (the knob), "scale" (a corner), "move" (inside), or null */
+function txGrab(wx, wy, ptype) {
+  const raw = curTextOp(true);
+  if (!raw) return null;
+  const o = normText(raw), [bx0, by0, bx1, by1] = textLayout(o).box;
+  const dx = wx - o.x, dy = wy - o.y, co = Math.cos(-o.rot), si = Math.sin(-o.rot);
+  const lx = dx * co - dy * si, ly = dx * si + dy * co;
+  const fat = ptype !== "mouse", u = 1 / cam.s;
+  if (Math.hypot(lx - (bx0 + bx1) / 2, ly - (by0 - 28 * u)) <= (fat ? 22 : 12) * u) return "rot";
+  for (const [hx, hy] of [[bx0, by0], [bx1, by0], [bx0, by1], [bx1, by1]]) {
+    if (Math.hypot(lx - hx, ly - hy) <= (fat ? 20 : 10) * u) return "scale";
+  }
+  if (lx >= bx0 && lx <= bx1 && ly >= by0 && ly <= by1) return "move";
+  return null;
+}
+function textPointerDown(e) {
+  const [wx, wy] = toWallRaw(e);
+  const g = txGrab(wx, wy, e.pointerType);
+  const p = txPos || txView();
+  if (g === "rot") txDrag = { kind: "rot", a0: Math.atan2(wy - p[1], wx - p[0]), r0: trot };
+  else if (g === "scale") txDrag = { kind: "scale", d0: Math.max(1, Math.hypot(wx - p[0], wy - p[1])), s0: Math.max(size, 7) };
+  else if (g === "move") { txPos = [p[0], p[1]]; txDrag = { kind: "move", ox: p[0] - wx, oy: p[1] - wy }; }
+  else { txPos = [wx, wy]; txDrag = { kind: "move", ox: 0, oy: 0 }; }
+  /* a mouse keeps typing wherever it clicks; a finger only calls the keyboard up for an empty box */
+  if (!TX_COARSE || !txIn.value.trim()) txIn.focus();
+  render();
+}
+function textPointerMove(e) {
+  const [wx, wy] = toWallRaw(e), d = txDrag, p = txPos || txView();
+  if (d.kind === "move") { txPos = [wx + d.ox, wy + d.oy]; render(); }
+  else if (d.kind === "rot") {
+    let deg = d.r0 + (Math.atan2(wy - p[1], wx - p[0]) - d.a0) * 180 / Math.PI;
+    if (e.shiftKey) deg = Math.round(deg / 15) * 15;
+    setTrot(deg);
+  } else {
+    const v = Math.max(1, Math.min(400, Math.round(d.s0 * Math.hypot(wx - p[0], wy - p[1]) / d.d0)));
+    if (v !== size) { sizeEl.value = v; sizeEl.dispatchEvent(new Event("input")); }
+  }
+}
+function textHover(e) {
+  const [wx, wy] = toWallRaw(e);
+  const g = txGrab(wx, wy, "mouse");
+  display.style.cursor = g === "rot" ? "grab" : g === "scale" ? "nwse-resize" : g === "move" ? "move" : "text";
+}
+async function stampText() {
+  const op = curTextOp(false);
+  if (!op) { txIn.focus(); return; }
+  const dr = textDrip, n = normText(op), [, by0, , by1] = textLayout(n).box;
+  /* the next words start one block lower, like a new line */
+  const drop = by1 - by0 + n.sz * 0.1;
+  txPos = [op.x - Math.sin(n.rot) * drop, op.y + Math.cos(n.rot) * drop];
+  txIn.value = ""; txGrow(); textBox = null; txCache = null;
+  render();
+  await loadFace(n.f, n.b, n.i, n.txt); /* the letters' real shapes decide where the drips start */
+  if (dr > 0) {
+    op.seed = (Math.random() * 0xffffffff) >>> 0;
+    const d = textDripAnchors2(n, dr, op.seed);
+    if (d.dp.length) { op.dr = round2(dr); op.dw = round2(d.dw); op.dp = d.dp; }
+    else delete op.seed;
+  }
+  enqueue(op); publish(op);
+  txRecent = [op.f, ...txRecent.filter((f) => f !== op.f)].slice(0, 24);
+  try { localStorage.setItem("graff.textRecent", JSON.stringify(txRecent)); } catch (e) {}
+  if (TS.every) txDice();
+  if (!TX_COARSE) txIn.focus();
+}
+function txGrow() {
+  txIn.style.height = "";
+  if (txIn.value) txIn.style.height = Math.min(110, txIn.scrollHeight + 2) + "px";
+}
+function openTextBar() {
+  textBar.classList.add("open");
+  ensureFont(TS.f);
+  txSync();
+  if (!TX_COARSE) setTimeout(() => txIn.focus(), 0);
+  txTouch();
+}
+function closeTextBar() {
+  if (!textBar.classList.contains("open")) return;
+  textBar.classList.remove("open");
+  txDrag = null; textBox = null; txCache = null;
+  display.style.cursor = "";
+}
+txIn.placeholder = TX_COARSE ? "type here…"
+                             : "type here · click the wall to put it somewhere · Enter paints it · ⇧Enter = new line";
+txIn.addEventListener("input", () => { if (!txPos) txPos = txView(); txGrow(); txTouch(); });
+txIn.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !TX_COARSE && !e.isComposing) { e.preventDefault(); stampText(); }
+  else if (e.key === "Escape") { if (txIn.value) { txIn.value = ""; txGrow(); txTouch(); } else txIn.blur(); }
+});
+/* typing in the bar is typing, not shortcuts (Space, T, Z…) and not a pasted GIF link */
+for (const ev of ["keydown", "keyup", "paste"]) textBar.addEventListener(ev, (e) => e.stopPropagation());
+document.getElementById("tx-ok").addEventListener("click", stampText);
+document.getElementById("tx-x").addEventListener("click", () => { txIn.value = ""; txGrow(); txPos = null; txTouch(); if (!TX_COARSE) txIn.focus(); });
+
+/* ---- the controls ---- */
+const txEl = (id) => document.getElementById(id);
+function txSync() {
+  txFontBtn.firstChild.textContent = TS.f;
+  txFontBtn.style.fontFamily = "'" + TS.f + "', sans-serif";
+  txEl("tx-b").classList.toggle("on", !!TS.b);
+  txEl("tx-i").classList.toggle("on", !!TS.i);
+  txEl("tx-up").classList.toggle("on", !!TS.up);
+  document.querySelectorAll("#tx-al button").forEach((b) => b.classList.toggle("on", b.dataset.al === TS.al));
+  txEl("tx-every").checked = !!TS.every;
+  txEl("tx-ls").value = Math.round(TS.ls * 100);
+  txEl("tx-lh").value = Math.round(TS.lh * 100);
+  txEl("tx-arc").value = TS.arc;
+  txEl("tx-ow").value = Math.round(TS.ow * 100);
+  txEl("tx-oc").value = txHex(TS.oc);
+  txEl("tx-nf").checked = !!TS.nf;
+  txEl("tx-sh").value = TS.sh;
+  txEl("tx-sd").value = Math.round(TS.sd * 100);
+  txEl("tx-sc").value = txHex(TS.sc === "fg" ? fg : TS.sc);
+  txEl("tx-g").checked = !!TS.g;
+  txEl("tx-c2").value = txHex(TS.c2);
+  fpGrid.querySelectorAll(".fp-t").forEach((b) => b.classList.toggle("on", b.dataset.f === TS.f));
+}
+function txSet(patch) { Object.assign(TS, patch); saveTS(); txSync(); txTouch(); }
+function setTextFont(f) { if (!FONT_SPEC.has(f)) return; ensureFont(f); txSet({ f }); }
+function txDice() {
+  const pool = FONT_NAMES.filter((f) => !TX_NODICE.has(f) && f !== TS.f);
+  setTextFont(pool[(Math.random() * pool.length) | 0]);
+}
+txEl("tx-b").addEventListener("click", () => txSet({ b: TS.b ? 0 : 1 }));
+txEl("tx-i").addEventListener("click", () => txSet({ i: TS.i ? 0 : 1 }));
+txEl("tx-up").addEventListener("click", () => txSet({ up: TS.up ? 0 : 1 }));
+document.querySelectorAll("#tx-al button").forEach((b) => b.addEventListener("click", () => txSet({ al: b.dataset.al })));
+txEl("tx-dice").addEventListener("click", txDice);
+txEl("tx-every").addEventListener("change", (e) => txSet({ every: e.target.checked ? 1 : 0 }));
+txEl("tx-ls").addEventListener("input", (e) => txSet({ ls: +e.target.value / 100 }));
+txEl("tx-lh").addEventListener("input", (e) => txSet({ lh: +e.target.value / 100 }));
+txEl("tx-arc").addEventListener("input", (e) => txSet({ arc: +e.target.value }));
+txEl("tx-ow").addEventListener("input", (e) => txSet({ ow: +e.target.value / 100 }));
+txEl("tx-oc").addEventListener("input", (e) => txSet({ oc: e.target.value, ow: TS.ow || 0.06 }));
+txEl("tx-nf").addEventListener("change", (e) => txSet({ nf: e.target.checked ? 1 : 0 }));
+txEl("tx-sh").addEventListener("change", (e) => txSet({ sh: e.target.value }));
+txEl("tx-sd").addEventListener("input", (e) => txSet({ sd: +e.target.value / 100, sh: TS.sh || "d" }));
+txEl("tx-sc").addEventListener("input", (e) => txSet({ sc: e.target.value, sh: TS.sh || "d" }));
+txEl("tx-g").addEventListener("change", (e) => txSet({ g: e.target.checked ? 1 : 0 }));
+txEl("tx-c2").addEventListener("input", (e) => txSet({ c2: e.target.value, g: 1 }));
+for (const id of ["tx-ls", "tx-lh", "tx-arc"]) {
+  txEl(id).addEventListener("dblclick", () => txSet(id === "tx-ls" ? { ls: 0 } : id === "tx-lh" ? { lh: 1.15 } : { arc: 0 }));
+}
+/* one-tap looks: each sets outline / shadow / fade together; the sliders fine-tune after */
+const TX_LOOKS = {
+  plain:   { ow: 0, nf: 0, sh: "", g: 0 },
+  outline: { ow: 0.06, oc: "#000000", nf: 0, sh: "", g: 0 },
+  bubble:  { ow: 0.1, oc: "#000000", nf: 0, sh: "d", sd: 0.1, sc: "#000000", g: 0 },
+  block:   { ow: 0.04, oc: "#000000", nf: 0, sh: "b", sd: 0.16, sc: "#000000", g: 0 },
+  shadow:  { ow: 0, nf: 0, sh: "d", sd: 0.07, sc: "#000000", g: 0 },
+  neon:    { ow: 0, nf: 0, sh: "g", sd: 0.2, sc: "fg", g: 0 }, /* glows in whatever your colour is */
+  hollow:  { ow: 0.035, nf: 1, sh: "", g: 0 },
+  sticker: { ow: 0.12, oc: "#ffffff", nf: 0, sh: "d", sd: 0.05, sc: "#000000", g: 0 },
+  fade:    { ow: 0, nf: 0, sh: "", g: 1 },
+};
+document.querySelectorAll("#tx-looks button").forEach((b) => b.addEventListener("click", () => {
+  txSet(TX_LOOKS[b.dataset.look]);
+}));
+txEl("tx-more").addEventListener("click", () => {
+  const on = textBar.classList.toggle("more");
+  txEl("tx-more").classList.toggle("on", on);
+});
+
+/* ---- the font crate: every tile is the font's name set in that font; a font is only
+   fetched when its tile scrolls into view ---- */
+const FP_CATS = [["street", "Graffiti"], ["gothic", "Gothic"], ["horror", "Creepy"], ["retro", "Retro"], ["pixel", "Tech"],
+                 ["script", "Script"], ["hand", "Handwritten"], ["serif", "Serif"], ["sans", "Sans"], ["west", "Stencil & odd"],
+                 ["recent", "★ Used"], ["all", "All " + FONT_NAMES.length]];
+let fpCat = "street";
+const fpIO = ("IntersectionObserver" in window) ? new IntersectionObserver((es) => {
+  for (const en of es) {
+    if (!en.isIntersecting) continue;
+    fpIO.unobserve(en.target);
+    fpShow(en.target);
+  }
+}, { root: fpGrid, rootMargin: "150px" }) : null;
+function fpShow(b) {
+  const f = b.dataset.f;
+  ensureFont(f).then(() => { b.firstChild.style.fontFamily = "'" + f + "', sans-serif"; });
+}
+function fpFill() {
+  const q = fpQ.value.trim().toLowerCase();
+  const names = q ? FONT_NAMES.filter((n) => n.toLowerCase().includes(q))
+    : fpCat === "all" ? FONT_NAMES
+    : fpCat === "recent" ? txRecent
+    : FONT_CATS[fpCat].map((i) => FONT_NAMES[i]);
+  if (fpIO) fpIO.disconnect();
+  fpGrid.textContent = "";
+  fpGrid.scrollTop = 0;
+  for (const n of names) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "fp-t" + (n === TS.f ? " on" : ""); b.dataset.f = n; b.title = n;
+    const s = document.createElement("span"); s.textContent = n;
+    const c = document.createElement("small"); c.textContent = n;
+    b.appendChild(s); b.appendChild(c);
+    fpGrid.appendChild(b);
+    if (fpIO) fpIO.observe(b); else fpShow(b);
+  }
+  if (!names.length) {
+    const m = document.createElement("div");
+    m.className = "fp-msg";
+    m.textContent = q ? "No font called that." : "Fonts you paint with show up here.";
+    fpGrid.appendChild(m);
+  }
+  fpCats.querySelectorAll("button").forEach((b) => b.classList.toggle("on", !q && b.dataset.cat === fpCat));
+}
+for (const [id, label] of FP_CATS) {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.cat = id; b.textContent = label;
+  b.addEventListener("click", () => { fpCat = id; fpQ.value = ""; fpFill(); });
+  fpCats.appendChild(b);
+}
+fpQ.placeholder = "search " + FONT_NAMES.length + " fonts…";
+fpQ.addEventListener("input", fpFill);
+fpGrid.addEventListener("click", (e) => {
+  const b = e.target.closest(".fp-t");
+  if (b) setTextFont(b.dataset.f);
+});
+txFontBtn.addEventListener("click", () => {
+  const on = textBar.classList.toggle("fonts");
+  txFontBtn.classList.toggle("on", on);
+  if (on) fpFill();
+});
 
 /* ---------- image upload + placement ---------- */
 const fileInput = document.getElementById("img-file");
@@ -3253,6 +3822,7 @@ function resetPlaceBar() {
   setEs(100);
   pbLasso.style.display = ""; pbLasso.classList.remove("on");
   pbUnlasso.style.display = "none";
+  pbCopy.style.display = "";
 }
 document.getElementById("pb-cancel").addEventListener("click", () => {
   placing = null;
@@ -3276,6 +3846,41 @@ pbGdel.addEventListener("click", () => {
    gets clipped). Place bakes it in like the other options (encodeFill keeps alpha). */
 const pbLasso = document.getElementById("pb-lasso");
 const pbUnlasso = document.getElementById("pb-unlasso");
+/* ⧉ Copy: the picture being placed (a clone, a photo, a paste, an AI image) goes to the
+   clipboard as a PNG — its own pixels as they look now (lasso, No background, Stencil,
+   Invert and Flip included; not the Scale / Rotate / Opacity it's being held at). */
+const pbCopy = document.getElementById("pb-copy");
+function placingPng() {
+  const p = placing, im = p.img;
+  const c = document.createElement("canvas");
+  c.width = im.naturalWidth || im.width; c.height = im.naturalHeight || im.height;
+  const cx = c.getContext("2d");
+  if (p.flip) { cx.translate(c.width, 0); cx.scale(-1, 1); }
+  cx.drawImage(im, 0, 0, c.width, c.height);
+  return new Promise((res, rej) => c.toBlob((b) => b ? res(b) : rej(new Error("no image")), "image/png"));
+}
+async function copyPlacing() {
+  if (!placing || placing.gif || !placing.img) return;
+  let blob = null;
+  try {
+    const job = placingPng();
+    job.then((b) => { blob = b; }, () => {});
+    /* the promise form keeps Safari happy: the clipboard has to be claimed inside the tap */
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": job })]);
+    showBanner("Copied — paste it on the wall (Ctrl/⌘+V or right-click) or anywhere else");
+  } catch (err) {
+    /* no clipboard for pictures here (older Firefox, a blocked permission): hand it over as a file */
+    try {
+      const b = blob || await placingPng();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b); a.download = "graff-copy.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showBanner("This browser won't put pictures on the clipboard — saved it as graff-copy.png instead");
+    } catch (e2) { showBanner("Couldn't copy that (" + e2.message + ")"); }
+  }
+}
+pbCopy.addEventListener("click", copyPlacing);
 const lassoHint = "Lasso: draw a loop round the part of the picture you want to keep. Esc or Lasso again to stop.";
 function setPlaceLasso(on) {
   const p = placing;
@@ -3719,7 +4324,7 @@ async function beginGif(buf, type) {
   resetPlaceBar();
   pbUnderRow.style.display = "";
   pbNegRow.style.display = "none"; pbStRow.style.display = "none"; /* No background stays: it runs frame by frame */
-  pbLasso.style.display = "none";
+  pbLasso.style.display = "none"; pbCopy.style.display = "none"; /* a GIF / video is not one picture */
   pbRoute.style.display = "";
   closeGifBar();
   placeBar.style.display = "flex";
@@ -4616,11 +5221,18 @@ function setTool(t) {
   const bm = t;
   if (t === "wet") { t = "smudge"; wetOn = true; }
   else if (isBrush(t)) wetOn = false;
+  /* Text keeps its own Size (letters want to be far bigger than a brush) */
+  if ((t === "text") !== (tool === "text")) {
+    const keep = size;
+    sizeEl.value = t === "text" ? txSize : txOtherSize;
+    if (t === "text") txOtherSize = keep; else txSize = keep;
+    size = +sizeEl.value; document.getElementById("size-val").textContent = size;
+  }
   tool = t;
   if (isBrush(t)) brushMode = bm;
   if (t !== "gen" && t !== "clone" && !genBusy && (rectSel || fillPrev)) closeGen();
   if (t !== "gif") closeGifBar();
-  if (t !== "text" && textBox) { textBox.remove(); textBox = null; }
+  if (t === "text") openTextBar(); else closeTextBar();
   toolEls.forEach(el => el.classList.toggle("active", el.dataset.tool === t || (el.dataset.tool === "brush" && isBrush(t))));
   document.getElementById("brush-row").style.display = isBrush(t) ? "" : "none";
   document.querySelectorAll("#brush-seg button").forEach(b => b.classList.toggle("on", b.dataset.bm === bm));
@@ -4845,9 +5457,9 @@ function makeDraggable(bar) {
   grip.addEventListener("pointerup", stop);
   grip.addEventListener("pointercancel", stop);
 }
-["place-bar", "gen-bar", "gif-bar"].forEach(id => makeDraggable(document.getElementById(id)));
+["place-bar", "gen-bar", "gif-bar", "text-bar"].forEach(id => makeDraggable(document.getElementById(id)));
 window.addEventListener("resize", () => {
-  for (const id of ["place-bar", "gen-bar", "gif-bar"]) {
+  for (const id of ["place-bar", "gen-bar", "gif-bar", "text-bar"]) {
     const bar = document.getElementById(id);
     if (bar.style.transform !== "none") continue;
     const r = bar.getBoundingClientRect();
@@ -5327,6 +5939,7 @@ window.addEventListener("keydown", (e) => {
   if (e.key === " ") { spaceHeld = true; display.classList.add("hand"); return; }
   if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
   if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); return; }
+  if ((e.ctrlKey || e.metaKey) && k === "c" && placing && !placing.gif && !String(window.getSelection()) && !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); copyPlacing(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (placing && placing.gif && placing.routeOn && e.key === "Escape") { setRouteMode(false); return; }
   if (placing && !placing.gif && pbLasso.style.display !== "none") {
@@ -5338,7 +5951,7 @@ window.addEventListener("keydown", (e) => {
   if (k === "p") setTool("brush");
   else if (k === "a") setTool("air");
   else if (k === "s") setTool("smudge");
-  else if (k === "t") setTool("text");
+  else if (k === "t") { e.preventDefault(); setTool("text"); } /* don't type the t into the text box */
   else if (k === "i") setTool("image");
   else if (k === "m") { e.preventDefault(); setTool("gif"); openGifBar(); } /* don't type the m into the search box */
   else if (k === "g") setTool("gen");
