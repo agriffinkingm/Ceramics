@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-20-1637-0",
-  "image": "pool-2026-12-20-1637-0.jpg",
-  "headline": "A water crisis in the Amazon tests Brazil reliance on hydropower as data centers expand",
-  "url": "https://www.wsbradio.com/news/world/water-crisis-amazon/KQ765KNBBQ36JL44ICQK6YD6GI/",
-  "outlet": "wsbradio.com",
-  "t": "2026-12-20T21:37:17+00:00",
-  "vista": 9.0,
-  "hash": 13889348640910114815
- },
- {
-  "id": "2026-12-22",
-  "image": "pool-2026-12-22.jpg",
-  "headline": "Powerful floods leave 11 dead , 12 missing in Ecuador",
-  "url": "https://www.freemalaysiatoday.com/category/world/2026/12/19/powerful-floods-leave-11-dead-12-missing-in-ecuador",
-  "outlet": "freemalaysiatoday.com",
-  "t": "2026-12-21T15:03:44+00:00",
-  "hash": 79406365951
- },
- {
-  "id": "2026-12-22-b",
-  "image": "pool-2026-12-22-b.jpg",
-  "headline": "Emergency Water Pumping Underway to Rescue Parched Cambodian Rice Paddies",
-  "url": "https://www.akp.gov.kh/post/detail/389760",
-  "outlet": "akp.gov.kh",
-  "t": "2026-12-21T15:03:44+00:00",
-  "hash": 18446524240423289343
- },
- {
   "id": "2026-12-22-c",
   "image": "pool-2026-12-22-c.jpg",
   "headline": "SPD : 12 people tried to scam fire relief fund",
@@ -169,5 +141,32 @@
   "t": "2026-12-24T06:05:03+00:00",
   "vista": 7.0,
   "hash": 1069396459519
+ },
+ {
+  "id": "2026-12-25",
+  "image": "pool-2026-12-25.jpg",
+  "headline": "M2 . 9 earthquake strikes near South Lake Tahoe , CA",
+  "url": "https://cedarnews.net/newstasks/1330680/m2-9-earthquake-strikes-near-south-lake-tahoe-ca/",
+  "outlet": "cedarnews.net",
+  "t": "2026-12-24T13:48:22+00:00",
+  "hash": 72057594037927680
+ },
+ {
+  "id": "2026-12-25-b",
+  "image": "pool-2026-12-25-b.jpg",
+  "headline": "M3 . 0 earthquake strikes near San Rafael del Sur , Nicaragua",
+  "url": "https://cedarnews.net/newstasks/1329729/m3-0-earthquake-strikes-near-san-rafael-del-sur-nicaragua/",
+  "outlet": "cedarnews.net",
+  "t": "2026-12-24T13:48:22+00:00",
+  "hash": 72057594037927680
+ },
+ {
+  "id": "2026-12-25-c",
+  "image": "pool-2026-12-25-c.jpg",
+  "headline": "Detroit Reservoir Drawdown Complete",
+  "url": "https://jamn1075.iheart.com/content/2026-12-23-detroit-reservoir-drawdown-complete/",
+  "outlet": "jamn1075.iheart.com",
+  "t": "2026-12-24T13:48:22+00:00",
+  "hash": 33243518533375
  }
 ]
