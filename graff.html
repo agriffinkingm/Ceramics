@@ -795,10 +795,7 @@
     <div class="tool" data-tool="gif" title="GIF / video (M) — search GIPHY, paste a link, or pick a GIF or video file (mp4, webm, mov); it animates on its own layer">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor" stroke="none"/></svg>
     </div>
-    <div class="tool" data-tool="clone" title="Clone (C) — box or lasso a bit of the wall, then drop a copy anywhere (scale, rotate, flip, invert, fade)">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="12" rx="1"/><path d="M9 9h12v12H9z"/><path d="M15 9v6H9"/></svg>
-    </div>
-    <div class="tool" data-tool="fx" title="FX (F) — box, oval or lasso a bit of the wall (⌘/Ctrl+A = everything in view), then change it: brightness, colour, blur, sharpen, halftone, pixelate, glitch, warp, fractal…">
+    <div class="tool" data-tool="fx" title="FX (F or C) — box, oval or lasso a bit of the wall, or click a Subject (⌘/Ctrl+A = everything in view). Then change it where it sits — brightness, colour, blur, sharpen, halftone, pixelate, glitch, warp, fractal — or drag the copy somewhere else (this is the old Clone tool too)">
       <span class="tool-fx">fx</span>
     </div>
   </div>
@@ -1175,7 +1172,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-24e";
+const BUILD = "2026-12-24h";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1225,6 +1222,7 @@ paintCv.width = W; paintCv.height = H;
 const paintCtx = paintCv.getContext("2d", { willReadFrequently: true });
 
 /* declared up here because render() reads them, and render() runs before the code further down has */
+let curFr = null; /* the fractal settings the smudge stroke in hand began with */
 let fracMode = "", fracN = 4, fracC = null; /* fractal brush: "" | "b" | "e" | "k", amount, Mirror's centre */
 const degBoxes = [];                        /* [Rotate slider, its number box] pairs */
 const strokeCv = document.createElement("canvas"); // in-progress stroke layer
@@ -1286,7 +1284,7 @@ function render() {
   if (drawing && tool === "smudge" && smLine) dctx.drawImage(strokeCv, 0, 0); /* ⇧ ruler guide */
   if (placing) drawPlacing(dctx);
   if (tool === "text") drawTextEdit(dctx);
-  if (tool === "brush" && fracMode === "k" && fracC) {
+  if ((tool === "brush" || tool === "smudge") && fracMode === "k" && fracC) {
     /* ⌖ the spot the Mirror brush turns round */
     const u = 1 / cam.s, [mx, my] = fracC;
     for (const [col, lw] of [["rgba(0,0,0,.6)", 3.5], ["#fff", 1.5]]) {
@@ -1401,9 +1399,24 @@ function fracPaths(pts, fr, seed, sz) {
       out.push([q, 1]);
     }
   } else if (fr.k === "b") {
-    const depth = n < 3 ? 1 : n < 6 ? 2 : 3, chance = 0.3 + n * 0.07, gap = Math.max(12, sz * 1.6);
+    const br = fracBrancher(fr, seed, sz);
+    for (let i = 2; i < pts.length; i += 2) for (const t of br(pts[i - 2], pts[i - 1], pts[i], pts[i + 1])) out.push(t);
+  }
+  return out;
+}
+/* Branch, one piece of stroke at a time: give it the next segment and it hands back the twigs
+   (with their own twigs) that sprout along it — [[points, size multiplier], …]. A twig can start
+   every gap px; each spot rolls its own dice (seed + its number), so twigs already grown never
+   change as the stroke gets longer. Smudge needs it this way round: it smears as you go. */
+function fracBrancher(fr, seed, sz) {
+  const n = Math.max(1, Math.min(8, fr.n | 0));
+  const depth = n < 3 ? 1 : n < 6 ? 2 : 3, chance = 0.3 + n * 0.07, gap = Math.max(12, sz * 1.6);
+  let acc = 0, idx = 0, total = 0;
+  return (x0, y0, x1, y1) => {
+    const out = [], dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy);
+    if (!d) return out;
     const grow = (x, y, ang, len, lvl, k, rng) => {
-      if (out.length >= 260) return;
+      if (total >= 260) return;
       const q = [x, y], segs = 7, kids = [];
       for (let i = 1; i <= segs; i++) {
         ang += (rng() - 0.5) * 0.5;
@@ -1411,29 +1424,56 @@ function fracPaths(pts, fr, seed, sz) {
         q.push(x, y);
         if (lvl > 1 && (i === 3 || i === 5) && rng() < 0.75) kids.push([x, y, ang + (rng() < 0.5 ? -1 : 1) * (0.45 + rng() * 0.5)]);
       }
-      out.push([q, k]);
+      out.push([q, k]); total++;
       for (const [kx, ky, ka] of kids) grow(kx, ky, ka, len * 0.62, lvl - 1, k * 0.62, rng);
     };
-    /* a twig can start every gap px along the stroke; each spot rolls its own dice (seed + its
-       number), so twigs already grown don't change as the stroke gets longer */
-    let acc = 0, idx = 0;
-    for (let i = 2; i < pts.length; i += 2) {
-      const dx = pts[i] - pts[i - 2], dy = pts[i + 1] - pts[i - 1], d = Math.hypot(dx, dy);
-      if (!d) continue;
-      let t = gap - acc;
-      while (t <= d) {
-        idx++;
-        const rng = mulberry32((seed + idx * 7919) >>> 0);
-        if (rng() < chance) {
-          const side = rng() < 0.5 ? -1 : 1;
-          grow(pts[i - 2] + dx * t / d, pts[i - 1] + dy * t / d, Math.atan2(dy, dx) + side * (0.5 + rng() * 0.7), sz * (2.5 + rng() * 5.5), depth, 0.6, rng);
-        }
-        t += gap;
+    let t = gap - acc;
+    while (t <= d) {
+      idx++;
+      const rng = mulberry32((seed + idx * 7919) >>> 0);
+      if (rng() < chance) {
+        const side = rng() < 0.5 ? -1 : 1;
+        grow(x0 + dx * t / d, y0 + dy * t / d, Math.atan2(dy, dx) + side * (0.5 + rng() * 0.7), sz * (2.5 + rng() * 5.5), depth, 0.6, rng);
       }
-      acc = (acc + d) % gap;
+      t += gap;
     }
-  }
-  return out;
+    acc = (acc + d) % gap;
+    return out;
+  };
+}
+/* Smudge and Wet smear the wall as the finger moves, so their fractal copies have to as well.
+   mk(k) makes one smearing finger k times the stroke's size. The finger this returns is fed the
+   stroke's points one by one; for each it smears the stroke itself, then every copy's matching
+   point (Echo, Mirror) or the whole of any twig that has just sprouted (Branch) — always in that
+   order, live and on replay alike, because a smear depends on what is already under it. */
+function fracSmudger(mk, fr, seed, sz) {
+  const base = mk(1);
+  if (!fr || (fr.k !== "b" && fr.k !== "e" && fr.k !== "k")) return base;
+  const n = Math.max(1, Math.min(8, fr.n | 0)), copies = [];
+  let br = null, first = true, ox = 0, oy = 0, px = 0, py = 0;
+  if (fr.k === "e") {
+    for (let j = 1; j <= n + 1; j++) { const s = Math.pow(0.76, j), a = j * 0.44; copies.push({ co: Math.cos(a) * s, si: Math.sin(a) * s, mir: 0, sm: mk(Math.max(0.18, s)) }); }
+  } else if (fr.k === "k") {
+    const m = n + 2;
+    ox = +fr.cx || 0; oy = +fr.cy || 0;
+    for (let j = 0; j < m; j++) for (let mir = 0; mir < 2; mir++) {
+      if (!j && !mir) continue;
+      const a = j * 2 * Math.PI / m;
+      copies.push({ co: Math.cos(a), si: Math.sin(a), mir, sm: mk(1) });
+    }
+  } else br = fracBrancher(fr, seed >>> 0, sz);
+  return (x, y) => {
+    base(x, y);
+    if (first && fr.k === "e") { ox = x; oy = y; }
+    for (const c of copies) {
+      const dx = x - ox, dy = c.mir ? oy - y : y - oy;
+      c.sm(ox + dx * c.co - dy * c.si, oy + dx * c.si + dy * c.co);
+    }
+    if (br && !first) {
+      for (const [q, k] of br(px, py, x, y)) { const sm = mk(k); for (let i = 0; i < q.length; i += 2) sm(q[i], q[i + 1]); }
+    }
+    px = x; py = y; first = false;
+  };
 }
 function drawFractal(ctx, pts, sz, color, sh, seed, fr) {
   if (!fr || (fr.k !== "b" && fr.k !== "e" && fr.k !== "k")) return;
@@ -2764,7 +2804,8 @@ async function applyOp(o) {
     }
     else if (o.tool === "air") { sprayAir(paintCtx, pts, o.sz, o.c, o.op, o.seed, o.fl, o.v, o.st); }
     else if (o.tool === "smudge") {
-      const sm = o.mx ? makeWetBrush(paintCtx, o.sz, o.op, o.sh, o.seed, o.mx, o.c) : makeSmudger(paintCtx, o.sz, o.op, o.sh, o.seed);
+      const mk = (k) => { const z = k === 1 ? o.sz : Math.max(3, o.sz * k); return o.mx ? makeWetBrush(paintCtx, z, o.op, o.sh, o.seed, o.mx, o.c) : makeSmudger(paintCtx, z, o.op, o.sh, o.seed); };
+      const sm = fracSmudger(mk, o.fr, o.seed, o.sz);
       for (let i = 0; i < pts.length; i += 2) sm(pts[i], pts[i + 1]);
     }
     else if (o.tool === "berase") {
@@ -2876,7 +2917,7 @@ function setShape(sh) {
   if (sh === "subject" && rectSel && !genBusy) closeGen();
   genShape = sh;
   document.querySelectorAll("#shape-seg button").forEach(o => o.classList.toggle("on", o.dataset.shape === sh));
-  if (sh === "subject" && tool === "clone") openSubjBar();
+  if (sh === "subject" && tool === "fx") openSubjBar();
 }
 document.querySelectorAll("#shape-seg button").forEach(b => b.addEventListener("click", () => setShape(b.dataset.shape)));
 
@@ -2994,7 +3035,7 @@ display.addEventListener("pointerdown", (e) => {
     if (pickBack) { const t = pickBack; pickBack = null; setTool(t); } /* the eyedropper is one tap */
     return;
   }
-  if (tool === "clone" && genShape === "subject") {
+  if (tool === "fx" && genShape === "subject") {
     subjectClick(e.clientX, e.clientY, e.altKey ? "sub" : e.shiftKey ? "add" : subjMode);
     return;
   }
@@ -3030,7 +3071,14 @@ display.addEventListener("pointerdown", (e) => {
   curPts = [x, y];
   curSeed = (Math.random() * 0xffffffff) >>> 0; liveTip = null;
   if (tool === "air") { airTick(x, y); airHoldStart(); }
-  else if (tool === "smudge") { curSm = wetOn ? makeWetBrush(paintCtx, size, opacity, smudgeTip, curSeed, wetMix, fg) : makeSmudger(paintCtx, size, opacity, smudgeTip, curSeed); curSm(x, y); }
+  else if (tool === "smudge") {
+    /* everything the stroke is made with is fixed here, at its first point (the op is written from the same values) */
+    const sz0 = size, op0 = opacity, sh0 = smudgeTip, wet0 = wetOn, mx0 = wetMix, c0 = fg, seed0 = curSeed;
+    const mk = (k) => { const z = k === 1 ? sz0 : Math.max(3, sz0 * k); return wet0 ? makeWetBrush(paintCtx, z, op0, sh0, seed0, mx0, c0) : makeSmudger(paintCtx, z, op0, sh0, seed0); };
+    curFr = fracMode ? fracOp() : null;
+    curSm = fracSmudger(mk, curFr, seed0, sz0);
+    curSm(x, y);
+  }
   else if (isEraser(tool)) eraseStart(x, y);
   else {
     sctx.clearRect(0, 0, W, H);
@@ -3252,6 +3300,7 @@ function endStroke() {
     if (tool === "air") { op.seed = curSeed; op.fl = round2(airFlow); op.v = 2; if (sprayStyle) op.st = sprayStyle; }
     if (tool === "smudge" && smudgeTip) { op.sh = smudgeTip; op.seed = curSeed; }
     if (tool === "smudge" && wetOn) op.mx = round2(wetMix); /* Wet: paints while it smears */
+    if (tool === "smudge" && curFr) { op.fr = curFr; op.seed = curSeed; } /* fractal smear: copies are worked out again on replay */
     /* already applied live to the wall; just count + publish */
     opCount++; updateCount(); checkMilestone();
   } else {
@@ -5358,7 +5407,7 @@ async function cloneSelection(fx) {
       /* a heavy grab comes back from encodeFill smaller: the whole box and the outline must match it pixel for pixel */
       const fit = (cv) => { if (cv.width === img.width && cv.height === img.height) return cv; const o = fxCanvas(img.width, img.height); o.getContext("2d").drawImage(cv, 0, 0, o.width, o.height); return o; };
       Object.assign(placing, { fxTool: 1, fxSrc: fit(whole), fxMask: fit(shape), x0: placing.x, y0: placing.y, s0: placing.scale });
-      pbHint.textContent = "Pick effects in the FX panel — they show live, right where it sits. ⌒ Lasso narrows it to part of the selection. Place (Enter) paints it onto the wall; ✕ leaves the wall alone.";
+      pbHint.textContent = "Pick effects in the FX panel — they show live, right where it sits — or drag the copy somewhere else. ⌒ Lasso narrows the selection. Place (Enter) paints it onto the wall; ✕ (Esc) leaves the wall alone.";
       openFx();
     }
   } catch (err) {
@@ -5547,6 +5596,7 @@ async function subjCut() {
     pbOp.value = 100;
     placeBar.style.display = "flex";
     pbHint.textContent = "Drag the copy where you want it — corners resize, just outside them rotates — then Place.";
+    openFx();
   } catch (err) {
     showBanner("couldn't copy that (" + err.message + ")");
   }
@@ -5555,7 +5605,7 @@ async function subjCut() {
 subjOk.addEventListener("click", subjCut);
 document.getElementById("subj-cancel").addEventListener("click", () => { if (subj) subjReset(); else setShape("rect"); });
 window.addEventListener("keydown", (e) => {
-  if (tool !== "clone" || genShape !== "subject" || !subj) return;
+  if (tool !== "fx" || genShape !== "subject" || !subj) return;
   const ae = document.activeElement;
   if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA")) return;
   if (e.key === "Enter") { e.preventDefault(); subjCut(); }
@@ -5869,6 +5919,7 @@ const BRUSH_CYCLE = { brush: "smudge", smudge: "wet", wet: "air", air: "brush" }
 /* which brush mode is up: Wet is the smudge tool with wetOn */
 const curBrushMode = () => (tool === "smudge" && wetOn) ? "wet" : tool;
 function setTool(t) {
+  if (t === "clone") t = "fx"; /* Clone lives inside FX now: same selecting, same copy-and-place, plus the effects */
   /* "wet" is a mode of the smudge tool, not a tool of its own */
   const bm = t;
   if (t === "wet") { t = "smudge"; wetOn = true; }
@@ -5901,12 +5952,12 @@ function setTool(t) {
   document.getElementById("erase-row").style.display = (t === "erase") ? "" : "none";
   document.getElementById("shape-row").style.display = (t === "gen" || t === "clone" || t === "fx") ? "" : "none";
   /* Subject (click a thing, it's cut out for you) is a Clone-only shape */
-  document.getElementById("shape-subject").style.display = (t === "clone") ? "" : "none";
-  if (t !== "clone") { closeSubj(); if (genShape === "subject") setShape("rect"); }
+  document.getElementById("shape-subject").style.display = (t === "fx") ? "" : "none";
+  if (t !== "fx") { closeSubj(); if (genShape === "subject") setShape("rect"); }
   else if (genShape === "subject") openSubjBar();
   document.getElementById("mode-row").style.display = (t === "gen") ? "" : "none";
   document.getElementById("drip-row").style.display = (t === "brush" || t === "text") ? "" : "none";
-  document.getElementById("frac-row").style.display = (t === "brush") ? "" : "none";
+  document.getElementById("frac-row").style.display = (t === "brush" || t === "smudge") ? "" : "none"; /* Paint, Smudge, Wet */
   if (t === "brush" || t === "text") {
     /* one Runniness slider, two memories: the brush's and the text's */
     const v = Math.round((t === "text" ? textDrip : dripAmt) * 100);
@@ -6642,7 +6693,14 @@ window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && placing.lassoOn) { setPlaceLasso(false); return; }
   }
   /* Esc backs out of a GIF / video you're placing or editing — nothing is placed or changed */
-  if (placing && placing.gif && e.key === "Escape") { document.getElementById("pb-cancel").click(); return; }
+  if (e.key === "Escape") {
+    /* Esc gets you out of whatever is selected or waiting (the narrower modes above — Route, the
+       place bar's Lasso — only step back one level first) */
+    if (placing) { document.getElementById("pb-cancel").click(); return; }  /* a picture, clone, FX grab, GIF being placed */
+    if (subj) { subjReset(); return; }                                       /* Clone → Subject pick */
+    if ((rectSel || fillPrev) && !genBusy) { closeGen(); return; }           /* a box / oval / lasso, drawn or half-drawn, or an AI Fill preview */
+    if (tool === "text" && txIn.value) { txIn.value = ""; txGrow(); txTouch(); return; } /* words waiting to be painted */
+  }
   if (k === "p") setTool("brush");
   else if (k === "a") setTool("air");
   else if (k === "s") setTool("smudge");
@@ -6650,8 +6708,7 @@ window.addEventListener("keydown", (e) => {
   else if (k === "i") setTool("image");
   else if (k === "m") { e.preventDefault(); setTool("gif"); openGifBar(); } /* don't type the m into the search box */
   else if (k === "g") setTool("gen");
-  else if (k === "c") setTool("clone");
-  else if (k === "f") setTool("fx");
+  else if (k === "c" || k === "f") setTool("fx"); /* Clone was folded into FX (Dec 24 2026); C still gets you there */
   else if (k === "w") { setTool("brush"); dripEl.value = dripAmt > 0 ? 0 : 100; dripEl.dispatchEvent(new Event("input")); } /* W: drips on/off */
   else if (k === "k") { setTool("image"); if (!placing) { stencilNext = true; fileInput.click(); } else if (!placing.gif && !pbSt.checked) { pbSt.checked = true; setStencil(true); } }
   else if (k === "e") setTool("erase");
