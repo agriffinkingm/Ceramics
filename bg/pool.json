@@ -1,32 +1,5 @@
 [
  {
-  "id": "2026-12-21",
-  "image": "pool-2026-12-21.jpg",
-  "headline": "Measles outbreak in eastern Wyoming jumps to 29 infections",
-  "url": "https://wyofile.com/measles-outbreak-in-eastern-wyoming-jumps-to-29-infections/",
-  "outlet": "wyofile.com",
-  "t": "2026-12-20T12:05:56+00:00",
-  "hash": 17905186231522689023
- },
- {
-  "id": "2026-12-21-b",
-  "image": "pool-2026-12-21-b.jpg",
-  "headline": "Children are dying of hunger in Sudan as war , drought and cuts to aid inflict toll",
-  "url": "https://kdhnews.com/news/world/children-are-dying-of-hunger-in-sudan-as-war-drought-and-cuts-to-aid-inflict/article_6efe3dfe-f99b-5fd8-b903-7ab74a5d4d3d.html",
-  "outlet": "kdhnews.com",
-  "t": "2026-12-20T12:05:56+00:00",
-  "hash": 874712163150819
- },
- {
-  "id": "2026-12-21-c",
-  "image": "pool-2026-12-21-c.jpg",
-  "headline": "Catastrophic event  likely killed veteran sailor",
-  "url": "https://www.dailyliberal.com.au/story/9409675/catastrophic-event-likely-killed-veteran-sailor/",
-  "outlet": "dailyliberal.com.au",
-  "t": "2026-12-20T12:05:56+00:00",
-  "hash": 13382927521244250174
- },
- {
   "id": "2026-12-20-1637-0",
   "image": "pool-2026-12-20-1637-0.jpg",
   "headline": "A water crisis in the Amazon tests Brazil reliance on hydropower as data centers expand",
@@ -166,5 +139,35 @@
   "t": "2026-12-23T14:20:02+00:00",
   "vista": 7.0,
   "hash": 7558438757813141263
+ },
+ {
+  "id": "2026-12-24-0105-0",
+  "image": "pool-2026-12-24-0105-0.jpg",
+  "headline": "PDP claims rising political violence in Kwara",
+  "url": "https://punchng.com/pdp-claims-rising-political-violence-in-kwara/",
+  "outlet": "punchng.com",
+  "t": "2026-12-24T06:05:03+00:00",
+  "vista": 9.0,
+  "hash": 62090183050752
+ },
+ {
+  "id": "2026-12-24-0105-1",
+  "image": "pool-2026-12-24-0105-1.jpg",
+  "headline": "Jet ski hoons put on notice as riders rip through surf",
+  "url": "https://www.armidaleexpress.com.au/story/9413894/jet-ski-hoons-put-on-notice-as-riders-rip-through-surf/",
+  "outlet": "armidaleexpress.com.au",
+  "t": "2026-12-24T06:05:03+00:00",
+  "vista": 7.0,
+  "hash": 17868030405909446848
+ },
+ {
+  "id": "2026-12-24-0105-2",
+  "image": "pool-2026-12-24-0105-2.jpg",
+  "headline": "Federal surveillance video could reveal the truth about border deaths . But local investigators dont see it",
+  "url": "https://timesofsandiego.com/immigration/2026/12/23/border-security-surveillance-cameras-local-investigations/",
+  "outlet": "timesofsandiego.com",
+  "t": "2026-12-24T06:05:03+00:00",
+  "vista": 7.0,
+  "hash": 1069396459519
  }
 ]
