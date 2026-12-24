@@ -458,6 +458,41 @@
     #fp-grid { height: min(30vh, 220px); grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
   }
 
+  /* ---------- FX panel ---------- */
+  #fx-bar {
+    position: fixed; right: 14px; top: calc(14px + env(safe-area-inset-top));
+    background: var(--panel); border: 1px solid var(--panel-border);
+    box-shadow: 0 6px 22px rgba(0,0,0,.55);
+    padding: 8px 10px; display: none; flex-direction: column; gap: 8px;
+    width: 250px; max-height: calc(100dvh - 28px); overflow-y: auto; z-index: 27;
+  }
+  #fx-bar.open { display: flex; }
+  #fx-bar .fx-head { display: flex; align-items: center; gap: 8px; color: var(--panel-text); font-size: 12px; }
+  #fx-bar .fx-head b { flex: 1; letter-spacing: .08em; }
+  #fx-bar button, #pb-fx {
+    background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text);
+    padding: 5px 9px; cursor: pointer; font: inherit; border-radius: 2px; white-space: nowrap;
+  }
+  #pb-fx { padding: 7px 12px; }
+  #pb-fx.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
+  #fx-bar .fx-grid { display: flex; flex-direction: column; gap: 6px; }
+  #fx-bar label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--panel-dim); white-space: nowrap; }
+  #fx-bar input[type=range] { width: 138px; }
+  #fx-bar select {
+    background: var(--panel-dark); border: 1px solid var(--panel-border); color: var(--panel-text);
+    font: inherit; padding: 4px 5px; border-radius: 2px; outline: none; width: 138px;
+  }
+  #fx-half-opts { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+  #fx-half-opts select { width: 96px; }
+  @media (max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 520px) {
+    /* phone: a sheet along the bottom, two sliders to a row; the picture stays in view above it */
+    #fx-bar { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; max-height: 40dvh; z-index: 29; }
+    #fx-bar .fx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; }
+    #fx-bar label { flex-direction: column; align-items: stretch; gap: 2px; }
+    #fx-bar input[type=range], #fx-bar select { width: 100%; }
+    #fx-half-opts { justify-content: flex-start; }
+  }
+
   /* ---------- GIF source bar (link or file) ---------- */
   #gif-bar {
     position: fixed; left: 50%; transform: translateX(-50%);
@@ -752,6 +787,9 @@
     <div class="tool" data-tool="clone" title="Clone (C) — box or lasso a bit of the wall, then drop a copy anywhere (scale, rotate, flip, invert, fade)">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="12" rx="1"/><path d="M9 9h12v12H9z"/><path d="M15 9v6H9"/></svg>
     </div>
+    <div class="tool" data-tool="fx" title="FX (F) — box, oval or lasso a bit of the wall (⌘/Ctrl+A = everything in view), then change it: brightness, colour, blur, sharpen, halftone, pixelate, glitch, warp, fractal…">
+      <svg viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 12h2M10 12h10M4 17h10M18 17h2"/><circle cx="14" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="17" r="2"/></svg>
+    </div>
   </div>
 
   <div class="tb-section" id="opts-section">
@@ -774,7 +812,8 @@
     <div class="slider-row" id="shape-row" style="display:none">
       <div class="sr-head"><span>Shape</span></div>
       <div class="seg" id="shape-seg">
-        <button type="button" data-shape="rect" class="on" title="Drag a box">▭ Rectangle</button>
+        <button type="button" data-shape="rect" class="on" title="Drag a box">▭ Box</button>
+        <button type="button" data-shape="oval" title="Drag an oval">◯ Oval</button>
         <button type="button" data-shape="lasso" title="Freehand lasso">⌒ Lasso</button>
         <button type="button" data-shape="subject" id="shape-subject" style="display:none" title="Click a thing on the wall and it's cut out for you (⇧-click adds, Alt-click removes)">✦ Subject</button>
       </div>
@@ -918,6 +957,7 @@
   <button id="pb-unroute" style="display:none" title="Drop the route — it stands still again">✕ Route</button>
   <button id="pb-lasso" title="Draw a loop round the part of the picture you want — the rest is dropped (L)">⌒ Lasso</button>
   <button id="pb-unlasso" style="display:none" title="Bring back the whole picture">↺ Whole</button>
+  <button id="pb-fx" title="Effects for this picture: brightness, colour, blur, sharpen, halftone, pixelate, glitch, warp, fractal…">✦ FX</button>
   <button id="pb-copy" title="Copy this picture to your clipboard, as it looks now — paste it back on the wall or into anything else (Ctrl/⌘+C)">⧉ Copy</button>
   <button id="pb-reroll" style="display:none" title="Generate a different version">🎲 Re-roll</button>
   <button id="pb-place">Place</button>
@@ -964,6 +1004,36 @@
   <button id="gen-cancel">✕</button>
 </div>
 
+<div id="fx-bar">
+  <div class="fx-head"><span class="grip" title="drag this panel out of the way">⠿</span><b>FX</b>
+    <button type="button" id="fx-dice" title="Roll the randomness again (glitch, grain, melt)">🎲</button>
+    <button type="button" id="fx-reset" title="Everything back to normal">Reset</button>
+    <button type="button" id="fx-x" title="Hide this panel (the effects stay on)">✕</button></div>
+  <div class="fx-grid">
+    <label>Brightness <input type="range" data-fx="bri" min="-100" max="100" value="0"></label>
+    <label>Contrast <input type="range" data-fx="con" min="-100" max="100" value="0"></label>
+    <label>Saturation <input type="range" data-fx="sat" min="-100" max="100" value="0"></label>
+    <label>Hue <input type="range" data-fx="hue" min="-180" max="180" value="0"></label>
+    <label>Blur <input type="range" data-fx="blur" min="0" max="40" value="0"></label>
+    <label>Sharpen <input type="range" data-fx="sharp" min="0" max="100" value="0"></label>
+    <label>Grain <input type="range" data-fx="grain" min="0" max="100" value="0"></label>
+    <label>Pixelate <input type="range" data-fx="pix" min="0" max="60" value="0"></label>
+    <label title="Fewer and fewer colours">Posterize <input type="range" data-fx="post" min="0" max="8" value="0"></label>
+    <label>Glitch <input type="range" data-fx="glitch" min="0" max="100" value="0"></label>
+    <label title="Newsprint dots — the slider is the dot size">Halftone <input type="range" data-fx="half" min="0" max="40" value="0"></label>
+    <span id="fx-half-opts" style="display:none">
+      <select data-fx="hmode" title="What the dots are printed in"><option value="dots">own colours</option><option value="ink">my colour</option></select>
+      <label title="No paper between the dots — the wall shows through (otherwise the paper is your second colour)"><input type="checkbox" data-fx="hclear"> clear</label>
+    </span>
+    <label>Warp
+      <select data-fx="warp"><option value="">none</option><option value="swirl">swirl</option><option value="bulge">bulge / pinch</option><option value="wave">wave</option><option value="ripple">ripple</option><option value="melt">melt</option></select></label>
+    <label id="fx-wamt-row" style="display:none">Amount <input type="range" data-fx="wamt" min="-100" max="100" value="50"></label>
+    <label>Fractal
+      <select data-fx="frac"><option value="">none</option><option value="tunnel">tunnel</option><option value="tri">triangles</option><option value="carpet">carpet</option><option value="tiles">mirror tiles</option><option value="kal">kaleidoscope</option></select></label>
+    <label id="fx-depth-row" style="display:none">Depth <input type="range" data-fx="fdepth" min="1" max="6" value="3"></label>
+    <label id="fx-twist-row" style="display:none">Twist <input type="range" data-fx="ftwist" min="-90" max="90" value="0"></label>
+  </div>
+</div>
 <div id="text-bar">
   <div class="tx-row">
     <span class="grip" title="drag this bar out of the way">⠿</span>
@@ -1084,7 +1154,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-23b";
+const BUILD = "2026-12-24b";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1215,7 +1285,7 @@ function render() {
       dctx.stroke();
     };
     for (const p of rectSel.paths) trace(p, true);
-    trace(rectSel.cur, !rectSel.drag || genShape === "rect");
+    trace(rectSel.cur, !rectSel.drag || genShape !== "lasso");
     dctx.setLineDash([]);
   }
   /* the concrete is exactly the wall: it moves and scales with it, so when you zoom
@@ -2079,7 +2149,7 @@ function beginGifEdit(inst) {
   pbFlip.checked = !!o.fl;
   pbUnderRow.style.display = "";
   pbNegRow.style.display = "none"; pbStRow.style.display = "none"; pbNobgRow.style.display = "none";
-  pbLasso.style.display = "none"; pbCopy.style.display = "none"; /* a GIF / video is not one picture */
+  pbLasso.style.display = "none"; pbCopy.style.display = "none"; pbFx.style.display = "none"; /* a GIF / video is not one picture */
   pbRoute.style.display = "";
   if (o.rt) {
     placing.route = { p: o.rt.p, ts: Date.now() };
@@ -2817,7 +2887,7 @@ display.addEventListener("pointerdown", (e) => {
     subjectClick(e.clientX, e.clientY, e.altKey ? "sub" : e.shiftKey ? "add" : subjMode);
     return;
   }
-  if (tool === "gen" || tool === "clone") {
+  if (tool === "gen" || tool === "clone" || tool === "fx") {
     if (genBusy) return;
     if (fillPrev && !e.shiftKey && inFillPrev(x, y)) {
       /* grab the preview to reposition it before Keep */
@@ -2828,10 +2898,10 @@ display.addEventListener("pointerdown", (e) => {
       /* shift-drag adds another region to the selection for a more precise fill;
          after a preview it keeps the regions and re-arms the prompt */
       if (fillPrev) resetGenUi();
-      rectSel.cur = [x, y]; rectSel.drag = true;
+      rectSel.cur = [x, y]; rectSel.drag = true; rectSel.a = [x, y];
     } else {
       resetGenUi();
-      rectSel = { paths: [], cur: [x, y], drag: true };
+      rectSel = { paths: [], cur: [x, y], drag: true, a: [x, y] };
     }
     /* get the toolbox out of the way while lassoing + generating on phones */
     if (phoneLayout() && !tbEl.classList.contains("collapsed")) {
@@ -2948,6 +3018,13 @@ display.addEventListener("pointermove", (e) => {
          downstream (bbox, mask, punch) treats it like any other lasso */
       const ax = p[0], ay = p[1];
       rectSel.cur = [ax, ay, x, ay, x, y, ax, y];
+      render();
+    } else if (genShape === "oval") {
+      /* an oval inside the box from where the drag began to the pointer, as a 48-corner path */
+      const [ax, ay] = rectSel.a, mx = (ax + x) / 2, my = (ay + y) / 2, rx = Math.abs(x - ax) / 2, ry = Math.abs(y - ay) / 2;
+      const q = [];
+      for (let i = 0; i < 48; i++) q.push(mx + rx * Math.cos(i * Math.PI / 24), my + ry * Math.sin(i * Math.PI / 24));
+      rectSel.cur = q;
       render();
     } else if (Math.hypot(x - p[n - 2], y - p[n - 1]) > 3) {
       p.push(x, y);
@@ -3093,8 +3170,8 @@ function pointerEnd(e) {
         rectSel = null;
         restoreTb();
         render();
-      } else if (tool === "clone") {
-        cloneSelection();
+      } else if (tool === "clone" || tool === "fx") {
+        cloneSelection(tool === "fx");
       } else {
         openGenBar();
       }
@@ -3736,6 +3813,13 @@ pbOp.addEventListener("input", () => { if (placing) { placing.op = +pbOp.value /
 document.getElementById("pb-place").addEventListener("click", () => {
   if (!placing) return;
   const p = placing;
+  if (p.fx && p.fxLow) { p.fxLow = false; placingRefresh(); } /* never land the small preview */
+  if (p.fxTool && !fxOn(p.fx) && !p.neg && !p.st && !p.flip && !(p.nobg && p.imgCut) && p.x === p.x0 && p.y === p.y0 && p.scale === p.s0 && !p.rot && p.op === 1) {
+    /* FX tool, nothing changed, nothing moved: there is nothing to paint */
+    placing = null; resetPlaceBar(); render();
+    showBanner("No effect picked — the wall is as it was");
+    return;
+  }
   if (p.gif) {
     const [w, h] = placingSize(p);
     const op = {
@@ -3778,7 +3862,7 @@ document.getElementById("pb-place").addEventListener("click", () => {
     h: Math.max(1, Math.round(p.img.height * p.scale)),
     rot: Math.round(p.rot * 1000) / 1000,
     op: round2(p.op),
-    src: (p.flip || p.neg || p.st || p.lassoed || (p.nobg && p.imgCut)) ? encodeFill(p.flip ? mirrored(p.img) : p.img) : p.src
+    src: (p.flip || p.neg || p.st || p.lassoed || (p.nobg && p.imgCut) || fxOn(p.fx)) ? encodeFill(p.flip ? mirrored(p.img) : p.img) : p.src
   };
   if (p.ai) op.ai = 1;
   op.ov = 1; /* v10: pasted OVER the wall — covers existing paint at placement */
@@ -3823,6 +3907,7 @@ function resetPlaceBar() {
   pbLasso.style.display = ""; pbLasso.classList.remove("on");
   pbUnlasso.style.display = "none";
   pbCopy.style.display = "";
+  pbFx.style.display = ""; closeFx();
 }
 document.getElementById("pb-cancel").addEventListener("click", () => {
   placing = null;
@@ -4039,14 +4124,20 @@ function placingRefresh() {
   if (!p.img0) p.img0 = p.img;
   const cut = p.nobg && p.imgCut;
   let im = cut ? p.imgCut : p.img0;
+  if (p.fx && fxOn(p.fx)) {
+    /* the FX tool's own grab carries the whole box + the selection's outline; anything else is its own outline */
+    const own = p.fxSrc && !cut, src = own ? p.fxSrc : im, mask = own ? p.fxMask : im;
+    const key = JSON.stringify(p.fx) + (p.fxLow ? "L" : "F") + (p.fx.half ? fg + bg : "");
+    if (p.fxKey !== key || p.fxFrom !== src) { p.fxOut = fxRun(src, mask, p.fx, p.fxLow); p.fxKey = key; p.fxFrom = src; }
+    im = p.fxOut;
+  }
   if (p.st) {
     /* stencil: the picture (or its cut-out) becomes a cutout in the current colour */
     if (p.stSrc !== im) { p.stSrc = im; p.stLum = lumOf(im); }
     im = stencilCutout(p.stLum, +pbThresh.value / 100, pbInvert.checked, fg, pbTone.checked);
   } else if (p.neg) {
-    const k = cut ? "imgCutNeg" : "imgNeg";
-    if (!p[k]) p[k] = negative(im);
-    im = p[k];
+    if (p.negFrom !== im) { p.negFrom = im; p.negOut = negative(im); }
+    im = p.negOut;
   }
   p.img = im;
   render();
@@ -4324,7 +4415,7 @@ async function beginGif(buf, type) {
   resetPlaceBar();
   pbUnderRow.style.display = "";
   pbNegRow.style.display = "none"; pbStRow.style.display = "none"; /* No background stays: it runs frame by frame */
-  pbLasso.style.display = "none"; pbCopy.style.display = "none"; /* a GIF / video is not one picture */
+  pbLasso.style.display = "none"; pbCopy.style.display = "none"; pbFx.style.display = "none"; /* a GIF / video is not one picture */
   pbRoute.style.display = "";
   closeGifBar();
   placeBar.style.display = "flex";
@@ -4669,13 +4760,383 @@ function encodeFill(c) {
   return src;
 }
 
+/* ---------- FX (Dec 2026): image effects on whatever is being placed ----------
+   The FX tool selects like Clone (box, oval, lasso, ⌘A = the whole view) and opens the
+   FX panel on the copy, which sits exactly over the spot it came from — so the wall seems
+   to change in place. Place lands it as an ordinary image op; nothing new in the op log.
+   The same panel opens from "✦ FX" on the place bar for a photo, a paste, a clone or an AI image.
+   Effects run on the picture's pixels in this order: warp → fractal → glitch → pixelate →
+   blur → sharpen → colour → grain → halftone, then the selection's shape is cut back out.
+   While a slider is moving they run on a small copy (p.fxLow); letting go redoes it full size. */
+const FX_DEF = { bri: 0, con: 0, sat: 0, hue: 0, blur: 0, sharp: 0, grain: 0, pix: 0, post: 0,
+                 half: 0, hmode: "dots", hclear: 0, warp: "", wamt: 50, glitch: 0, frac: "", fdepth: 3, ftwist: 0, seed: 1 };
+const fxOn = (fx) => !!fx && (fx.bri || fx.con || fx.sat || fx.hue || fx.blur || fx.sharp || fx.grain || fx.pix || fx.post ||
+                              fx.half || (fx.warp && fx.wamt) || fx.glitch || fx.frac) ? true : false;
+const fxCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, w); c.height = Math.max(1, h); return c; };
+const fxCopy = (c) => { const o = fxCanvas(c.width, c.height); o.getContext("2d").drawImage(c, 0, 0); return o; };
+/* move every pixel: map(x, y, o) says where in the source pixel (x, y) comes from */
+function fxRemap(c, map) {
+  const w = c.width, h = c.height;
+  const s = c.getContext("2d").getImageData(0, 0, w, h).data;
+  const out = new ImageData(w, h), d = out.data, o = [0, 0], mw = w - 1, mh = h - 1;
+  let q = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++, q += 4) {
+      map(x, y, o);
+      let u = o[0], v = o[1];
+      /* off the edge folds back in like a mirror, so nothing tears open */
+      if (u < 0) u = -u; if (u > mw) u = 2 * mw - u; u = u < 0 ? 0 : u > mw ? mw : u;
+      if (v < 0) v = -v; if (v > mh) v = 2 * mh - v; v = v < 0 ? 0 : v > mh ? mh : v;
+      const x0 = u | 0, y0 = v | 0, x1 = x0 < mw ? x0 + 1 : x0, y1 = y0 < mh ? y0 + 1 : y0;
+      const fx = u - x0, fy = v - y0;
+      const a = (y0 * w + x0) * 4, b = (y0 * w + x1) * 4, e = (y1 * w + x0) * 4, f = (y1 * w + x1) * 4;
+      const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+      d[q] = s[a] * w00 + s[b] * w10 + s[e] * w01 + s[f] * w11;
+      d[q + 1] = s[a + 1] * w00 + s[b + 1] * w10 + s[e + 1] * w01 + s[f + 1] * w11;
+      d[q + 2] = s[a + 2] * w00 + s[b + 2] * w10 + s[e + 2] * w01 + s[f + 2] * w11;
+      d[q + 3] = s[a + 3] * w00 + s[b + 3] * w10 + s[e + 3] * w01 + s[f + 3] * w11;
+    }
+  }
+  const r = fxCanvas(w, h);
+  r.getContext("2d").putImageData(out, 0, 0);
+  return r;
+}
+/* smooth random field for Melt: value noise, four octaves (a little fractal of its own) */
+function fxNoise(seed) {
+  const h2 = (x, y) => { let n = (x * 374761393 + y * 668265263 + seed * 1442695041) | 0; n = (n ^ (n >>> 13)) * 1274126177 | 0; return ((n ^ (n >>> 16)) >>> 0) / 4294967295; };
+  const one = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), tx = x - xi, ty = y - yi;
+    const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+    const a = h2(xi, yi), b = h2(xi + 1, yi), c = h2(xi, yi + 1), d = h2(xi + 1, yi + 1);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+  };
+  return (x, y) => (one(x, y) + one(x * 2.03, y * 2.03) * 0.5 + one(x * 4.01, y * 4.01) * 0.25 + one(x * 8.07, y * 8.07) * 0.125) / 1.875 - 0.5;
+}
+function fxWarp(c, type, amt, seed) {
+  const w = c.width, h = c.height, cx = (w - 1) / 2, cy = (h - 1) / 2, rx = w / 2, ry = h / 2, m = Math.min(w, h);
+  if (type === "swirl") {
+    const A = amt * 4.5;
+    return fxRemap(c, (x, y, o) => {
+      const nx = (x - cx) / rx, ny = (y - cy) / ry, r = Math.hypot(nx, ny);
+      if (r >= 1) { o[0] = x; o[1] = y; return; }
+      const t = A * (1 - r) * (1 - r), co = Math.cos(t), si = Math.sin(t);
+      o[0] = cx + (nx * co - ny * si) * rx; o[1] = cy + (nx * si + ny * co) * ry;
+    });
+  }
+  if (type === "bulge") {
+    /* + swells the middle out, − sucks it in */
+    const k = amt >= 0 ? 1 + amt * 1.6 : 1 / (1 - amt * 1.6);
+    return fxRemap(c, (x, y, o) => {
+      const nx = (x - cx) / rx, ny = (y - cy) / ry, r = Math.hypot(nx, ny);
+      if (r >= 1 || r === 0) { o[0] = x; o[1] = y; return; }
+      const f = Math.pow(r, k) / r;
+      o[0] = cx + nx * f * rx; o[1] = cy + ny * f * ry;
+    });
+  }
+  if (type === "wave") {
+    const A = amt * m * 0.09, L = Math.max(8, m / 3.2);
+    return fxRemap(c, (x, y, o) => { o[0] = x + A * Math.sin(6.2832 * y / L); o[1] = y + A * Math.sin(6.2832 * x / L); });
+  }
+  if (type === "ripple") {
+    const A = amt * 0.11;
+    return fxRemap(c, (x, y, o) => {
+      const nx = (x - cx) / rx, ny = (y - cy) / ry, r = Math.hypot(nx, ny);
+      if (r === 0) { o[0] = x; o[1] = y; return; }
+      const f = (r + A * Math.sin(r * 26)) / r;
+      o[0] = cx + nx * f * rx; o[1] = cy + ny * f * ry;
+    });
+  }
+  /* melt */
+  const nz = fxNoise(seed), A = amt * m * 0.42, F = 3.2 / m;
+  return fxRemap(c, (x, y, o) => { o[0] = x + A * nz(x * F, y * F); o[1] = y + A * nz(x * F + 91.7, y * F + 33.1); });
+}
+function fxFractal(c, type, depth, twist) {
+  const w = c.width, h = c.height;
+  depth = Math.max(1, Math.min(6, depth | 0));
+  const tw = twist * Math.PI / 180;
+  if (type === "kal") {
+    /* kaleidoscope: one wedge of the picture mirrored round the middle */
+    const seg = Math.PI / (depth + 1), cx = (w - 1) / 2, cy = (h - 1) / 2;
+    return fxRemap(c, (x, y, o) => {
+      const dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy);
+      let a = Math.atan2(dy, dx) + Math.PI * 2 - tw;
+      a = a % (2 * seg);
+      if (a > seg) a = 2 * seg - a;
+      a += tw;
+      o[0] = cx + r * Math.cos(a); o[1] = cy + r * Math.sin(a);
+    });
+  }
+  if (type === "tunnel") {
+    /* the picture inside itself, inside itself… */
+    const out = fxCopy(c), x = out.getContext("2d");
+    x.translate(w / 2, h / 2);
+    for (let i = 0; i < depth * 2; i++) { x.rotate(tw); x.scale(0.64, 0.64); x.drawImage(c, -w / 2, -h / 2); }
+    return out;
+  }
+  let cur = c;
+  for (let i = 0; i < depth; i++) {
+    const n = fxCanvas(w, h), x = n.getContext("2d");
+    if (type === "tri") {
+      /* Sierpinski: three half-size copies, and again, and again */
+      x.drawImage(cur, w / 4, 0, w / 2, h / 2);
+      x.drawImage(cur, 0, h / 2, w / 2, h / 2);
+      x.drawImage(cur, w / 2, h / 2, w / 2, h / 2);
+    } else if (type === "carpet") {
+      /* eight small copies round the plain picture */
+      for (let j = 0; j < 9; j++) x.drawImage(j === 4 ? c : cur, (j % 3) * w / 3, ((j / 3) | 0) * h / 3, w / 3 + 0.5, h / 3 + 0.5);
+    } else {
+      /* tiles: four mirrored quarters, so every seam matches */
+      for (let j = 0; j < 4; j++) {
+        const fxm = j % 2, fym = (j / 2) | 0;
+        x.save();
+        x.translate(fxm ? w : 0, fym ? h : 0); x.scale(fxm ? -1 : 1, fym ? -1 : 1);
+        x.drawImage(cur, 0, 0, w / 2 + 0.5, h / 2 + 0.5);
+        x.restore();
+      }
+    }
+    cur = n;
+  }
+  if (type !== "tri") return cur;
+  /* the gaps of the triangle show the picture itself, dimmed */
+  const out = fxCopy(c), x = out.getContext("2d");
+  x.globalCompositeOperation = "source-atop"; x.fillStyle = "rgba(0,0,0,.72)"; x.fillRect(0, 0, w, h);
+  x.globalCompositeOperation = "source-over"; x.drawImage(cur, 0, 0);
+  return out;
+}
+function fxGlitch(c, amt, seed) {
+  const w = c.width, h = c.height, x = c.getContext("2d"), rng = mulberry32((seed * 2654435761) >>> 0);
+  const src = fxCopy(c);
+  /* torn bands, slid sideways and wrapped */
+  for (let i = 0, n = 3 + Math.round(amt * 22); i < n; i++) {
+    const t = rng(), bh = Math.max(2, Math.round(t * t * h * 0.16)), by = Math.round(rng() * (h - bh));
+    const dx = Math.round((rng() * 2 - 1) * amt * w * 0.35);
+    x.clearRect(0, by, w, bh);
+    x.drawImage(src, 0, by, w, bh, dx, by, w, bh);
+    x.drawImage(src, 0, by, w, bh, dx + (dx > 0 ? -w : w), by, w, bh);
+  }
+  /* colour channels knocked apart + scanlines + a few bands with red and blue swapped */
+  const id = x.getImageData(0, 0, w, h), d = id.data, s = new Uint8ClampedArray(d);
+  const k = 1 + Math.round(amt * 0.028 * w);
+  const sw = [];
+  for (let i = 0, n = Math.round(amt * 5); i < n; i++) { const by = Math.round(rng() * h); sw.push(by, by + Math.max(1, Math.round(rng() * h * 0.05))); }
+  const dim = 1 - amt * 0.22;
+  for (let y = 0; y < h; y++) {
+    let swap = false;
+    for (let i = 0; i < sw.length; i += 2) if (y >= sw[i] && y < sw[i + 1]) swap = true;
+    const line = (y % 3 === 0) ? dim : 1;
+    for (let X = 0; X < w; X++) {
+      const q = (y * w + X) * 4, ql = (y * w + (X >= k ? X - k : 0)) * 4, qr = (y * w + (X + k < w ? X + k : w - 1)) * 4;
+      const r = s[ql] * line, b = s[qr + 2] * line;
+      d[q] = swap ? b : r; d[q + 1] = s[q + 1] * line; d[q + 2] = swap ? r : b;
+    }
+  }
+  x.putImageData(id, 0, 0);
+}
+function fxPixelate(c, px) {
+  const w = c.width, h = c.height, sw = Math.max(1, Math.round(w / px)), sh = Math.max(1, Math.round(h / px));
+  const s = fxCanvas(sw, sh);
+  s.getContext("2d").drawImage(c, 0, 0, sw, sh);
+  const o = fxCanvas(w, h), x = o.getContext("2d");
+  x.imageSmoothingEnabled = false;
+  x.drawImage(s, 0, 0, w, h);
+  return o;
+}
+/* box blur, twice each way, on colour weighted by alpha (so see-through edges don't go dark) */
+function fxBlur(id, r) {
+  const w = id.width, h = id.height, d = id.data, n = w * h;
+  r = Math.max(1, Math.round(r));
+  const a = new Float32Array(n * 4), b = new Float32Array(n * 4);
+  for (let i = 0; i < n * 4; i += 4) { const al = d[i + 3] / 255; a[i] = d[i] * al; a[i + 1] = d[i + 1] * al; a[i + 2] = d[i + 2] * al; a[i + 3] = d[i + 3]; }
+  const pass = (src, dst, len, cnt, stride, lineStride) => {
+    const inv = 1 / (2 * r + 1);
+    for (let l = 0; l < cnt; l++) {
+      const base = l * lineStride;
+      for (let ch = 0; ch < 4; ch++) {
+        const o = base + ch, first = src[o], last = src[o + (len - 1) * stride];
+        let sum = first * (r + 1);
+        for (let k = 1; k <= r; k++) sum += src[o + (k < len ? k : len - 1) * stride];
+        for (let i = 0; i < len; i++) {
+          dst[o + i * stride] = sum * inv;
+          sum += (i + r + 1 < len ? src[o + (i + r + 1) * stride] : last) - (i - r >= 0 ? src[o + (i - r) * stride] : first);
+        }
+      }
+    }
+  };
+  for (let p = 0; p < 2; p++) { pass(a, b, w, h, 4, w * 4); pass(b, a, h, w, w * 4, 4); }
+  for (let i = 0; i < n * 4; i += 4) {
+    const al = a[i + 3];
+    if (al > 0.5) { const f = 255 / al; d[i] = a[i] * f; d[i + 1] = a[i + 1] * f; d[i + 2] = a[i + 2] * f; }
+    d[i + 3] = al;
+  }
+}
+function fxSharpen(id, amt) {
+  const w = id.width, h = id.height, d = id.data, s = new Uint8ClampedArray(d);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const q = (y * w + x) * 4;
+      if (!s[q + 3]) continue;
+      const l = x > 0 && s[q - 1] ? q - 4 : q, r = x < w - 1 && s[q + 7] ? q + 4 : q;
+      const u = y > 0 && s[q - w * 4 + 3] ? q - w * 4 : q, b = y < h - 1 && s[q + w * 4 + 3] ? q + w * 4 : q;
+      for (let ch = 0; ch < 3; ch++) d[q + ch] = s[q + ch] + amt * (4 * s[q + ch] - s[l + ch] - s[r + ch] - s[u + ch] - s[b + ch]);
+    }
+  }
+}
+function fxColour(id, fx) {
+  const d = id.data, lut = new Uint8ClampedArray(256);
+  const add = fx.bri / 100 * 110, cf = fx.con >= 0 ? 1 + fx.con / 100 * 1.6 : 1 + fx.con / 100 * 0.9;
+  const lv = fx.post ? Math.max(2, 10 - fx.post) : 0; /* Posterize 1…8 → 9…2 steps per colour */
+  for (let i = 0; i < 256; i++) {
+    let v = (i - 128) * cf + 128 + add;
+    v = v < 0 ? 0 : v > 255 ? 255 : v;
+    if (lv) v = Math.round(v / 255 * (lv - 1)) / (lv - 1) * 255;
+    lut[i] = v;
+  }
+  const s = fx.sat >= 0 ? 1 + fx.sat / 100 * 2 : 1 + fx.sat / 100;
+  const hue = !!fx.hue, a = fx.hue * Math.PI / 180, co = Math.cos(a), si = Math.sin(a);
+  /* the usual hue-rotation matrix (turning colours round the grey axis) */
+  const m = [0.213 + co * 0.787 - si * 0.213, 0.715 - co * 0.715 - si * 0.715, 0.072 - co * 0.072 + si * 0.928,
+             0.213 - co * 0.213 + si * 0.143, 0.715 + co * 0.285 + si * 0.140, 0.072 - co * 0.072 - si * 0.283,
+             0.213 - co * 0.213 - si * 0.787, 0.715 - co * 0.715 + si * 0.715, 0.072 + co * 0.928 + si * 0.072];
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    let r = d[i], g = d[i + 1], b = d[i + 2];
+    if (hue) { const R = r * m[0] + g * m[1] + b * m[2], G = r * m[3] + g * m[4] + b * m[5], B = r * m[6] + g * m[7] + b * m[8]; r = R; g = G; b = B; }
+    if (s !== 1) { const l = 0.299 * r + 0.587 * g + 0.114 * b; r = l + (r - l) * s; g = l + (g - l) * s; b = l + (b - l) * s; }
+    d[i] = lut[r < 0 ? 0 : r > 255 ? 255 : r | 0]; d[i + 1] = lut[g < 0 ? 0 : g > 255 ? 255 : g | 0]; d[i + 2] = lut[b < 0 ? 0 : b > 255 ? 255 : b | 0];
+  }
+}
+function fxGrain(id, amt, seed) {
+  const d = id.data, k = amt * 110;
+  let s = (seed * 9781 + 7) >>> 0 || 1;
+  for (let i = 0; i < d.length; i += 4) {
+    s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
+    if (!d[i + 3]) continue;
+    const n = (s / 4294967295 - 0.5) * k;
+    d[i] += n; d[i + 1] += n; d[i + 2] += n;
+  }
+}
+/* newsprint dots on a 45° grid: the darker the spot, the fatter the dot.
+   "dots" keeps the picture's own colours, "ink" prints in the current colour;
+   the paper is the second swatch colour, or nothing at all (clear). */
+function fxHalftone(c, cell, mode, clear) {
+  const w = c.width, h = c.height, sw = Math.max(1, Math.round(w / cell)), sh = Math.max(1, Math.round(h / cell));
+  const sm = fxCanvas(sw, sh), sx = sm.getContext("2d");
+  sx.drawImage(c, 0, 0, sw, sh);
+  const s = sx.getImageData(0, 0, sw, sh).data;
+  const o = fxCanvas(w, h), x = o.getContext("2d");
+  if (!clear) { x.fillStyle = bg; x.fillRect(0, 0, w, h); }
+  const co = Math.SQRT1_2, n = Math.ceil(Math.hypot(w, h) / cell / 2) + 1, cx = w / 2, cy = h / 2;
+  const ink = mode === "ink";
+  if (ink) { x.fillStyle = fg; x.beginPath(); }
+  for (let j = -n; j <= n; j++) {
+    for (let i = -n; i <= n; i++) {
+      const px = cx + (i - j) * co * cell, py = cy + (i + j) * co * cell;
+      if (px < -cell || py < -cell || px > w + cell || py > h + cell) continue;
+      const u = Math.min(sw - 1, Math.max(0, (px / w * sw) | 0)), v = Math.min(sh - 1, Math.max(0, (py / h * sh) | 0));
+      const q = (v * sw + u) * 4;
+      if (s[q + 3] < 8) continue;
+      const dark = 1 - (0.299 * s[q] + 0.587 * s[q + 1] + 0.114 * s[q + 2]) / 255;
+      const r = cell * 0.72 * Math.sqrt(dark);
+      if (r < 0.35) continue;
+      if (ink) { x.moveTo(px + r, py); x.arc(px, py, r, 0, 6.2832); }
+      else { x.fillStyle = "rgb(" + s[q] + "," + s[q + 1] + "," + s[q + 2] + ")"; x.beginPath(); x.arc(px, py, r, 0, 6.2832); x.fill(); }
+    }
+  }
+  if (ink) x.fill();
+  return o;
+}
+/* src: the pixels to work on; mask: what shape to cut the result back to (the selection's
+   feathered outline, or the picture itself). Always returns a canvas the size of src. */
+function fxRun(src, mask, fx, low) {
+  const W0 = src.naturalWidth || src.width, H0 = src.naturalHeight || src.height;
+  const s = low ? Math.min(1, 520 / Math.max(W0, H0)) : 1;
+  const w = Math.max(1, Math.round(W0 * s)), h = Math.max(1, Math.round(H0 * s));
+  let c = fxCanvas(w, h);
+  c.getContext("2d").drawImage(src, 0, 0, w, h);
+  if (fx.warp && fx.wamt) c = fxWarp(c, fx.warp, fx.wamt / 100, fx.seed);
+  if (fx.frac) c = fxFractal(c, fx.frac, fx.fdepth, fx.ftwist);
+  if (fx.glitch) fxGlitch(c, fx.glitch / 100, fx.seed);
+  if (fx.pix) c = fxPixelate(c, Math.max(2, fx.pix * s));
+  if (fx.blur || fx.sharp || fx.bri || fx.con || fx.sat || fx.hue || fx.post || fx.grain) {
+    const x = c.getContext("2d"), id = x.getImageData(0, 0, w, h);
+    if (fx.blur) fxBlur(id, Math.max(1, fx.blur * s));
+    if (fx.sharp) fxSharpen(id, fx.sharp / 100 * 1.5);
+    if (fx.bri || fx.con || fx.sat || fx.hue || fx.post) fxColour(id, fx);
+    if (fx.grain) fxGrain(id, fx.grain / 100, fx.seed);
+    x.putImageData(id, 0, 0);
+  }
+  if (fx.half) c = fxHalftone(c, Math.max(3, fx.half * s), fx.hmode, fx.hclear);
+  const out = fxCanvas(W0, H0), o = out.getContext("2d");
+  o.drawImage(c, 0, 0, W0, H0);
+  o.globalCompositeOperation = "destination-in";
+  o.drawImage(mask, 0, 0, W0, H0);
+  return out;
+}
+
+/* ---- the FX panel ---- */
+const fxBar = document.getElementById("fx-bar"), pbFx = document.getElementById("pb-fx");
+let fxRaf = 0;
+function fxSync() {
+  const fx = (placing && placing.fx) || FX_DEF;
+  fxBar.querySelectorAll("[data-fx]").forEach((el) => {
+    const v = fx[el.dataset.fx];
+    if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+  });
+  document.getElementById("fx-twist-row").style.display = (fx.frac === "tunnel" || fx.frac === "kal") ? "" : "none";
+  document.getElementById("fx-depth-row").style.display = fx.frac ? "" : "none";
+  document.getElementById("fx-wamt-row").style.display = fx.warp ? "" : "none";
+  document.getElementById("fx-half-opts").style.display = fx.half ? "" : "none";
+  document.getElementById("fx-dice").style.display = (fx.glitch || fx.grain || fx.warp === "melt") ? "" : "none";
+}
+function openFx() {
+  if (!placing || placing.gif) return;
+  if (!placing.fx) placing.fx = Object.assign({}, FX_DEF, { seed: 1 + ((Math.random() * 9999) | 0) });
+  fxBar.classList.add("open"); pbFx.classList.add("on");
+  fxSync();
+}
+function closeFx() { fxBar.classList.remove("open"); pbFx.classList.remove("on"); }
+function fxRefresh(low) {
+  if (!placing || !placing.fx) return;
+  placing.fxLow = !!low;
+  if (!low) { cancelAnimationFrame(fxRaf); fxRaf = 0; placingRefresh(); return; }
+  if (!fxRaf) fxRaf = requestAnimationFrame(() => { fxRaf = 0; if (placing && placing.fx) placingRefresh(); });
+}
+function fxSet(el, low) {
+  if (!placing || !placing.fx) return;
+  const k = el.dataset.fx;
+  placing.fx[k] = el.type === "checkbox" ? (el.checked ? 1 : 0) : (el.type === "range" ? +el.value : el.value);
+  fxSync();
+  fxRefresh(low);
+}
+fxBar.querySelectorAll("[data-fx]").forEach((el) => {
+  if (el.type === "range") {
+    el.addEventListener("input", () => fxSet(el, true));
+    el.addEventListener("change", () => fxSet(el, false));
+    el.addEventListener("dblclick", () => { el.value = FX_DEF[el.dataset.fx]; fxSet(el, false); });
+  } else el.addEventListener("change", () => fxSet(el, false));
+});
+document.getElementById("fx-reset").addEventListener("click", () => {
+  if (!placing || !placing.fx) return;
+  placing.fx = Object.assign({}, FX_DEF, { seed: placing.fx.seed });
+  fxSync(); fxRefresh(false);
+});
+document.getElementById("fx-dice").addEventListener("click", () => {
+  if (!placing || !placing.fx) return;
+  placing.fx.seed = 1 + ((Math.random() * 99999) | 0);
+  fxRefresh(false);
+});
+document.getElementById("fx-x").addEventListener("click", closeFx);
+pbFx.addEventListener("click", () => { if (fxBar.classList.contains("open")) closeFx(); else openFx(); });
+/* letters typed on a focused menu pick from the menu, they aren't tool shortcuts */
+fxBar.addEventListener("keydown", (e) => { if (e.target.tagName === "SELECT") e.stopPropagation(); });
+
 /* ---------- clone: copy what you see inside the selection, then place it ----------
    The selection (box or lasso, same toggle as AI Fill) is cut from the full
    composite — backdrop, photos, AI, GIFs on their current frame, paint — clipped
    to the drawn shape, and dropped straight into the image placement flow, so it
    can be dragged, scaled, rotated and faded before it lands as a regular photo-
    layer image op (Photo Eraser rubs it out). */
-async function cloneSelection() {
+async function cloneSelection(fx) {
   const b = selBox(rectSel);
   const rx = b.rx, ry = b.ry, rw = Math.max(8, b.rw), rh = Math.max(8, b.rh);
   const cap = Math.min(1, 1600 / Math.max(rw, rh));
@@ -4691,6 +5152,7 @@ async function cloneSelection() {
   ctx.drawImage(paintCv, 0, 0);
   drawGifs(ctx, false, now);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const whole = fx ? fxCopy(c) : null; /* FX works on the full box and cuts the shape out afterwards */
   lassoMask(c, rectSel, rx, ry, rw, rh);
   const shape = document.createElement("canvas");
   shape.width = c.width; shape.height = c.height;
@@ -4703,13 +5165,19 @@ async function cloneSelection() {
     const src = encodeFill(c);
     const img = await loadImg(src);
     placing = { src, img, x: rx + rw / 2, y: ry + rh / 2, scale: rw / img.width, rot: 0, op: 1 };
-    placing.cut = cloneCut(shape, rx, ry, rw, rh);
-    pbCutRow.style.display = ""; pbLasso.style.display = "none"; /* Clone already lassos; the cut mask is the whole copy */
+    /* "Delete original" (move instead of copy) was taken off the bar Dec 24 2026: a clone is
+       always a copy now. Old marks that carry op.cut still replay their wipe. */
+    pbLasso.style.display = "none"; /* Clone already lassos */
     pbScale.value = Math.round(placing.scale * 100);
     pbRot.value = 0;
     pbOp.value = 100;
     placeBar.style.display = "flex";
     pbHint.textContent = "Drag the copy where you want it — scale, rotate, fade — then Place.";
+    if (fx) {
+      Object.assign(placing, { fxTool: 1, fxSrc: whole, fxMask: shape, x0: placing.x, y0: placing.y, s0: placing.scale });
+      pbHint.textContent = "Pick effects in the FX panel — they show live, right where it sits. Place (Enter) paints it onto the wall; ✕ leaves the wall alone.";
+      openFx();
+    }
   } catch (err) {
     showBanner("couldn't copy that (" + err.message + ")");
   }
@@ -4888,8 +5356,9 @@ async function subjCut() {
     const img = await loadImg(src);
     resetPlaceBar();
     placing = { src, img, x: rx + rw / 2, y: ry + rh / 2, scale: rw / img.width, rot: 0, op: 1 };
-    placing.cut = cloneCut(shape, rx, ry, rw, rh);
-    pbCutRow.style.display = ""; pbLasso.style.display = "none"; /* Clone already lassos; the cut mask is the whole copy */
+    /* "Delete original" (move instead of copy) was taken off the bar Dec 24 2026: a clone is
+       always a copy now. Old marks that carry op.cut still replay their wipe. */
+    pbLasso.style.display = "none"; /* Clone already lassos */
     pbScale.value = Math.round(placing.scale * 100);
     pbRot.value = 0;
     pbOp.value = 100;
@@ -5208,7 +5677,7 @@ genInput.addEventListener("keydown", (e) => {
 });
 
 /* ---------- toolbox wiring ---------- */
-const TOOL_NAMES = { hand: "Hand", brush: "Paintbrush", air: "Spray", smudge: "Smudge", wet: "Wet paint", text: "Text", image: "Image", gif: "GIF / video", gen: "AI Fill", clone: "Clone", erase: "Eraser", picker: "Color Picker" };
+const TOOL_NAMES = { hand: "Hand", brush: "Paintbrush", air: "Spray", smudge: "Smudge", wet: "Wet paint", text: "Text", image: "Image", gif: "GIF / video", gen: "AI Fill", clone: "Clone", fx: "FX", erase: "Eraser", picker: "Color Picker" };
 const toolEls = document.querySelectorAll(".tool");
 /* Paint, Smudge and Spray share one button: brushMode remembers which one it last was */
 let brushMode = "brush";
@@ -5230,7 +5699,7 @@ function setTool(t) {
   }
   tool = t;
   if (isBrush(t)) brushMode = bm;
-  if (t !== "gen" && t !== "clone" && !genBusy && (rectSel || fillPrev)) closeGen();
+  if (t !== "gen" && t !== "clone" && t !== "fx" && !genBusy && (rectSel || fillPrev)) closeGen();
   if (t !== "gif") closeGifBar();
   if (t === "text") openTextBar(); else closeTextBar();
   toolEls.forEach(el => el.classList.toggle("active", el.dataset.tool === t || (el.dataset.tool === "brush" && isBrush(t))));
@@ -5247,7 +5716,7 @@ function setTool(t) {
   document.getElementById("sm-swirl").style.display = (t === "smudge" && !wetOn) ? "" : "none";
   if ((t !== "smudge" || wetOn) && smudgeTip === "swirl") setTip("soft");
   document.getElementById("erase-row").style.display = (t === "erase") ? "" : "none";
-  document.getElementById("shape-row").style.display = (t === "gen" || t === "clone") ? "" : "none";
+  document.getElementById("shape-row").style.display = (t === "gen" || t === "clone" || t === "fx") ? "" : "none";
   /* Subject (click a thing, it's cut out for you) is a Clone-only shape */
   document.getElementById("shape-subject").style.display = (t === "clone") ? "" : "none";
   if (t !== "clone") { closeSubj(); if (genShape === "subject") setShape("rect"); }
@@ -5366,8 +5835,8 @@ function eyedrop() {
 document.getElementById("eyedrop").addEventListener("click", eyedrop);
 document.getElementById("eyedrop-mini").addEventListener("click", eyedrop);
 const fgInput = document.getElementById("fg-input");
-function setFg(c) { fg = c; fgEl.style.background = c; fgMini.style.background = c; const pc = document.getElementById("pb-col"); if (pc) pc.style.background = c; refreshStencil(); styleTextBox(); }
-function setBg(c) { bg = c; bgEl.style.background = c; }
+function setFg(c) { fg = c; fgEl.style.background = c; fgMini.style.background = c; const pc = document.getElementById("pb-col"); if (pc) pc.style.background = c; refreshStencil(); styleTextBox(); if (placing && placing.fx && placing.fx.half && !placing.st) placingRefresh(); /* halftone ink */ }
+function setBg(c) { bg = c; bgEl.style.background = c; if (placing && placing.fx && placing.fx.half) placingRefresh(); /* halftone paper */ }
 setFg(DEFAULT_FG); setBg(DEFAULT_BG);
 fgEl.addEventListener("click", () => fgInput.click());
 fgMini.addEventListener("click", () => fgInput.click());
@@ -5457,9 +5926,9 @@ function makeDraggable(bar) {
   grip.addEventListener("pointerup", stop);
   grip.addEventListener("pointercancel", stop);
 }
-["place-bar", "gen-bar", "gif-bar", "text-bar"].forEach(id => makeDraggable(document.getElementById(id)));
+["place-bar", "gen-bar", "gif-bar", "text-bar", "fx-bar"].forEach(id => makeDraggable(document.getElementById(id)));
 window.addEventListener("resize", () => {
-  for (const id of ["place-bar", "gen-bar", "gif-bar", "text-bar"]) {
+  for (const id of ["place-bar", "gen-bar", "gif-bar", "text-bar", "fx-bar"]) {
     const bar = document.getElementById(id);
     if (bar.style.transform !== "none") continue;
     const r = bar.getBoundingClientRect();
@@ -5933,6 +6402,10 @@ function rebuild() {
   }, 60);
 }
 
+const typingInBox = () => {
+  const el = document.activeElement;
+  return !!el && (el.tagName === "TEXTAREA" || el.tagName === "SELECT" || (el.tagName === "INPUT" && !/^(range|checkbox|radio|color|button|file)$/.test(el.type)));
+};
 /* GIMP-ish shortcuts */
 window.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
@@ -5940,7 +6413,25 @@ window.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
   if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); return; }
   if ((e.ctrlKey || e.metaKey) && k === "c" && placing && !placing.gif && !String(window.getSelection()) && !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); copyPlacing(); return; }
+  if ((e.ctrlKey || e.metaKey) && k === "a" && (tool === "gen" || tool === "clone" || tool === "fx") && !typingInBox()) {
+    /* select all = everything of the wall that's on screen right now */
+    e.preventDefault();
+    if (genBusy || placing || genShape === "subject" || (rectSel && rectSel.drag)) return;
+    const x0 = Math.max(0, cam.x), y0 = Math.max(0, cam.y);
+    const x1 = Math.min(W, cam.x + window.innerWidth / cam.s), y1 = Math.min(H, cam.y + window.innerHeight / cam.s);
+    if (x1 - x0 < 24 || y1 - y0 < 24) return;
+    resetGenUi();
+    rectSel = { paths: [[x0, y0, x1, y0, x1, y1, x0, y1]], cur: null, drag: false };
+    if (tool === "gen") openGenBar(); else cloneSelection(tool === "fx");
+    render();
+    return;
+  }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "Enter" && !typingInBox()) {
+    /* Enter lands whatever is waiting: a picture / clone / GIF being placed, or an AI fill preview */
+    if (placing && !placing.lassoOn && !placing.routeOn && !pbPlace.disabled) { e.preventDefault(); pbPlace.click(); return; }
+    if (fillPrev && genKeep.style.display !== "none" && !genKeep.disabled) { e.preventDefault(); genKeep.click(); return; }
+  }
   if (placing && placing.gif && placing.routeOn && e.key === "Escape") { setRouteMode(false); return; }
   if (placing && !placing.gif && pbLasso.style.display !== "none") {
     if (k === "l") { setPlaceLasso(!placing.lassoOn); return; }
@@ -5956,6 +6447,7 @@ window.addEventListener("keydown", (e) => {
   else if (k === "m") { e.preventDefault(); setTool("gif"); openGifBar(); } /* don't type the m into the search box */
   else if (k === "g") setTool("gen");
   else if (k === "c") setTool("clone");
+  else if (k === "f") setTool("fx");
   else if (k === "w") { setTool("brush"); dripEl.value = dripAmt > 0 ? 0 : 100; dripEl.dispatchEvent(new Event("input")); } /* W: drips on/off */
   else if (k === "k") { setTool("image"); if (!placing) { stencilNext = true; fileInput.click(); } else if (!placing.gif && !pbSt.checked) { pbSt.checked = true; setStencil(true); } }
   else if (k === "e") setTool("erase");
