@@ -60,7 +60,23 @@
     border: 1px solid var(--panel-border);
     box-shadow: 0 6px 22px rgba(0,0,0,.55);
     z-index: 20;
+    /* the corner grip sets --tbz: the whole toolbox grows or shrinks from its top-left corner */
+    transform: scale(var(--tbz, 1)); transform-origin: 0 0;
   }
+  #tb-size {
+    position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none;
+    background: linear-gradient(135deg, transparent 50%, var(--panel-dim) 50%, var(--panel-dim) 58%, transparent 58%, transparent 72%, var(--panel-dim) 72%, var(--panel-dim) 80%, transparent 80%);
+    opacity: .7;
+  }
+  #tb-size:hover { opacity: 1; }
+  #frac-c {
+    margin-top: 6px; width: 100%; background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text);
+    padding: 5px 8px; cursor: pointer; font: inherit; border-radius: 2px;
+  }
+  #frac-c.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
+  /* the whole right edge resizes too (the corner can be off the bottom of a short screen) */
+  #tb-edge { position: absolute; right: -4px; top: 0; bottom: 0; width: 9px; cursor: ew-resize; touch-action: none; }
+  #tb-edge:hover { background: linear-gradient(90deg, transparent 3px, var(--hilite) 3px, var(--hilite) 6px, transparent 6px); }
   #tb-title {
     display: flex; align-items: center; gap: 6px;
     background: linear-gradient(#4d4d4d, #383838);
@@ -660,7 +676,9 @@
   /* ---------- phones (upright or sideways) / small screens: a slim dock at the bottom ----------
      keep this query in step with PHONE_Q in the script */
   @media (max-width: 640px), (hover: none) and (pointer: coarse) and (max-height: 520px) {
+    #tb-size, #tb-edge { display: none; }
     #toolbox {
+      transform: none; /* docked: no resizing on a phone */
       top: auto; left: 10px; right: 10px;
       bottom: calc(10px + env(safe-area-inset-bottom));
       width: auto;
@@ -723,6 +741,7 @@
     #banner { bottom: auto; top: calc(60px + env(safe-area-inset-top)); }
 
     /* slim: never taller than the screen, never wider than it needs */
+    #tb-size, #tb-edge { display: none; }
     #toolbox {
       left: 50%; right: auto; transform: translateX(-50%);
       width: min(600px, calc(100vw - 20px));
@@ -853,6 +872,7 @@
         <button type="button" data-fr="k">Mirror</button>
       </div>
       <input type="range" id="frac-n" min="1" max="8" value="4" style="display:none">
+      <button type="button" id="frac-c" style="display:none" title="Put the point the Mirror brush turns round somewhere else: press this, then click the wall. You can also just drag the ⌖, or Alt-click the wall.">⌖ Set centre</button>
     </div>
     <div class="slider-row" id="erase-row" style="display:none">
       <div class="sr-head"><span>Erases</span></div>
@@ -948,6 +968,8 @@
     <a href="compendium.html">compendium</a>
     <a href="index.html">← studio</a>
   </div>
+  <div id="tb-edge" title="Drag this edge to make the toolbox bigger or smaller (double-click = normal size)"></div>
+  <div id="tb-size" title="Drag to make the toolbox bigger or smaller (double-click = normal size)"></div>
 </div>
 
 <input type="file" id="img-file" accept="image/*" style="display:none">
@@ -1172,7 +1194,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-24i";
+const BUILD = "2026-12-24k";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1222,6 +1244,7 @@ paintCv.width = W; paintCv.height = H;
 const paintCtx = paintCv.getContext("2d", { willReadFrequently: true });
 
 /* declared up here because render() reads them, and render() runs before the code further down has */
+let fracDrag = false, fracPick = false, fracHover = false; /* Mirror's ⌖: being dragged / waiting for a click to be put down / under the mouse */
 let curFr = null; /* the fractal settings the smudge stroke in hand began with */
 let fracMode = "", fracN = 4, fracC = null; /* fractal brush: "" | "b" | "e" | "k", amount, Mirror's centre */
 const degBoxes = [];                        /* [Rotate slider, its number box] pairs */
@@ -1289,8 +1312,8 @@ function render() {
     const u = 1 / cam.s, [mx, my] = fracC;
     for (const [col, lw] of [["rgba(0,0,0,.6)", 3.5], ["#fff", 1.5]]) {
       dctx.strokeStyle = col; dctx.lineWidth = lw * u;
-      dctx.beginPath(); dctx.arc(mx, my, 7 * u, 0, 6.2832);
-      dctx.moveTo(mx - 15 * u, my); dctx.lineTo(mx + 15 * u, my); dctx.moveTo(mx, my - 15 * u); dctx.lineTo(mx, my + 15 * u);
+      dctx.beginPath(); dctx.arc(mx, my, 9 * u, 0, 6.2832);
+      dctx.moveTo(mx - 19 * u, my); dctx.lineTo(mx + 19 * u, my); dctx.moveTo(mx, my - 19 * u); dctx.lineTo(mx, my + 19 * u);
       dctx.stroke();
     }
   }
@@ -2964,13 +2987,23 @@ display.addEventListener("pointerdown", (e) => {
     }
     dragging = false;
     rotating = null; scaling = null; stretching = null;
-    genDrag = null; txDrag = null;
+    genDrag = null; txDrag = null; fracDrag = false;
     if (placing) { placing.lassoPts = null; placing.routePts = null; }
     startPinch();
     return;
   }
   if (activePts.size > 2) return;
   const [x, y] = toWall(e);
+  if (!placing && (tool === "brush" || tool === "smudge") && fracMode === "k") {
+    /* Mirror's centre: grab the ⌖ and drag it, Alt-click, or "Set centre" then click — none of these paint */
+    const [rx, ry] = toWallRaw(e);
+    const near = fracC && Math.hypot(rx - fracC[0], ry - fracC[1]) <= (e.pointerType === "mouse" ? 14 : 26) / cam.s;
+    if (fracPick || e.altKey || near) {
+      fracC = [rx, ry]; fracDrag = true; setFracPick(false);
+      render();
+      return;
+    }
+  }
   if (placing && placing.pickNext) {
     /* stencil colour off the wall */
     const [rx, ry] = toWallRaw(e);
@@ -3097,6 +3130,12 @@ display.addEventListener("pointermove", (e) => {
     return;
   }
   if (txDrag) { textPointerMove(e); return; }
+  if (fracDrag) { fracC = toWallRaw(e); render(); return; }
+  if (e.pointerType === "mouse" && !activePts.size && !placing) {
+    /* the ⌖ shows a move cursor when the mouse is on it */
+    const on = (tool === "brush" || tool === "smudge") && fracMode === "k" && fracC && (() => { const [rx, ry] = toWallRaw(e); return Math.hypot(rx - fracC[0], ry - fracC[1]) <= 14 / cam.s; })();
+    if (on !== fracHover) { fracHover = !!on; display.style.cursor = on ? "move" : ""; }
+  }
   if (tool === "text" && !placing && e.pointerType === "mouse" && !activePts.size) textHover(e);
   if (placing && placing.routePts) {
     const [rx, ry] = toWallRaw(e);
@@ -3332,7 +3371,7 @@ function pointerEnd(e) {
   if (activePts.size === 0) {
     dragging = false;
     rotating = null; scaling = null; stretching = null;
-    genDrag = null; txDrag = null;
+    genDrag = null; txDrag = null; fracDrag = false;
     if (placing && placing.routePts) {
       const pts = placing.routePts;
       placing.routePts = null; placing.routeAnchor = null;
@@ -3394,14 +3433,26 @@ function fracOp() {
 }
 const fracView = () => [cam.x + window.innerWidth / cam.s / 2, cam.y + window.innerHeight / cam.s / 2];
 function setFrac(k) {
-  /* Mirror turns round a fixed spot on the wall: the middle of the view when you pick it (pick it again to move it) */
-  if (k === "k") fracC = fracView();
+  /* Mirror turns round a fixed spot on the wall. It starts in the middle of the view and stays where it
+     is put (drag the ⌖, Alt-click, or Set centre) — unless it has ended up off screen, then it comes back */
+  if (k === "k") {
+    const u = cam.s, sx = fracC ? (fracC[0] - cam.x) * u : -1, sy = fracC ? (fracC[1] - cam.y) * u : -1;
+    if (!fracC || sx < 0 || sy < 0 || sx > window.innerWidth || sy > window.innerHeight) fracC = fracView();
+  }
+  if (k !== "k") setFracPick(false);
+  document.getElementById("frac-c").style.display = k === "k" ? "" : "none";
   fracMode = k;
   document.querySelectorAll("#frac-seg button").forEach((b) => b.classList.toggle("on", b.dataset.fr === k));
   fracNEl.style.display = k ? "" : "none";
   fracLabel();
   render();
 }
+function setFracPick(on) {
+  fracPick = !!on;
+  document.getElementById("frac-c").classList.toggle("on", fracPick);
+  if (fracPick) showBanner("Click the wall where the mirror should turn");
+}
+document.getElementById("frac-c").addEventListener("click", () => setFracPick(!fracPick));
 function fracLabel() {
   document.getElementById("frac-val").textContent = !fracMode ? "" : fracMode === "e" ? (fracN + 1) + " echoes" : fracMode === "k" ? (fracN + 2) * 2 + " ways" : "bushiness " + fracN;
 }
@@ -6179,6 +6230,33 @@ window.addEventListener("resize", () => {
     if (r.top > window.innerHeight - 30) bar.style.top = (window.innerHeight - 30) + "px";
   }
 });
+
+/* resize the toolbox by its bottom-right corner (desktop): one scale for the whole thing,
+   remembered on this computer */
+(() => {
+  const tb = document.getElementById("toolbox"), grip = document.getElementById("tb-size");
+  let z = 1, d0 = 0, z0 = 1, sizing = false;
+  const set = (v, keep) => {
+    z = Math.max(0.6, Math.min(2.2, v));
+    tb.style.setProperty("--tbz", z.toFixed(3));
+    if (keep) { try { localStorage.setItem("graff.tbZoom", z.toFixed(3)); } catch (e) {} }
+  };
+  try { const v = parseFloat(localStorage.getItem("graff.tbZoom")); if (v) set(v, false); } catch (e) {}
+  /* the corner goes by distance from the top-left corner, the edge by distance from the left side */
+  for (const [g, dist] of [[grip, (e, r) => Math.hypot(e.clientX - r.left, e.clientY - r.top)],
+                           [document.getElementById("tb-edge"), (e, r) => e.clientX - r.left]]) {
+    g.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      sizing = true; try { g.setPointerCapture(e.pointerId); } catch (_) {}
+      d0 = Math.max(20, dist(e, tb.getBoundingClientRect())); z0 = z;
+    });
+    g.addEventListener("pointermove", (e) => { if (sizing) set(z0 * Math.max(1, dist(e, tb.getBoundingClientRect())) / d0, false); });
+    const stop = () => { if (sizing) { sizing = false; set(z, true); } };
+    g.addEventListener("pointerup", stop);
+    g.addEventListener("pointercancel", stop);
+    g.addEventListener("dblclick", () => set(1, true));
+  }
+})();
 
 /* drag the toolbox by its title bar (desktop) */
 (() => {
