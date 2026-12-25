@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-23-c",
-  "image": "pool-2026-12-23-c.jpg",
-  "headline": "Somali Speaker Attacks Kenya Over Al - Shabaab",
-  "url": "https://www.riotimesonline.com/somali-speaker-accuses-kenya-spy-chief-al-shabaab/",
-  "outlet": "riotimesonline.com",
-  "t": "2026-12-22T13:59:37+00:00",
-  "hash": 216467572353138463
- },
- {
   "id": "2026-12-22-0936-0",
   "image": "pool-2026-12-22-0936-0.jpg",
   "headline": "Winter Break 2026 : Things To Do For Baltimore Teens",
@@ -168,5 +159,15 @@
   "outlet": "montanaoutdoor.com",
   "t": "2026-12-25T13:42:03+00:00",
   "hash": 63050394212761600
+ },
+ {
+  "id": "2026-12-25-1755-0",
+  "image": "pool-2026-12-25-1755-0.jpg",
+  "headline": "UAE Space Agency advances Arab space cooperation through agreement on access to Arab Satellite 813 data",
+  "url": "http://www.arabherald.com/news/279522542/uae-space-agency-advances-arab-space-cooperation-through-agreement-on-access-to-arab-satellite-813-data",
+  "outlet": "arabherald.com",
+  "t": "2026-12-25T22:55:21+00:00",
+  "vista": 9.0,
+  "hash": 9870433267538877014
  }
 ]
