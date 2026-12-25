@@ -698,5 +698,12 @@
   "url": "https://cedarnews.net/newstasks/1330680/m2-9-earthquake-strikes-near-south-lake-tahoe-ca/",
   "outlet": "cedarnews.net",
   "method": "crop"
+ },
+ {
+  "id": "2026-12-26",
+  "headline": "The Marshall Fire helped reveal a growing threat : fast moving wildfires",
+  "url": "https://www.kunr.org/2026-12-23/marshall-fire-colorado-fast-fires-jennifer-balch",
+  "outlet": "kunr.org",
+  "method": "outpaint"
  }
 ]
