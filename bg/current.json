@@ -1,11 +1,11 @@
 {
- "id": "2026-12-26",
- "image": "current.jpg?v=2026-12-26",
- "activeAt": "2026-12-26T03:33:00-05:00",
- "headline": "The Marshall Fire helped reveal a growing threat : fast moving wildfires",
- "url": "https://www.kunr.org/2026-12-23/marshall-fire-colorado-fast-fires-jennifer-balch",
- "outlet": "kunr.org",
- "seendate": "20261224T011500Z",
- "method": "outpaint",
- "generated": "2026-12-25T13:42:03+00:00"
+ "id": "2026-12-27",
+ "image": "current.jpg?v=2026-12-27",
+ "activeAt": "2026-12-27T03:33:00-05:00",
+ "headline": "Dozens killed as landslide buries vehicles in Peru",
+ "url": "http://www.milwaukeesun.com/news/279521203/dozens-killed-as-landslide-buries-vehicles-in-peru",
+ "outlet": "milwaukeesun.com",
+ "seendate": "20261224T164500Z",
+ "method": "crop-flat",
+ "generated": "2026-12-26T12:59:33+00:00"
 }

@@ -705,5 +705,12 @@
   "url": "https://www.kunr.org/2026-12-23/marshall-fire-colorado-fast-fires-jennifer-balch",
   "outlet": "kunr.org",
   "method": "outpaint"
+ },
+ {
+  "id": "2026-12-27",
+  "headline": "Dozens killed as landslide buries vehicles in Peru",
+  "url": "http://www.milwaukeesun.com/news/279521203/dozens-killed-as-landslide-buries-vehicles-in-peru",
+  "outlet": "milwaukeesun.com",
+  "method": "crop-flat"
  }
 ]
