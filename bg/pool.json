@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-24-b",
-  "image": "pool-2026-12-24-b.jpg",
-  "headline": "California in 2026 : The year in pictures",
-  "url": "https://www.mv-voice.com/calmatters/2026/12/22/california-in-2026-the-year-in-pictures/",
-  "outlet": "mv-voice.com",
-  "t": "2026-12-23T13:42:16+00:00",
-  "hash": 10199261228105770919
- },
- {
   "id": "2026-12-24-c",
   "image": "pool-2026-12-24-c.jpg",
   "headline": "MQ - 25A Stingray makes historic flight to NAS Patuxent River",
@@ -167,5 +158,15 @@
   "outlet": "lankanewspapers.com",
   "t": "2026-12-26T12:59:33+00:00",
   "hash": 17361509913725300976
+ },
+ {
+  "id": "2026-12-26-0843-0",
+  "image": "pool-2026-12-26-0843-0.jpg",
+  "headline": "US Warship Spotted Off Cuba as Trinidad and Tobago Pulls Diplomats",
+  "url": "https://www.newsweek.com/us-warship-spotted-off-cuba-as-trinidad-and-tobago-pulls-diplomats-12874746",
+  "outlet": "newsweek.com",
+  "t": "2026-12-26T13:43:11+00:00",
+  "vista": 10.0,
+  "hash": 433602319425630537
  }
 ]
