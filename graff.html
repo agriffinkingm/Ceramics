@@ -70,7 +70,8 @@
   }
   #tb-size:hover { opacity: 1; }
   #pb-arr { background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text); padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px; white-space: nowrap; }
-  #pb-arr.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
+  #pb-arr.on, #arr-c.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
+  #arr-c { background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text); padding: 6px 9px; cursor: pointer; font: inherit; border-radius: 2px; white-space: nowrap; }
   #arr-opts, #arr-g, #arr-p { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   #arr-opts label { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--panel-dim); white-space: nowrap; }
   #arr-opts .seg { display: inline-flex; }
@@ -1019,6 +1020,7 @@
       <label title="How many copies, counting this one">Copies <input type="number" class="deg" id="arr-n" min="2" max="200" value="6"></label>
       <label title="How far round they go: 360 = all the way round, 180 = half way; minus = the other way">Sweep <input type="number" class="deg" id="arr-sw" min="-360" max="360" value="360">°</label>
       <label title="Turn each copy as it goes round, so they all face the centre the same way"><input type="checkbox" id="arr-tr" checked> Turn copies</label>
+      <button type="button" id="arr-c" title="Move the point the copies go round: press this, then click the wall. You can also drag the ⌖ itself, or Alt-click the wall.">⌖ Set centre</button>
     </span>
   </span>
   <button id="pb-fx" title="Effects for this picture: brightness, colour, blur, sharpen, halftone, pixelate, glitch, warp, fractal…">✦ FX</button>
@@ -1218,7 +1220,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-26a";
+const BUILD = "2026-12-26b";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -3098,8 +3100,11 @@ display.addEventListener("pointerdown", (e) => {
   if (placing) {
     const [rx, ry] = toWallRaw(e);
     if (placing.ar && placing.ar.k === "p" && !placing.gif && !placing.lassoOn &&
-        Math.hypot(rx - placing.ar.cx, ry - placing.ar.cy) <= (e.pointerType === "mouse" ? 14 : 26) / cam.s) {
-      arrDrag = true; /* the polar array's ⌖ */
+        (arrPick || e.altKey || Math.hypot(rx - placing.ar.cx, ry - placing.ar.cy) <= (e.pointerType === "mouse" ? 16 : 28) / cam.s)) {
+      /* the polar array's ⌖: grab and drag it, Alt-click, or "Set centre" then click — it jumps to the pointer and follows it */
+      placing.ar.cx = rx; placing.ar.cy = ry;
+      arrDrag = true; setArrPick(false);
+      render();
       return;
     }
     const g = placingGrab(rx, ry, e.pointerType);
@@ -4161,7 +4166,7 @@ function drawPlacing(ctx) {
 }
 /* wall point → the image's own unrotated frame (origin at its centre) */
 let stretching = null; /* a side handle being dragged */
-let arrDrag = false;   /* a polar array's centre being dragged */
+let arrDrag = false, arrPick = false; /* a polar array's centre: being dragged / waiting for a click to be put down */
 function placingLocal(x, y) {
   const p = placing, c = Math.cos(-p.rot), s = Math.sin(-p.rot);
   const dx = x - p.x, dy = y - p.y;
@@ -4299,7 +4304,7 @@ function resetPlaceBar() {
   pbUnlasso.style.display = "none";
   pbCopy.style.display = "";
   pbFx.style.display = ""; closeFx();
-  pbArr.style.display = ""; arrSync();
+  pbArr.style.display = ""; setArrPick(false); arrSync();
 }
 document.getElementById("pb-cancel").addEventListener("click", () => {
   placing = null;
@@ -5489,14 +5494,29 @@ function arrSync() {
   if (a.k === "g") { arrEl("arr-nx").value = a.nx; arrEl("arr-ny").value = a.ny; arrEl("arr-gx").value = a.gx; arrEl("arr-gy").value = a.gy; }
   else { arrEl("arr-n").value = a.n; arrEl("arr-sw").value = a.sw; arrEl("arr-tr").checked = !!a.tr; }
 }
+function setArrPick(on) {
+  arrPick = !!on;
+  arrEl("arr-c").classList.toggle("on", arrPick);
+  if (arrPick) showBanner("Click the wall where the copies should go round");
+}
+arrEl("arr-c").addEventListener("click", () => setArrPick(!arrPick));
 function arrKind(k) {
   if (!placing || placing.gif) return;
   if (k === "g") placing.ar = { k: "g", nx: 3, ny: 1, gx: 100, gy: 100 };
   else if (k === "p") {
-    /* the centre starts a little below the picture; drag the ⌖ wherever it should be */
-    const [, h] = placingSize(placing);
-    placing.ar = { k: "p", n: 6, sw: 360, tr: 1, cx: placing.x, cy: placing.y + Math.max(h * 1.2, 60 / cam.s) };
+    /* the centre starts a little below the picture — or, when that is off the screen, wherever
+       there is most room beside it — so the ⌖ is always in sight to be dragged */
+    const [w, h] = placingSize(placing), u = 1 / cam.s, vw = window.innerWidth * u, vh = window.innerHeight * u, m = 40 * u;
+    const seen = (x, y) => x > cam.x + m && x < cam.x + vw - m && y > cam.y + 110 * u && y < cam.y + vh - m;
+    const d = Math.max(h * 1.2, 60 * u), dw = Math.max(w * 1.2, 60 * u);
+    let c = [[placing.x, placing.y + d], [placing.x, placing.y - d], [placing.x + dw, placing.y], [placing.x - dw, placing.y]].find(([x, y]) => seen(x, y));
+    if (!c) {
+      /* a big picture: put it a third of the way in from the roomier side of the view */
+      c = [cam.x + vw * (placing.x - cam.x > vw / 2 ? 0.3 : 0.7), cam.y + vh * 0.6];
+    }
+    placing.ar = { k: "p", n: 6, sw: 360, tr: 1, cx: c[0], cy: c[1] };
   } else placing.ar = null;
+  if (!placing.ar || placing.ar.k !== "p") setArrPick(false);
   arrSync(); render();
 }
 pbArr.addEventListener("click", () => arrKind(placing && placing.ar ? "" : "g"));
