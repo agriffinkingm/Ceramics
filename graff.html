@@ -806,7 +806,7 @@
     <div class="tool touch-only" data-tool="hand" title="Hand — drag to look around the wall (two fingers pinch to zoom)">
       <svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v7"/><path d="M14 11V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.6-2.2L4.3 14.6a1.5 1.5 0 0 1 2.3-1.9L8 14.5"/></svg>
     </div>
-    <div class="tool" data-tool="erase" title="Eraser (E) — rubs out whichever layers are ticked under Erases: paint, photos, AI images, GIFs, the backdrop. Uses the same tips as the brush">
+    <div class="tool" data-tool="erase" title="Eraser (E) — rubs out whichever layers are ticked under Erases: paint, photos, AI images, GIFs, the backdrop. Uses the same tips as the brush. Hold ⇧ while erasing for a straight line (⇧+Ctrl/⌘ = dead level or upright)">
       <svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L10 19H6l-2.5-2.5a1.4 1.4 0 0 1 0-2L14.5 4.5z"/><path d="M9 10l5 5"/><path d="M10 19h10"/></svg>
     </div>
     <div class="tool" data-tool="text" title="Text (T) — type it, pick from hundreds of fonts, then outline, shadow, glow, curve, drip; drag it on the wall to move, size and turn">
@@ -1220,7 +1220,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-26b";
+const BUILD = "2026-12-27a";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1330,7 +1330,7 @@ function render() {
     dctx.drawImage(strokeCv, 0, 0);
     dctx.globalAlpha = 1;
   }
-  if (drawing && tool === "smudge" && smLine) dctx.drawImage(strokeCv, 0, 0); /* ⇧ ruler guide */
+  if (drawing && (tool === "smudge" || isEraser(tool)) && smLine) dctx.drawImage(strokeCv, 0, 0); /* ⇧ ruler guide */
   if (placing) drawPlacing(dctx);
   if (tool === "text") drawTextEdit(dctx);
   if ((tool === "brush" || tool === "smudge") && fracMode === "k" && fracC) {
@@ -3351,10 +3351,10 @@ display.addEventListener("pointermove", (e) => {
     render();
     return;
   }
-  if (tool === "smudge" && curSm) {
-    /* ⇧ = ruler for smudge. The smear is applied live, so it can't be re-aimed like
-       the brush line; instead ⇧ parks the finger: a guide runs from the last smeared
-       point to the pointer, and the straight smear lands when ⇧ or the button is let go. */
+  if ((tool === "smudge" && curSm) || isEraser(tool)) {
+    /* ⇧ = ruler for smudge and the eraser. Both act on the wall live, so the line can't be
+       re-aimed like the brush's; instead ⇧ parks the finger: a guide runs from the last smeared /
+       erased point to the pointer, and the straight pass lands when ⇧ or the button is let go. */
     if (e.shiftKey) {
       const n = curPts.length;
       smLine = axisSnap(e, curPts[n - 2], curPts[n - 1], toWall(e));
@@ -3400,13 +3400,15 @@ function smudgeLineCommit() {
   const [x, y] = smLine; smLine = null;
   sctx.clearRect(0, 0, W, H);
   const n = curPts.length;
-  if (!curSm || Math.hypot(x - curPts[n - 2], y - curPts[n - 1]) < 2) return;
+  if (Math.hypot(x - curPts[n - 2], y - curPts[n - 1]) < 2) return;
+  if (isEraser(tool)) { curPts.push(x, y); eraseSeg(x, y); return; }
+  if (!curSm) return;
   curPts.push(x, y);
   curSm(x, y);
 }
 /* letting go of ⇧ without moving lands the straight smear right away */
 window.addEventListener("keyup", (e) => {
-  if (e.key === "Shift" && drawing && tool === "smudge" && smLine) { smudgeLineCommit(); render(); }
+  if (e.key === "Shift" && drawing && (tool === "smudge" || isEraser(tool)) && smLine) { smudgeLineCommit(); render(); }
 });
 function cancelStroke() {
   /* discard the in-progress stroke without publishing. Brush/preview strokes
@@ -3419,7 +3421,7 @@ function cancelStroke() {
 }
 function endStroke() {
   if (!drawing) { curPts = []; return; }
-  if (tool === "smudge") smudgeLineCommit();
+  if (tool === "smudge" || isEraser(tool)) smudgeLineCommit();
   drawing = false; airHoldStop();
   const op = { t: "s", tool, c: fg, sz: size, op: round2(opacity), pts: curPts };
   if (tool === "erase") {
