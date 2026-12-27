@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-12-24-0105-2",
-  "image": "pool-2026-12-24-0105-2.jpg",
-  "headline": "Federal surveillance video could reveal the truth about border deaths . But local investigators dont see it",
-  "url": "https://timesofsandiego.com/immigration/2026/12/23/border-security-surveillance-cameras-local-investigations/",
-  "outlet": "timesofsandiego.com",
-  "t": "2026-12-24T06:05:03+00:00",
-  "vista": 7.0,
-  "hash": 1069396459519
- },
- {
   "id": "2026-12-25",
   "image": "pool-2026-12-25.jpg",
   "headline": "M2 . 9 earthquake strikes near South Lake Tahoe , CA",
@@ -166,5 +156,15 @@
   "outlet": "moneycontrol.com",
   "t": "2026-12-27T13:09:06+00:00",
   "hash": 7669364658016256
+ },
+ {
+  "id": "2026-12-27-0854-0",
+  "image": "pool-2026-12-27-0854-0.jpg",
+  "headline": "Remarkable conservation successes across Essex in 2026 | Maldon and Burnham Standard",
+  "url": "https://www.maldonandburnhamstandard.co.uk/news/26829722.remarkable-conservation-successes-across-essex-2026/",
+  "outlet": "maldonandburnhamstandard.co.uk",
+  "t": "2026-12-27T13:54:40+00:00",
+  "vista": 8.0,
+  "hash": 13867833367278975224
  }
 ]
