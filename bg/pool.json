@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-25",
-  "image": "pool-2026-12-25.jpg",
-  "headline": "M2 . 9 earthquake strikes near South Lake Tahoe , CA",
-  "url": "https://cedarnews.net/newstasks/1330680/m2-9-earthquake-strikes-near-south-lake-tahoe-ca/",
-  "outlet": "cedarnews.net",
-  "t": "2026-12-24T13:48:22+00:00",
-  "hash": 72057594037927680
- },
- {
   "id": "2026-12-25-b",
   "image": "pool-2026-12-25-b.jpg",
   "headline": "M3 . 0 earthquake strikes near San Rafael del Sur , Nicaragua",
@@ -166,5 +157,15 @@
   "t": "2026-12-27T13:54:40+00:00",
   "vista": 8.0,
   "hash": 13867833367278975224
+ },
+ {
+  "id": "2026-12-27-0954-0",
+  "image": "pool-2026-12-27-0954-0.jpg",
+  "headline": "Snowfall brings life to a halt in Indian - controlled Kashmir",
+  "url": "https://www.therecord.com/life/snowfall-brings-life-to-a-halt-in-indian-controlled-kashmir/article_36081517-1cba-55a9-b984-5ce8767122d5.html",
+  "outlet": "therecord.com",
+  "t": "2026-12-27T14:54:47+00:00",
+  "vista": 8.0,
+  "hash": 16464095962097057023
  }
 ]
