@@ -69,6 +69,12 @@
     opacity: .7;
   }
   #tb-size:hover { opacity: 1; }
+  #pb-arr { background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text); padding: 7px 12px; cursor: pointer; font: inherit; border-radius: 2px; white-space: nowrap; }
+  #pb-arr.on { background: var(--hilite); border-color: #2b6cb0; color: #fff; }
+  #arr-opts, #arr-g, #arr-p { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #arr-opts label { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--panel-dim); white-space: nowrap; }
+  #arr-opts .seg { display: inline-flex; }
+  #arr-opts .seg button { flex: none; padding: 6px 9px; }
   #frac-c {
     margin-top: 6px; width: 100%; background: var(--panel-light); border: 1px solid var(--panel-border); color: var(--panel-text);
     padding: 5px 8px; cursor: pointer; font: inherit; border-radius: 2px;
@@ -997,6 +1003,24 @@
   <button id="pb-unroute" style="display:none" title="Drop the route — it stands still again">✕ Route</button>
   <button id="pb-lasso" title="Draw a loop round the part of the picture you want — the rest is dropped (L)">⌒ Lasso</button>
   <button id="pb-unlasso" style="display:none" title="Bring back the whole picture">↺ Whole</button>
+  <button id="pb-arr" title="Array: repeat this picture in rows and columns, or round a centre point">▦ Array</button>
+  <span id="arr-opts" style="display:none">
+    <span class="seg" id="arr-seg">
+      <button type="button" data-ak="g" title="Rows and columns">Grid</button>
+      <button type="button" data-ak="p" title="Copies round a centre point (polar array) — drag the ⌖ to move the centre">Polar</button>
+    </span>
+    <span id="arr-g">
+      <label title="How many across">Across <input type="number" class="deg" id="arr-nx" min="1" max="40" value="3"></label>
+      <label title="How many down">Down <input type="number" class="deg" id="arr-ny" min="1" max="40" value="1"></label>
+      <label title="Step across, as % of the picture's width: 100 = touching, more = gaps, less = overlap, minus = the other way">Step ↔ <input type="number" class="deg" id="arr-gx" min="-500" max="500" value="100">%</label>
+      <label title="Step down, as % of the picture's height">Step ↕ <input type="number" class="deg" id="arr-gy" min="-500" max="500" value="100">%</label>
+    </span>
+    <span id="arr-p" style="display:none">
+      <label title="How many copies, counting this one">Copies <input type="number" class="deg" id="arr-n" min="2" max="200" value="6"></label>
+      <label title="How far round they go: 360 = all the way round, 180 = half way; minus = the other way">Sweep <input type="number" class="deg" id="arr-sw" min="-360" max="360" value="360">°</label>
+      <label title="Turn each copy as it goes round, so they all face the centre the same way"><input type="checkbox" id="arr-tr" checked> Turn copies</label>
+    </span>
+  </span>
   <button id="pb-fx" title="Effects for this picture: brightness, colour, blur, sharpen, halftone, pixelate, glitch, warp, fractal…">✦ FX</button>
   <button id="pb-copy" title="Copy this picture to your clipboard, as it looks now — paste it back on the wall or into anything else (Ctrl/⌘+C)">⧉ Copy</button>
   <button id="pb-reroll" style="display:none" title="Generate a different version">🎲 Re-roll</button>
@@ -1194,7 +1218,7 @@ const W = 3456, H = 1944;
 /* Bump on every deploy. Open tabs poll this and reload themselves when a newer
    page is live (only while idle), so stale copies can't keep acting on old
    rules — old milestones, unknown op types, etc. */
-const BUILD = "2026-12-24k";
+const BUILD = "2026-12-26a";
 const DEFAULT_FG = "#1a1a1a", DEFAULT_BG = "#f5f0e6";
 const WALL_COLOR = "#b7b2a8";
 const WALL_BASE = "#aaa69c";   /* flat concrete stand-in behind the layers for gen-fill crops */
@@ -1397,6 +1421,48 @@ function pathBrush(ctx, pts, sz, color) {
    rolls (seeded by seed + index, like the airbrush) whether a drip starts there;
    a drip is a tapering column of dots wandering downward, ending in a bead.
    dr = Runniness (0.1–3): more drips, longer runs. */
+/* ---------- Array ----------
+   ar on an image op (and on the picture being placed):
+     { k:"g", nx, ny, dx, dy }      grid: nx across, ny down, dx / dy px between centres, along the picture's own axes
+     { k:"p", n, cx, cy, sw?, tr? } polar: n copies round (cx, cy) through sw degrees (360 = all the way round);
+                                    tr:1 turns each copy to face the way it has travelled
+   Returns [[x, y, rot], …]; the first is always the picture itself. */
+function arrInst(ar, x, y, rot) {
+  const out = [[x, y, rot]];
+  if (!ar) return out;
+  if (ar.k === "g") {
+    const nx = Math.max(1, Math.min(40, ar.nx | 0)), ny = Math.max(1, Math.min(40, ar.ny | 0));
+    const dx = +ar.dx || 0, dy = +ar.dy || 0, c = Math.cos(rot), s = Math.sin(rot);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      if ((!i && !j) || out.length >= 400) continue;
+      out.push([x + i * dx * c - j * dy * s, y + i * dx * s + j * dy * c, rot]);
+    }
+  } else if (ar.k === "p") {
+    const n = Math.max(2, Math.min(200, ar.n | 0)), cx = +ar.cx || 0, cy = +ar.cy || 0;
+    let sw = +ar.sw; if (!isFinite(sw) || !sw) sw = 360;
+    sw = Math.max(-360, Math.min(360, sw));
+    const step = (Math.abs(sw) >= 360 ? sw / n : sw / (n - 1)) * Math.PI / 180;
+    for (let i = 1; i < n; i++) {
+      const a = i * step, c = Math.cos(a), s = Math.sin(a), dx = x - cx, dy = y - cy;
+      out.push([cx + dx * c - dy * s, cy + dx * s + dy * c, ar.tr ? rot + a : rot]);
+    }
+  }
+  return out;
+}
+/* the array of the picture in hand, in op form (the bar keeps the grid's steps as % of the picture's size) */
+function placingArr(p) {
+  const a = p.ar;
+  if (!a || p.gif) return null;
+  if (a.k === "g") {
+    if (a.nx * a.ny < 2) return null;
+    const [w, h] = placingSize(p);
+    return { k: "g", nx: a.nx, ny: a.ny, dx: Math.round(w * a.gx / 100), dy: Math.round(h * a.gy / 100) };
+  }
+  const o = { k: "p", n: a.n, cx: Math.round(a.cx), cy: Math.round(a.cy) };
+  if (a.sw !== 360) o.sw = a.sw;
+  if (a.tr) o.tr = 1;
+  return o;
+}
 /* ---------- fractal brushes ----------
    A brush stroke that carries fr = { k, n, cx?, cy? } paints extra strokes worked out from
    its own points — nothing but the base points travel in the op, so replay is the same maths:
@@ -2314,7 +2380,7 @@ function beginGifEdit(inst) {
   pbFlip.checked = !!o.fl;
   pbUnderRow.style.display = "";
   pbNegRow.style.display = "none"; pbStRow.style.display = "none"; pbNobgRow.style.display = "none";
-  pbLasso.style.display = "none"; pbCopy.style.display = "none"; pbFx.style.display = "none"; /* a GIF / video is not one picture */
+  pbLasso.style.display = "none"; pbCopy.style.display = "none"; pbFx.style.display = "none"; pbArr.style.display = "none"; arrSync(); /* a GIF / video is not one picture */
   pbRoute.style.display = "";
   if (o.rt) {
     placing.route = { p: o.rt.p, ts: Date.now() };
@@ -2789,11 +2855,15 @@ async function applyOp(o) {
        (the wheatpaste covers the spray; the next spray covers the wheatpaste).
        Historic ops have no flag and replay exactly as before. Because the wall
        rebuilds from the op log, undoing the image brings the covered paint back. */
+    /* ar (Array, Dec 2026): the one picture stamped several times — a grid along its own axes, or
+       turned round a centre. Each copy is punched and laid down in turn, as if placed one by one.
+       A build that doesn't know ar draws just the first. */
+    for (const [ix, iy, irot] of arrInst(o.ar, o.x, o.y, o.rot || 0)) {
     if (o.ov && !o.pt) {
       const punch = (ctx) => {
         ctx.save();
-        ctx.translate(o.x, o.y);
-        ctx.rotate(o.rot || 0);
+        ctx.translate(ix, iy);
+        ctx.rotate(irot);
         ctx.globalCompositeOperation = "destination-out";
         ctx.globalAlpha = (o.op == null ? 1 : o.op);
         ctx.drawImage(img, -o.w / 2, -o.h / 2, o.w, o.h);
@@ -2803,12 +2873,13 @@ async function applyOp(o) {
       if (!o.ai) punch(aiCtx); /* a photo pasted over an AI image covers it too */
     }
     ic.save();
-    ic.translate(o.x, o.y);
-    ic.rotate(o.rot || 0);
+    ic.translate(ix, iy);
+    ic.rotate(irot);
     ic.globalAlpha = (o.op == null ? 1 : o.op);
     ic.drawImage(img, -o.w / 2, -o.h / 2, o.w, o.h);
     ic.globalAlpha = 1;
     ic.restore();
+    }
   }
   else if (o.t === "g") {
     /* animated GIF: sprite sheet + delays, played by the GIF layer (see above) */
@@ -2987,7 +3058,7 @@ display.addEventListener("pointerdown", (e) => {
     }
     dragging = false;
     rotating = null; scaling = null; stretching = null;
-    genDrag = null; txDrag = null; fracDrag = false;
+    genDrag = null; txDrag = null; fracDrag = false; arrDrag = false;
     if (placing) { placing.lassoPts = null; placing.routePts = null; }
     startPinch();
     return;
@@ -3026,6 +3097,11 @@ display.addEventListener("pointerdown", (e) => {
   }
   if (placing) {
     const [rx, ry] = toWallRaw(e);
+    if (placing.ar && placing.ar.k === "p" && !placing.gif && !placing.lassoOn &&
+        Math.hypot(rx - placing.ar.cx, ry - placing.ar.cy) <= (e.pointerType === "mouse" ? 14 : 26) / cam.s) {
+      arrDrag = true; /* the polar array's ⌖ */
+      return;
+    }
     const g = placingGrab(rx, ry, e.pointerType);
     if (g && g.kind === "rot") {
       /* just outside a corner = turn the image about its centre (⇧ snaps to 15°) */
@@ -3169,6 +3245,12 @@ display.addEventListener("pointermove", (e) => {
     r = Math.atan2(Math.sin(r), Math.cos(r)); /* keep it in −180…180 like the slider */
     placing.rot = r;
     pbRot.value = Math.round(r * 180 / Math.PI);
+    render();
+    return;
+  }
+  if (placing && arrDrag && placing.ar) {
+    const [rx, ry] = toWallRaw(e);
+    placing.ar.cx = rx; placing.ar.cy = ry;
     render();
     return;
   }
@@ -3371,7 +3453,7 @@ function pointerEnd(e) {
   if (activePts.size === 0) {
     dragging = false;
     rotating = null; scaling = null; stretching = null;
-    genDrag = null; txDrag = null; fracDrag = false;
+    genDrag = null; txDrag = null; fracDrag = false; arrDrag = false;
     if (placing && placing.routePts) {
       const pts = placing.routePts;
       placing.routePts = null; placing.routeAnchor = null;
@@ -3978,6 +4060,35 @@ function drawPlacing(ctx) {
     const c = p.cut;
     ctx.drawImage(c.hole, c.x - c.w / 2, c.y - c.h / 2, c.w, c.h);
   }
+  const arr = placingArr(p);
+  if (arr) {
+    /* the array's other copies, exactly as Place will lay them down */
+    const inst = arrInst(arr, p.x, p.y, p.rot);
+    ctx.globalAlpha = p.op;
+    for (let i = 1; i < inst.length; i++) {
+      ctx.save();
+      ctx.translate(inst[i][0], inst[i][1]); ctx.rotate(inst[i][2]);
+      if (p.flip) ctx.scale(-1, 1);
+      ctx.drawImage(p.img, -w / 2, -h / 2, w, h);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    if (arr.k === "p") {
+      /* ⌖ the centre the copies go round: drag it */
+      const u = 1 / cam.s, mx = p.ar.cx, my = p.ar.cy;
+      ctx.save();
+      ctx.setLineDash([5 * u, 5 * u]); ctx.lineWidth = 1.5 * u; ctx.strokeStyle = "rgba(255,255,255,.7)";
+      ctx.beginPath(); ctx.arc(mx, my, Math.hypot(p.x - mx, p.y - my), 0, 6.2832); ctx.stroke();
+      ctx.setLineDash([]);
+      for (const [col, lw] of [["rgba(0,0,0,.6)", 3.5], ["#fff", 1.5]]) {
+        ctx.strokeStyle = col; ctx.lineWidth = lw * u;
+        ctx.beginPath(); ctx.arc(mx, my, 9 * u, 0, 6.2832);
+        ctx.moveTo(mx - 19 * u, my); ctx.lineTo(mx + 19 * u, my); ctx.moveTo(mx, my - 19 * u); ctx.lineTo(mx, my + 19 * u);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(p.rot);
@@ -4050,6 +4161,7 @@ function drawPlacing(ctx) {
 }
 /* wall point → the image's own unrotated frame (origin at its centre) */
 let stretching = null; /* a side handle being dragged */
+let arrDrag = false;   /* a polar array's centre being dragged */
 function placingLocal(x, y) {
   const p = placing, c = Math.cos(-p.rot), s = Math.sin(-p.rot);
   const dx = x - p.x, dy = y - p.y;
@@ -4092,7 +4204,7 @@ document.getElementById("pb-place").addEventListener("click", () => {
   if (!placing) return;
   const p = placing;
   if (p.fx && p.fxLow) { p.fxLow = false; placingRefresh(); } /* never land the small preview */
-  if (p.fxTool && !fxOn(p.fx) && !p.neg && !p.st && !p.flip && !(p.nobg && p.imgCut) && p.x === p.x0 && p.y === p.y0 && p.scale === p.s0 && !p.sw && !p.sh && !p.rot && p.op === 1) {
+  if (p.fxTool && !fxOn(p.fx) && !p.neg && !p.st && !p.flip && !(p.nobg && p.imgCut) && p.x === p.x0 && p.y === p.y0 && p.scale === p.s0 && !p.sw && !p.sh && !p.rot && p.op === 1 && !placingArr(p)) {
     /* FX tool, nothing changed, nothing moved: there is nothing to paint */
     placing = null; resetPlaceBar(); render();
     showBanner("No effect picked — the wall is as it was");
@@ -4138,6 +4250,7 @@ document.getElementById("pb-place").addEventListener("click", () => {
     x: Math.round(p.x), y: Math.round(p.y),
     w: Math.max(1, Math.round(placingSize(p)[0])),
     h: Math.max(1, Math.round(placingSize(p)[1])),
+    ...(placingArr(p) ? { ar: placingArr(p) } : {}),
     rot: Math.round(p.rot * 1000) / 1000,
     op: round2(p.op),
     src: (p.flip || p.neg || p.st || p.lassoed || (p.nobg && p.imgCut) || fxOn(p.fx)) ? encodeFill(p.flip ? mirrored(p.img) : p.img) : p.src
@@ -4186,6 +4299,7 @@ function resetPlaceBar() {
   pbUnlasso.style.display = "none";
   pbCopy.style.display = "";
   pbFx.style.display = ""; closeFx();
+  pbArr.style.display = ""; arrSync();
 }
 document.getElementById("pb-cancel").addEventListener("click", () => {
   placing = null;
@@ -4703,7 +4817,7 @@ async function beginGif(buf, type) {
   resetPlaceBar();
   pbUnderRow.style.display = "";
   pbNegRow.style.display = "none"; pbStRow.style.display = "none"; /* No background stays: it runs frame by frame */
-  pbLasso.style.display = "none"; pbCopy.style.display = "none"; pbFx.style.display = "none"; /* a GIF / video is not one picture */
+  pbLasso.style.display = "none"; pbCopy.style.display = "none"; pbFx.style.display = "none"; pbArr.style.display = "none"; arrSync(); /* a GIF / video is not one picture */
   pbRoute.style.display = "";
   closeGifBar();
   placeBar.style.display = "flex";
@@ -5360,6 +5474,48 @@ function fxRun(src, mask, fx, low) {
   o.drawImage(mask, 0, 0, W0, H0);
   return out;
 }
+
+/* ---- Array on the place bar ---- */
+const pbArr = document.getElementById("pb-arr"), arrOpts = document.getElementById("arr-opts");
+const arrEl = (id) => document.getElementById(id);
+function arrSync() {
+  const a = placing && !placing.gif ? placing.ar : null;
+  pbArr.classList.toggle("on", !!a);
+  arrOpts.style.display = a ? "" : "none";
+  if (!a) return;
+  document.querySelectorAll("#arr-seg button").forEach((b) => b.classList.toggle("on", b.dataset.ak === a.k));
+  arrEl("arr-g").style.display = a.k === "g" ? "" : "none";
+  arrEl("arr-p").style.display = a.k === "p" ? "" : "none";
+  if (a.k === "g") { arrEl("arr-nx").value = a.nx; arrEl("arr-ny").value = a.ny; arrEl("arr-gx").value = a.gx; arrEl("arr-gy").value = a.gy; }
+  else { arrEl("arr-n").value = a.n; arrEl("arr-sw").value = a.sw; arrEl("arr-tr").checked = !!a.tr; }
+}
+function arrKind(k) {
+  if (!placing || placing.gif) return;
+  if (k === "g") placing.ar = { k: "g", nx: 3, ny: 1, gx: 100, gy: 100 };
+  else if (k === "p") {
+    /* the centre starts a little below the picture; drag the ⌖ wherever it should be */
+    const [, h] = placingSize(placing);
+    placing.ar = { k: "p", n: 6, sw: 360, tr: 1, cx: placing.x, cy: placing.y + Math.max(h * 1.2, 60 / cam.s) };
+  } else placing.ar = null;
+  arrSync(); render();
+}
+pbArr.addEventListener("click", () => arrKind(placing && placing.ar ? "" : "g"));
+document.querySelectorAll("#arr-seg button").forEach((b) => b.addEventListener("click", () => { if (placing && placing.ar && placing.ar.k !== b.dataset.ak) arrKind(b.dataset.ak); }));
+for (const [id, key, lo, hi] of [["arr-nx", "nx", 1, 40], ["arr-ny", "ny", 1, 40], ["arr-gx", "gx", -500, 500], ["arr-gy", "gy", -500, 500], ["arr-n", "n", 2, 200], ["arr-sw", "sw", -360, 360]]) {
+  const el = arrEl(id);
+  el.addEventListener("input", () => {
+    if (!placing || !placing.ar || el.value === "" || el.value === "-") return;
+    let v = Math.round(+el.value);
+    if (!isFinite(v)) return;
+    v = Math.max(lo, Math.min(hi, v));
+    if (key === "sw" && !v) v = 360;
+    placing.ar[key] = v;
+    render();
+  });
+  el.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter" || e.key === "Escape") el.blur(); });
+  el.addEventListener("blur", arrSync);
+}
+arrEl("arr-tr").addEventListener("change", (e) => { if (placing && placing.ar) { placing.ar.tr = e.target.checked ? 1 : 0; render(); } });
 
 /* ---- the FX panel ---- */
 const fxBar = document.getElementById("fx-bar"), pbFx = document.getElementById("pb-fx");
