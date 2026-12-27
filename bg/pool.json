@@ -1,24 +1,5 @@
 [
  {
-  "id": "2026-12-24-c",
-  "image": "pool-2026-12-24-c.jpg",
-  "headline": "MQ - 25A Stingray makes historic flight to NAS Patuxent River",
-  "url": "https://seapowermagazine.org/mq-25a-stingray-makes-historic-flight-to-nas-patuxent-river/",
-  "outlet": "seapowermagazine.org",
-  "t": "2026-12-23T13:42:16+00:00",
-  "hash": 4294967295
- },
- {
-  "id": "2026-12-23-0920-0",
-  "image": "pool-2026-12-23-0920-0.jpg",
-  "headline": "Texas lawmaker wants to rename Mexican free - tailed bat",
-  "url": "https://www.fox7austin.com/news/texas-lawmaker-wants-rename-mexican-free-tailed-bat",
-  "outlet": "fox7austin.com",
-  "t": "2026-12-23T14:20:02+00:00",
-  "vista": 8.0,
-  "hash": 18012419873627488448
- },
- {
   "id": "2026-12-23-0920-1",
   "image": "pool-2026-12-23-0920-1.jpg",
   "headline": "Russia calls for immediate halt to hostilities in Yemen",
@@ -168,5 +149,25 @@
   "t": "2026-12-26T13:43:11+00:00",
   "vista": 10.0,
   "hash": 433602319425630537
+ },
+ {
+  "id": "2026-12-27-0040-0",
+  "image": "pool-2026-12-27-0040-0.jpg",
+  "headline": "Iran unveils redesigned Shahed 191 drone modeled on captured US aircraft",
+  "url": "https://www.israelnationalnews.com/news/439618",
+  "outlet": "israelnationalnews.com",
+  "t": "2026-12-27T05:40:13+00:00",
+  "vista": 9.0,
+  "hash": 17348021955647507512
+ },
+ {
+  "id": "2026-12-27-0040-1",
+  "image": "pool-2026-12-27-0040-1.jpg",
+  "headline": "The latest luxury on the slopes : Snow made from wastewater",
+  "url": "https://www.latimes.com/business/story/2026-12-26/latest-luxury-on-slopes-snow-made-from-wastewater",
+  "outlet": "latimes.com",
+  "t": "2026-12-27T05:40:13+00:00",
+  "vista": 8.0,
+  "hash": 4556570524167438336
  }
 ]
