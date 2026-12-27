@@ -1,35 +1,5 @@
 [
  {
-  "id": "2026-12-23-0920-1",
-  "image": "pool-2026-12-23-0920-1.jpg",
-  "headline": "Russia calls for immediate halt to hostilities in Yemen",
-  "url": "https://aa.com.tr/en/middle-east/russia-calls-for-immediate-halt-to-hostilities-in-yemen/4167407",
-  "outlet": "aa.com.tr",
-  "t": "2026-12-23T14:20:02+00:00",
-  "vista": 7.0,
-  "hash": 7558438757813141263
- },
- {
-  "id": "2026-12-24-0105-0",
-  "image": "pool-2026-12-24-0105-0.jpg",
-  "headline": "PDP claims rising political violence in Kwara",
-  "url": "https://punchng.com/pdp-claims-rising-political-violence-in-kwara/",
-  "outlet": "punchng.com",
-  "t": "2026-12-24T06:05:03+00:00",
-  "vista": 9.0,
-  "hash": 62090183050752
- },
- {
-  "id": "2026-12-24-0105-1",
-  "image": "pool-2026-12-24-0105-1.jpg",
-  "headline": "Jet ski hoons put on notice as riders rip through surf",
-  "url": "https://www.armidaleexpress.com.au/story/9413894/jet-ski-hoons-put-on-notice-as-riders-rip-through-surf/",
-  "outlet": "armidaleexpress.com.au",
-  "t": "2026-12-24T06:05:03+00:00",
-  "vista": 7.0,
-  "hash": 17868030405909446848
- },
- {
   "id": "2026-12-24-0105-2",
   "image": "pool-2026-12-24-0105-2.jpg",
   "headline": "Federal surveillance video could reveal the truth about border deaths . But local investigators dont see it",
@@ -169,5 +139,32 @@
   "t": "2026-12-27T05:40:13+00:00",
   "vista": 8.0,
   "hash": 4556570524167438336
+ },
+ {
+  "id": "2026-12-28",
+  "image": "pool-2026-12-28.jpg",
+  "headline": "Set your sights on some snow - filled fun in the French Alps",
+  "url": "https://www.bostonherald.com/2026/12/27/set-your-sights-on-some-snow-filled-fun-in-the-french-alps/",
+  "outlet": "bostonherald.com",
+  "t": "2026-12-27T13:09:06+00:00",
+  "hash": 15551775037768531967
+ },
+ {
+  "id": "2026-12-28-b",
+  "image": "pool-2026-12-28-b.jpg",
+  "headline": "North East Wales moves out of drought after 148 days",
+  "url": "https://www.rhyljournal.co.uk/news/26846691.north-east-wales-moves-drought-148-days/",
+  "outlet": "rhyljournal.co.uk",
+  "t": "2026-12-27T13:09:06+00:00",
+  "hash": 7491737977970629632
+ },
+ {
+  "id": "2026-12-28-c",
+  "image": "pool-2026-12-28-c.jpg",
+  "headline": "Israel issues evacuation warning , launches fresh strikes in eastern Lebanon a day after killing Hezbollah commander near Beirut",
+  "url": "https://www.moneycontrol.com/world/israel-issues-evacuation-warning-launches-fresh-strikes-in-eastern-lebanon-a-day-after-killing-hezbollah-commander-near-beirut-article-14111895.html",
+  "outlet": "moneycontrol.com",
+  "t": "2026-12-27T13:09:06+00:00",
+  "hash": 7669364658016256
  }
 ]

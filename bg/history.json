@@ -712,5 +712,12 @@
   "url": "http://www.milwaukeesun.com/news/279521203/dozens-killed-as-landslide-buries-vehicles-in-peru",
   "outlet": "milwaukeesun.com",
   "method": "crop-flat"
+ },
+ {
+  "id": "2026-12-28",
+  "headline": "Set your sights on some snow - filled fun in the French Alps",
+  "url": "https://www.bostonherald.com/2026/12/27/set-your-sights-on-some-snow-filled-fun-in-the-french-alps/",
+  "outlet": "bostonherald.com",
+  "method": "outpaint"
  }
 ]
