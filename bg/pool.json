@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-25-b",
-  "image": "pool-2026-12-25-b.jpg",
-  "headline": "M3 . 0 earthquake strikes near San Rafael del Sur , Nicaragua",
-  "url": "https://cedarnews.net/newstasks/1329729/m3-0-earthquake-strikes-near-san-rafael-del-sur-nicaragua/",
-  "outlet": "cedarnews.net",
-  "t": "2026-12-24T13:48:22+00:00",
-  "hash": 72057594037927680
- },
- {
-  "id": "2026-12-25-c",
-  "image": "pool-2026-12-25-c.jpg",
-  "headline": "Detroit Reservoir Drawdown Complete",
-  "url": "https://jamn1075.iheart.com/content/2026-12-23-detroit-reservoir-drawdown-complete/",
-  "outlet": "jamn1075.iheart.com",
-  "t": "2026-12-24T13:48:22+00:00",
-  "hash": 33243518533375
- },
- {
-  "id": "2026-12-24-0921-0",
-  "image": "pool-2026-12-24-0921-0.jpg",
-  "headline": "Officials Urging Caution Ahead Of Approaching  Strong Storm System",
-  "url": "https://www.newtownbee.com/12232026/officials-urging-caution-ahead-of-approaching-strong-storm-system/",
-  "outlet": "newtownbee.com",
-  "t": "2026-12-24T14:21:12+00:00",
-  "vista": 10.0,
-  "hash": 1474571784159360
- },
- {
   "id": "2026-12-26",
   "image": "pool-2026-12-26.jpg",
   "headline": "The Marshall Fire helped reveal a growing threat : fast moving wildfires",
@@ -167,5 +139,32 @@
   "t": "2026-12-27T14:54:47+00:00",
   "vista": 8.0,
   "hash": 16464095962097057023
+ },
+ {
+  "id": "2026-12-29",
+  "image": "pool-2026-12-29.jpg",
+  "headline": "Indonesia Mount Semeru erupts again , hurling ash nearly 1km above summit",
+  "url": "https://www.qatar-tribune.com/article/271781/latest-news/indonesias-mount-semeru-erupts-again-hurling-ash-nearly-1km-above-summit",
+  "outlet": "qatar-tribune.com",
+  "t": "2026-12-28T16:30:42+00:00",
+  "hash": 22767552913498112
+ },
+ {
+  "id": "2026-12-29-b",
+  "image": "pool-2026-12-29-b.jpg",
+  "headline": "U . S . strikes Cuba , destroys drone , missile program , Naval shipyard",
+  "url": "http://www.australiannews.net/news/279529240/u-s-strikes-cuba-destroys-drone-missile-program-naval-shipyard",
+  "outlet": "australiannews.net",
+  "t": "2026-12-28T16:30:42+00:00",
+  "hash": 11434621861598654464
+ },
+ {
+  "id": "2026-12-29-c",
+  "image": "pool-2026-12-29-c.jpg",
+  "headline": "Mount Fuji eruption monitoring and warning signs",
+  "url": "https://www.straitstimes.com/asia/east-asia/mount-fujis-doctors-monitor-the-volcanos-vital-signs",
+  "outlet": "straitstimes.com",
+  "t": "2026-12-28T16:30:42+00:00",
+  "hash": 4294967295
  }
 ]
