@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-26",
-  "image": "pool-2026-12-26.jpg",
-  "headline": "The Marshall Fire helped reveal a growing threat : fast moving wildfires",
-  "url": "https://www.kunr.org/2026-12-23/marshall-fire-colorado-fast-fires-jennifer-balch",
-  "outlet": "kunr.org",
-  "t": "2026-12-25T13:42:03+00:00",
-  "hash": 216171115322540283
- },
- {
   "id": "2026-12-26-b",
   "image": "pool-2026-12-26-b.jpg",
   "headline": "Big update on plans to build new bypass in the Valleys",
@@ -166,5 +157,15 @@
   "outlet": "straitstimes.com",
   "t": "2026-12-28T16:30:42+00:00",
   "hash": 4294967295
+ },
+ {
+  "id": "2026-12-28-1212-0",
+  "image": "pool-2026-12-28-1212-0.jpg",
+  "headline": "A water crisis in the Amazon tests Brazil reliance on hydropower as data centers expand",
+  "url": "https://www.latimes.com/world-nation/story/2026-12-28/water-crisis-in-amazon-tests-brazils-reliance-on-hydropower-as-data-centers-expand",
+  "outlet": "latimes.com",
+  "t": "2026-12-28T17:12:42+00:00",
+  "vista": 9.0,
+  "hash": 13889348640910114815
  }
 ]
