@@ -1,23 +1,5 @@
 [
  {
-  "id": "2026-12-26-b",
-  "image": "pool-2026-12-26-b.jpg",
-  "headline": "Big update on plans to build new bypass in the Valleys",
-  "url": "https://www.walesonline.co.uk/news/local-news/big-update-plans-build-new-35102697",
-  "outlet": "walesonline.co.uk",
-  "t": "2026-12-25T13:42:03+00:00",
-  "hash": 285344874889215
- },
- {
-  "id": "2026-12-26-c",
-  "image": "pool-2026-12-26-c.jpg",
-  "headline": "US Wildland Fire Service and US Forest Service share vision for modernizing wildfire technology",
-  "url": "https://www.montanaoutdoor.com/2026/12/us-wildland-fire-service-and-us-forest-service-share-vision-for-modernizing-wildfire-technology/",
-  "outlet": "montanaoutdoor.com",
-  "t": "2026-12-25T13:42:03+00:00",
-  "hash": 63050394212761600
- },
- {
   "id": "2026-12-25-1755-0",
   "image": "pool-2026-12-25-1755-0.jpg",
   "headline": "UAE Space Agency advances Arab space cooperation through agreement on access to Arab Satellite 813 data",
@@ -167,5 +149,25 @@
   "t": "2026-12-28T17:12:42+00:00",
   "vista": 9.0,
   "hash": 13889348640910114815
+ },
+ {
+  "id": "2026-12-28-1312-0",
+  "image": "pool-2026-12-28-1312-0.jpg",
+  "headline": "Gangamma Jatara : Vizag Fishermen Remember 2004 Tsunami",
+  "url": "https://www.yovizag.com/gangamma-jatara-in-vizag-remembering-the-2004-tsunami/",
+  "outlet": "yovizag.com",
+  "t": "2026-12-28T18:12:24+00:00",
+  "vista": 8.0,
+  "hash": 52224440513069055
+ },
+ {
+  "id": "2026-12-28-1312-1",
+  "image": "pool-2026-12-28-1312-1.jpg",
+  "headline": "Lawmakers reach deal on $4 . 17B environmental bond bill",
+  "url": "https://www.wgbh.org/news/local/2026-12-28/lawmakers-reach-deal-on-4-17b-environmental-bond-bill",
+  "outlet": "wgbh.org",
+  "t": "2026-12-28T18:12:24+00:00",
+  "vista": 7.0,
+  "hash": 15607744470159769792
  }
 ]
