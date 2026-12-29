@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-12-27-0040-0",
-  "image": "pool-2026-12-27-0040-0.jpg",
-  "headline": "Iran unveils redesigned Shahed 191 drone modeled on captured US aircraft",
-  "url": "https://www.israelnationalnews.com/news/439618",
-  "outlet": "israelnationalnews.com",
-  "t": "2026-12-27T05:40:13+00:00",
-  "vista": 9.0,
-  "hash": 17348021955647507512
- },
- {
   "id": "2026-12-27-0040-1",
   "image": "pool-2026-12-27-0040-1.jpg",
   "headline": "The latest luxury on the slopes : Snow made from wastewater",
@@ -169,5 +159,15 @@
   "t": "2026-12-29T15:28:57+00:00",
   "vista": 9.0,
   "hash": 2334247658402099455
+ },
+ {
+  "id": "2026-12-29-1105-0",
+  "image": "pool-2026-12-29-1105-0.jpg",
+  "headline": "Climate Change In 2026 : The year Earth warning signs flashed red : A planet under pressure in 2026",
+  "url": "https://timesofindia.indiatimes.com/home/environment/global-warming/the-year-earths-warning-signs-flashed-red-a-planet-under-pressure-in-2026/articleshow/137139150.cms",
+  "outlet": "timesofindia.indiatimes.com",
+  "t": "2026-12-29T16:05:40+00:00",
+  "vista": 8.0,
+  "hash": 65205181694803162
  }
 ]
