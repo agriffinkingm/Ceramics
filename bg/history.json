@@ -726,5 +726,12 @@
   "url": "https://www.qatar-tribune.com/article/271781/latest-news/indonesias-mount-semeru-erupts-again-hurling-ash-nearly-1km-above-summit",
   "outlet": "qatar-tribune.com",
   "method": "outpaint"
+ },
+ {
+  "id": "2026-12-30",
+  "headline": "Avalanche watch issued for Mono , California",
+  "url": "https://cedarnews.net/newstasks/1365654/avalanche-watch-issued-for-mono-california/",
+  "outlet": "cedarnews.net",
+  "method": "crop"
  }
 ]

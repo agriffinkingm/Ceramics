@@ -1,32 +1,5 @@
 [
  {
-  "id": "2026-12-27",
-  "image": "pool-2026-12-27.jpg",
-  "headline": "Dozens killed as landslide buries vehicles in Peru",
-  "url": "http://www.milwaukeesun.com/news/279521203/dozens-killed-as-landslide-buries-vehicles-in-peru",
-  "outlet": "milwaukeesun.com",
-  "t": "2026-12-26T12:59:33+00:00",
-  "hash": 16097891826796716513
- },
- {
-  "id": "2026-12-27-b",
-  "image": "pool-2026-12-27-b.jpg",
-  "headline": "Serbia presidential vote this weekend overshadowed by explosives factory blasts",
-  "url": "http://www.idahostatejournal.com/news/serbias-presidential-vote-this-weekend-overshadowed-by-explosives-factory-blasts/article_fe034066-4ef3-5829-8180-77ebcc848dca.html",
-  "outlet": "idahostatejournal.com",
-  "t": "2026-12-26T12:59:33+00:00",
-  "hash": 2369120851987840255
- },
- {
-  "id": "2026-12-27-c",
-  "image": "pool-2026-12-27-c.jpg",
-  "headline": "NBRI Issues Amber Landslide Alerts for Six Divisions in Kandy and Nuwara Eliya Districts",
-  "url": "https://www.lankanewspapers.com/2026/12/25/nbri-issues-amber-landslide-alerts-for-six-divisions-in-kandy-and-nuwara-eliya-districts",
-  "outlet": "lankanewspapers.com",
-  "t": "2026-12-26T12:59:33+00:00",
-  "hash": 17361509913725300976
- },
- {
   "id": "2026-12-26-0843-0",
   "image": "pool-2026-12-26-0843-0.jpg",
   "headline": "US Warship Spotted Off Cuba as Trinidad and Tobago Pulls Diplomats",
@@ -169,5 +142,32 @@
   "t": "2026-12-29T01:55:54+00:00",
   "vista": 8.0,
   "hash": 62772334827618303
+ },
+ {
+  "id": "2026-12-30",
+  "image": "pool-2026-12-30.jpg",
+  "headline": "Avalanche watch issued for Mono , California",
+  "url": "https://cedarnews.net/newstasks/1365654/avalanche-watch-issued-for-mono-california/",
+  "outlet": "cedarnews.net",
+  "t": "2026-12-29T14:59:17+00:00",
+  "hash": 72057594037862400
+ },
+ {
+  "id": "2026-12-30-b",
+  "image": "pool-2026-12-30-b.jpg",
+  "headline": "U . S . Airlines Banned from Cuban Airspace Due to  Ongoing Military Activity Risks",
+  "url": "https://www.cubaheadlines.com/articles/349321",
+  "outlet": "cubaheadlines.com",
+  "t": "2026-12-29T14:59:17+00:00",
+  "hash": 509044046543175567
+ },
+ {
+  "id": "2026-12-30-c",
+  "image": "pool-2026-12-30-c.jpg",
+  "headline": "Satellite Images Show How Russia Is Detouring Cars Onto Kerch Bridge Rail Line",
+  "url": "https://www.kyivpost.com/post/94169",
+  "outlet": "kyivpost.com",
+  "t": "2026-12-29T14:59:17+00:00",
+  "hash": 74095260725740291
  }
 ]
