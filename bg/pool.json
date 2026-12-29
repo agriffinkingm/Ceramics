@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-12-25-1755-0",
-  "image": "pool-2026-12-25-1755-0.jpg",
-  "headline": "UAE Space Agency advances Arab space cooperation through agreement on access to Arab Satellite 813 data",
-  "url": "http://www.arabherald.com/news/279522542/uae-space-agency-advances-arab-space-cooperation-through-agreement-on-access-to-arab-satellite-813-data",
-  "outlet": "arabherald.com",
-  "t": "2026-12-25T22:55:21+00:00",
-  "vista": 9.0,
-  "hash": 9870433267538877014
- },
- {
   "id": "2026-12-27",
   "image": "pool-2026-12-27.jpg",
   "headline": "Dozens killed as landslide buries vehicles in Peru",
@@ -169,5 +159,15 @@
   "t": "2026-12-28T18:12:24+00:00",
   "vista": 7.0,
   "hash": 15607744470159769792
+ },
+ {
+  "id": "2026-12-28-2055-0",
+  "image": "pool-2026-12-28-2055-0.jpg",
+  "headline": "Special avalanche warning extended for Interior B . C ., western Alberta backcountry",
+  "url": "https://comoxvalleyrecord.com/2026/12/28/special-avalanche-warning-extended-for-interior-b-c-western-alberta-backcountry/",
+  "outlet": "comoxvalleyrecord.com",
+  "t": "2026-12-29T01:55:54+00:00",
+  "vista": 8.0,
+  "hash": 62772334827618303
  }
 ]
