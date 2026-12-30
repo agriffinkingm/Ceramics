@@ -1,34 +1,5 @@
 [
  {
-  "id": "2026-12-28-c",
-  "image": "pool-2026-12-28-c.jpg",
-  "headline": "Israel issues evacuation warning , launches fresh strikes in eastern Lebanon a day after killing Hezbollah commander near Beirut",
-  "url": "https://www.moneycontrol.com/world/israel-issues-evacuation-warning-launches-fresh-strikes-in-eastern-lebanon-a-day-after-killing-hezbollah-commander-near-beirut-article-14111895.html",
-  "outlet": "moneycontrol.com",
-  "t": "2026-12-27T13:09:06+00:00",
-  "hash": 7669364658016256
- },
- {
-  "id": "2026-12-27-0854-0",
-  "image": "pool-2026-12-27-0854-0.jpg",
-  "headline": "Remarkable conservation successes across Essex in 2026 | Maldon and Burnham Standard",
-  "url": "https://www.maldonandburnhamstandard.co.uk/news/26829722.remarkable-conservation-successes-across-essex-2026/",
-  "outlet": "maldonandburnhamstandard.co.uk",
-  "t": "2026-12-27T13:54:40+00:00",
-  "vista": 8.0,
-  "hash": 13867833367278975224
- },
- {
-  "id": "2026-12-27-0954-0",
-  "image": "pool-2026-12-27-0954-0.jpg",
-  "headline": "Snowfall brings life to a halt in Indian - controlled Kashmir",
-  "url": "https://www.therecord.com/life/snowfall-brings-life-to-a-halt-in-indian-controlled-kashmir/article_36081517-1cba-55a9-b984-5ce8767122d5.html",
-  "outlet": "therecord.com",
-  "t": "2026-12-27T14:54:47+00:00",
-  "vista": 8.0,
-  "hash": 16464095962097057023
- },
- {
   "id": "2026-12-29",
   "image": "pool-2026-12-29.jpg",
   "headline": "Indonesia Mount Semeru erupts again , hurling ash nearly 1km above summit",
@@ -171,5 +142,32 @@
   "t": "2026-12-29T23:37:30+00:00",
   "vista": 7.0,
   "hash": 9286686555081197566
+ },
+ {
+  "id": "2026-12-31",
+  "image": "pool-2026-12-31.jpg",
+  "headline": "Harbin Ice - Snow World in Harbin heats up China winter frenzy",
+  "url": "https://www.manilatimes.net/2026/12/30/supplements/harbin-ice-snow-world-in-harbin-heats-up-chinas-winter-frenzy/2498902",
+  "outlet": "manilatimes.net",
+  "t": "2026-12-30T14:14:34+00:00",
+  "hash": 9214309647169388048
+ },
+ {
+  "id": "2026-12-31-b",
+  "image": "pool-2026-12-31-b.jpg",
+  "headline": "Germany building collapse leaves one dead , several missing",
+  "url": "https://www.manilatimes.net/2026/12/28/world/germany-building-collapse-leaves-one-dead-several-missing/2498126",
+  "outlet": "manilatimes.net",
+  "t": "2026-12-30T14:14:34+00:00",
+  "hash": 13718593678015740
+ },
+ {
+  "id": "2026-12-31-c",
+  "image": "pool-2026-12-31-c.jpg",
+  "headline": "Olongapo City \u00a0to showcase local jeepneys in Dec . 30 fiesta parade , Punto ! Central Luzon",
+  "url": "https://punto.com.ph/olongapo-city-to-showcase-local-jeepneys-in-dec-30-fiesta-parade/",
+  "outlet": "punto.com.ph",
+  "t": "2026-12-30T14:14:34+00:00",
+  "hash": 13961457916327067519
  }
 ]

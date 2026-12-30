@@ -733,5 +733,12 @@
   "url": "https://cedarnews.net/newstasks/1365654/avalanche-watch-issued-for-mono-california/",
   "outlet": "cedarnews.net",
   "method": "crop"
+ },
+ {
+  "id": "2026-12-31",
+  "headline": "Harbin Ice - Snow World in Harbin heats up China winter frenzy",
+  "url": "https://www.manilatimes.net/2026/12/30/supplements/harbin-ice-snow-world-in-harbin-heats-up-chinas-winter-frenzy/2498902",
+  "outlet": "manilatimes.net",
+  "method": "crop-flat"
  }
 ]
