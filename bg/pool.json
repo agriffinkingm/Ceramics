@@ -1,23 +1,5 @@
 [
  {
-  "id": "2026-12-29",
-  "image": "pool-2026-12-29.jpg",
-  "headline": "Indonesia Mount Semeru erupts again , hurling ash nearly 1km above summit",
-  "url": "https://www.qatar-tribune.com/article/271781/latest-news/indonesias-mount-semeru-erupts-again-hurling-ash-nearly-1km-above-summit",
-  "outlet": "qatar-tribune.com",
-  "t": "2026-12-28T16:30:42+00:00",
-  "hash": 22767552913498112
- },
- {
-  "id": "2026-12-29-b",
-  "image": "pool-2026-12-29-b.jpg",
-  "headline": "U . S . strikes Cuba , destroys drone , missile program , Naval shipyard",
-  "url": "http://www.australiannews.net/news/279529240/u-s-strikes-cuba-destroys-drone-missile-program-naval-shipyard",
-  "outlet": "australiannews.net",
-  "t": "2026-12-28T16:30:42+00:00",
-  "hash": 11434621861598654464
- },
- {
   "id": "2026-12-29-c",
   "image": "pool-2026-12-29-c.jpg",
   "headline": "Mount Fuji eruption monitoring and warning signs",
@@ -169,5 +151,25 @@
   "outlet": "punto.com.ph",
   "t": "2026-12-30T14:14:34+00:00",
   "hash": 13961457916327067519
+ },
+ {
+  "id": "2026-12-30-1040-0",
+  "image": "pool-2026-12-30-1040-0.jpg",
+  "headline": "OpenPlaceRules Launches Open Registry for Local Drone Flight Rules",
+  "url": "https://www.suasnews.com/2026/12/openplacerules-launches-open-registry-for-local-drone-flight-rules/",
+  "outlet": "suasnews.com",
+  "t": "2026-12-30T15:40:10+00:00",
+  "vista": 9.0,
+  "hash": 14754004450804824063
+ },
+ {
+  "id": "2026-12-30-1040-1",
+  "image": "pool-2026-12-30-1040-1.jpg",
+  "headline": "Messina is the most affected province . Cyclones and fires in Sicily : 19 extreme events in 2026",
+  "url": "https://www.odnako.org/messina-is-the-most-affected-province-cyclones-and-fires-in-sicily-19-extreme-events-in-2026/",
+  "outlet": "odnako.org",
+  "t": "2026-12-30T15:40:10+00:00",
+  "vista": 8.0,
+  "hash": 289238658580351
  }
 ]
