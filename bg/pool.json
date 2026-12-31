@@ -1,24 +1,5 @@
 [
  {
-  "id": "2026-12-28-2055-0",
-  "image": "pool-2026-12-28-2055-0.jpg",
-  "headline": "Special avalanche warning extended for Interior B . C ., western Alberta backcountry",
-  "url": "https://comoxvalleyrecord.com/2026/12/28/special-avalanche-warning-extended-for-interior-b-c-western-alberta-backcountry/",
-  "outlet": "comoxvalleyrecord.com",
-  "t": "2026-12-29T01:55:54+00:00",
-  "vista": 8.0,
-  "hash": 62772334827618303
- },
- {
-  "id": "2026-12-30",
-  "image": "pool-2026-12-30.jpg",
-  "headline": "Avalanche watch issued for Mono , California",
-  "url": "https://cedarnews.net/newstasks/1365654/avalanche-watch-issued-for-mono-california/",
-  "outlet": "cedarnews.net",
-  "t": "2026-12-29T14:59:17+00:00",
-  "hash": 72057594037862400
- },
- {
   "id": "2026-12-30-b",
   "image": "pool-2026-12-30-b.jpg",
   "headline": "U . S . Airlines Banned from Cuban Airspace Due to  Ongoing Military Activity Risks",
@@ -169,5 +150,25 @@
   "outlet": "geo.tv",
   "t": "2026-12-31T14:27:48+00:00",
   "hash": 1093006146680
+ },
+ {
+  "id": "2026-12-31-0956-0",
+  "image": "pool-2026-12-31-0956-0.jpg",
+  "headline": "Hurricane Maria Stripped a Third of Puerto Rico Forests Bare . Then They Came Back",
+  "url": "https://www.shockya.com/news/2026/12/31/hurricane-maria-stripped-a-third-of-puerto-ricos-forests-bare-then-they-came-back/",
+  "outlet": "shockya.com",
+  "t": "2026-12-31T14:56:20+00:00",
+  "vista": 9.0,
+  "hash": 6917591686906249216
+ },
+ {
+  "id": "2026-12-31-0956-1",
+  "image": "pool-2026-12-31-0956-1.jpg",
+  "headline": "Powerful El Ni\u00f1o could bring more winter storms to Arizona",
+  "url": "https://tucson.com/news/state-regional/weather/article_7967c4d4-0417-483b-9a77-700da9de2456.html",
+  "outlet": "tucson.com",
+  "t": "2026-12-31T14:56:20+00:00",
+  "vista": 7.0,
+  "hash": 7310760610430975
  }
 ]
