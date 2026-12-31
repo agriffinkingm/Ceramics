@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-29-c",
-  "image": "pool-2026-12-29-c.jpg",
-  "headline": "Mount Fuji eruption monitoring and warning signs",
-  "url": "https://www.straitstimes.com/asia/east-asia/mount-fujis-doctors-monitor-the-volcanos-vital-signs",
-  "outlet": "straitstimes.com",
-  "t": "2026-12-28T16:30:42+00:00",
-  "hash": 4294967295
- },
- {
   "id": "2026-12-28-1212-0",
   "image": "pool-2026-12-28-1212-0.jpg",
   "headline": "A water crisis in the Amazon tests Brazil reliance on hydropower as data centers expand",
@@ -171,5 +162,15 @@
   "t": "2026-12-30T15:40:10+00:00",
   "vista": 8.0,
   "hash": 289238658580351
+ },
+ {
+  "id": "2026-12-31-0115-0",
+  "image": "pool-2026-12-31-0115-0.jpg",
+  "headline": "U . S . strikes Cuba , destroys drone , missile program , Naval shipyard",
+  "url": "http://www.thailandnews.net/news/279529240/u-s-strikes-cuba-destroys-drone-missile-program-naval-shipyard",
+  "outlet": "thailandnews.net",
+  "t": "2026-12-31T06:15:24+00:00",
+  "vista": 8.0,
+  "hash": 11434621861598654464
  }
 ]
