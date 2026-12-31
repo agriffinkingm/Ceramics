@@ -1,35 +1,5 @@
 [
  {
-  "id": "2026-12-28-1212-0",
-  "image": "pool-2026-12-28-1212-0.jpg",
-  "headline": "A water crisis in the Amazon tests Brazil reliance on hydropower as data centers expand",
-  "url": "https://www.latimes.com/world-nation/story/2026-12-28/water-crisis-in-amazon-tests-brazils-reliance-on-hydropower-as-data-centers-expand",
-  "outlet": "latimes.com",
-  "t": "2026-12-28T17:12:42+00:00",
-  "vista": 9.0,
-  "hash": 13889348640910114815
- },
- {
-  "id": "2026-12-28-1312-0",
-  "image": "pool-2026-12-28-1312-0.jpg",
-  "headline": "Gangamma Jatara : Vizag Fishermen Remember 2004 Tsunami",
-  "url": "https://www.yovizag.com/gangamma-jatara-in-vizag-remembering-the-2004-tsunami/",
-  "outlet": "yovizag.com",
-  "t": "2026-12-28T18:12:24+00:00",
-  "vista": 8.0,
-  "hash": 52224440513069055
- },
- {
-  "id": "2026-12-28-1312-1",
-  "image": "pool-2026-12-28-1312-1.jpg",
-  "headline": "Lawmakers reach deal on $4 . 17B environmental bond bill",
-  "url": "https://www.wgbh.org/news/local/2026-12-28/lawmakers-reach-deal-on-4-17b-environmental-bond-bill",
-  "outlet": "wgbh.org",
-  "t": "2026-12-28T18:12:24+00:00",
-  "vista": 7.0,
-  "hash": 15607744470159769792
- },
- {
   "id": "2026-12-28-2055-0",
   "image": "pool-2026-12-28-2055-0.jpg",
   "headline": "Special avalanche warning extended for Interior B . C ., western Alberta backcountry",
@@ -172,5 +142,32 @@
   "t": "2026-12-31T06:15:24+00:00",
   "vista": 8.0,
   "hash": 11434621861598654464
+ },
+ {
+  "id": "2027-01-01",
+  "image": "pool-2027-01-01.jpg",
+  "headline": "Scientists Reveal 5 Potential Survival Strategies for Life on Mars",
+  "url": "https://www.newsweek.com/scientists-reveal-5-potential-survival-strategies-for-life-on-mars-12902469",
+  "outlet": "newsweek.com",
+  "t": "2026-12-31T14:27:48+00:00",
+  "hash": 8831505464376
+ },
+ {
+  "id": "2027-01-01-b",
+  "image": "pool-2027-01-01-b.jpg",
+  "headline": "IAF evacuates 195 civilians across avalanche - hit Kashmir , Ladakh",
+  "url": "http://www.pakistantelegraph.com/news/279534149/iaf-evacuates-195-civilians-across-avalanche-hit-kashmir-ladakh",
+  "outlet": "pakistantelegraph.com",
+  "t": "2026-12-31T14:27:48+00:00",
+  "hash": 18431131590823248120
+ },
+ {
+  "id": "2027-01-01-c",
+  "image": "pool-2027-01-01-c.jpg",
+  "headline": "New Year Eve : Karachi AIG warns of attempted murder charges over aerial firing",
+  "url": "https://www.geo.tv/latest/697154-new-years-eve-karachi-aig-warns-of-attempted-murder-charges-over-aerial-firing",
+  "outlet": "geo.tv",
+  "t": "2026-12-31T14:27:48+00:00",
+  "hash": 1093006146680
  }
 ]

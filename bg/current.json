@@ -1,11 +1,11 @@
 {
- "id": "2026-12-31",
- "image": "current.jpg?v=2026-12-31",
- "activeAt": "2026-12-31T03:33:00-05:00",
- "headline": "Harbin Ice - Snow World in Harbin heats up China winter frenzy",
- "url": "https://www.manilatimes.net/2026/12/30/supplements/harbin-ice-snow-world-in-harbin-heats-up-chinas-winter-frenzy/2498902",
- "outlet": "manilatimes.net",
- "seendate": "20261230T034500Z",
- "method": "crop-flat",
- "generated": "2026-12-30T14:14:34+00:00"
+ "id": "2027-01-01",
+ "image": "current.jpg?v=2027-01-01",
+ "activeAt": "2027-01-01T03:33:00-05:00",
+ "headline": "Scientists Reveal 5 Potential Survival Strategies for Life on Mars",
+ "url": "https://www.newsweek.com/scientists-reveal-5-potential-survival-strategies-for-life-on-mars-12902469",
+ "outlet": "newsweek.com",
+ "seendate": "20261231T140000Z",
+ "method": "outpaint",
+ "generated": "2026-12-31T14:27:48+00:00"
 }

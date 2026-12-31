@@ -740,5 +740,12 @@
   "url": "https://www.manilatimes.net/2026/12/30/supplements/harbin-ice-snow-world-in-harbin-heats-up-chinas-winter-frenzy/2498902",
   "outlet": "manilatimes.net",
   "method": "crop-flat"
+ },
+ {
+  "id": "2027-01-01",
+  "headline": "Scientists Reveal 5 Potential Survival Strategies for Life on Mars",
+  "url": "https://www.newsweek.com/scientists-reveal-5-potential-survival-strategies-for-life-on-mars-12902469",
+  "outlet": "newsweek.com",
+  "method": "outpaint"
  }
 ]
