@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-30-b",
-  "image": "pool-2026-12-30-b.jpg",
-  "headline": "U . S . Airlines Banned from Cuban Airspace Due to  Ongoing Military Activity Risks",
-  "url": "https://www.cubaheadlines.com/articles/349321",
-  "outlet": "cubaheadlines.com",
-  "t": "2026-12-29T14:59:17+00:00",
-  "hash": 509044046543175567
- },
- {
   "id": "2026-12-30-c",
   "image": "pool-2026-12-30-c.jpg",
   "headline": "Satellite Images Show How Russia Is Detouring Cars Onto Kerch Bridge Rail Line",
@@ -170,5 +161,15 @@
   "t": "2026-12-31T14:56:20+00:00",
   "vista": 7.0,
   "hash": 7310760610430975
+ },
+ {
+  "id": "2026-12-31-1048-0",
+  "image": "pool-2026-12-31-1048-0.jpg",
+  "headline": "The L . A . Time most - read stories of 2026 - Los Angeles Times",
+  "url": "https://www.latimes.com/california/newsletter/2026-12-31/la-times-stories-that-defined-2026",
+  "outlet": "latimes.com",
+  "t": "2026-12-31T15:48:33+00:00",
+  "vista": 9.0,
+  "hash": 251787956948889
  }
 ]
