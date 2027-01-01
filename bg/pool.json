@@ -1,24 +1,5 @@
 [
  {
-  "id": "2026-12-31-c",
-  "image": "pool-2026-12-31-c.jpg",
-  "headline": "Olongapo City \u00a0to showcase local jeepneys in Dec . 30 fiesta parade , Punto ! Central Luzon",
-  "url": "https://punto.com.ph/olongapo-city-to-showcase-local-jeepneys-in-dec-30-fiesta-parade/",
-  "outlet": "punto.com.ph",
-  "t": "2026-12-30T14:14:34+00:00",
-  "hash": 13961457916327067519
- },
- {
-  "id": "2026-12-30-1040-0",
-  "image": "pool-2026-12-30-1040-0.jpg",
-  "headline": "OpenPlaceRules Launches Open Registry for Local Drone Flight Rules",
-  "url": "https://www.suasnews.com/2026/12/openplacerules-launches-open-registry-for-local-drone-flight-rules/",
-  "outlet": "suasnews.com",
-  "t": "2026-12-30T15:40:10+00:00",
-  "vista": 9.0,
-  "hash": 14754004450804824063
- },
- {
   "id": "2026-12-30-1040-1",
   "image": "pool-2026-12-30-1040-1.jpg",
   "headline": "Messina is the most affected province . Cyclones and fires in Sicily : 19 extreme events in 2026",
@@ -171,5 +152,25 @@
   "t": "2027-01-01T16:09:07+00:00",
   "vista": 9.0,
   "hash": 13889633294027979259
+ },
+ {
+  "id": "2027-01-01-1454-0",
+  "image": "pool-2027-01-01-1454-0.jpg",
+  "headline": "Sudan violence displaces 10 500 in Gedaref as drone strikes kill civilians",
+  "url": "https://www.channelafrica.co.za/channelafrica/news/sudan-violence-displaces-10-500-in-gedaref-as-drone-strikes-kill-civilians/",
+  "outlet": "channelafrica.co.za",
+  "t": "2027-01-01T19:54:26+00:00",
+  "vista": 8.0,
+  "hash": 1756544593789255679
+ },
+ {
+  "id": "2027-01-01-1454-1",
+  "image": "pool-2027-01-01-1454-1.jpg",
+  "headline": "Get ready : Telkom Tower lights up Joburg skyline",
+  "url": "https://www.enca.com/news-top-stories/get-ready-telkom-tower-lights-joburg-skyline",
+  "outlet": "enca.com",
+  "t": "2027-01-01T19:54:26+00:00",
+  "vista": 8.0,
+  "hash": 504403162560462599
  }
 ]
