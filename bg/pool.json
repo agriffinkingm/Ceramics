@@ -1,14 +1,5 @@
 [
  {
-  "id": "2026-12-31-b",
-  "image": "pool-2026-12-31-b.jpg",
-  "headline": "Germany building collapse leaves one dead , several missing",
-  "url": "https://www.manilatimes.net/2026/12/28/world/germany-building-collapse-leaves-one-dead-several-missing/2498126",
-  "outlet": "manilatimes.net",
-  "t": "2026-12-30T14:14:34+00:00",
-  "hash": 13718593678015740
- },
- {
   "id": "2026-12-31-c",
   "image": "pool-2026-12-31-c.jpg",
   "headline": "Olongapo City \u00a0to showcase local jeepneys in Dec . 30 fiesta parade , Punto ! Central Luzon",
@@ -170,5 +161,15 @@
   "outlet": "bbc.co.uk",
   "t": "2027-01-01T15:21:11+00:00",
   "hash": 226034309855592319
+ },
+ {
+  "id": "2027-01-01-1109-0",
+  "image": "pool-2027-01-01-1109-0.jpg",
+  "headline": "Ministry of Defence Police attend Cumbrian Coca - Cola truck visit",
+  "url": "https://www.thewestmorlandgazette.co.uk/news/26859177.ministry-defence-police-attend-barrow-coca-cola-truck-visit/",
+  "outlet": "thewestmorlandgazette.co.uk",
+  "t": "2027-01-01T16:09:07+00:00",
+  "vista": 9.0,
+  "hash": 13889633294027979259
  }
 ]
