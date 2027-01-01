@@ -747,5 +747,12 @@
   "url": "https://www.newsweek.com/scientists-reveal-5-potential-survival-strategies-for-life-on-mars-12902469",
   "outlet": "newsweek.com",
   "method": "outpaint"
+ },
+ {
+  "id": "2027-01-02",
+  "headline": "Meghalaya Coal Mine Blast : Death Toll Rises to 13",
+  "url": "https://www.sentinelassam.com/breakingnews/meghalaya-coal-mine-blast-death-toll-rises-to-13-as-rescue-enters-day-9",
+  "outlet": "sentinelassam.com",
+  "method": "crop"
  }
 ]

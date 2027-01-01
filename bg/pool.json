@@ -1,34 +1,5 @@
 [
  {
-  "id": "2026-12-29-1837-1",
-  "image": "pool-2026-12-29-1837-1.jpg",
-  "headline": "Redding Chico Eureka",
-  "url": "https://krcrtv.com/news/nation-world/us-and-cuban-ambassadors-clash-at-un-over-military-strike-world-leaders-united-nations",
-  "outlet": "krcrtv.com",
-  "t": "2026-12-29T23:37:30+00:00",
-  "vista": 8.0,
-  "hash": 16700440320030148359
- },
- {
-  "id": "2026-12-29-1837-2",
-  "image": "pool-2026-12-29-1837-2.jpg",
-  "headline": "Storm whips B . C . coast with winds in excess of 100 km / h as another approaches",
-  "url": "https://panow.com/2026/12/29/storm-whips-b-c-coast-with-winds-in-excess-of-100-km-h-as-another-approaches/",
-  "outlet": "panow.com",
-  "t": "2026-12-29T23:37:30+00:00",
-  "vista": 7.0,
-  "hash": 9286686555081197566
- },
- {
-  "id": "2026-12-31",
-  "image": "pool-2026-12-31.jpg",
-  "headline": "Harbin Ice - Snow World in Harbin heats up China winter frenzy",
-  "url": "https://www.manilatimes.net/2026/12/30/supplements/harbin-ice-snow-world-in-harbin-heats-up-chinas-winter-frenzy/2498902",
-  "outlet": "manilatimes.net",
-  "t": "2026-12-30T14:14:34+00:00",
-  "hash": 9214309647169388048
- },
- {
   "id": "2026-12-31-b",
   "image": "pool-2026-12-31-b.jpg",
   "headline": "Germany building collapse leaves one dead , several missing",
@@ -172,5 +143,32 @@
   "t": "2027-01-01T06:48:34+00:00",
   "vista": 9.0,
   "hash": 327786131594739711
+ },
+ {
+  "id": "2027-01-02",
+  "image": "pool-2027-01-02.jpg",
+  "headline": "Meghalaya Coal Mine Blast : Death Toll Rises to 13",
+  "url": "https://www.sentinelassam.com/breakingnews/meghalaya-coal-mine-blast-death-toll-rises-to-13-as-rescue-enters-day-9",
+  "outlet": "sentinelassam.com",
+  "t": "2027-01-01T15:21:11+00:00",
+  "hash": 16178062418910256671
+ },
+ {
+  "id": "2027-01-02-b",
+  "image": "pool-2027-01-02-b.jpg",
+  "headline": "31 bodies recovered , several still missing : JK Dy CM Surinder Choudhary says Army , Air Force and NDRF involved in Gurez rescue operation",
+  "url": "http://www.indiagazette.com/news/279537256/31-bodies-recovered-several-still-missing-jk-dy-cm-surinder-choudhary-says-army-air-force-and-ndrf-involved-in-gurez-rescue-operation",
+  "outlet": "indiagazette.com",
+  "t": "2027-01-01T15:21:11+00:00",
+  "hash": 13301414060090222844
+ },
+ {
+  "id": "2027-01-02-c",
+  "image": "pool-2027-01-02-c.jpg",
+  "headline": "Gurez avalanche : Kashmir villagers say it was days before help arrived",
+  "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o",
+  "outlet": "bbc.co.uk",
+  "t": "2027-01-01T15:21:11+00:00",
+  "hash": 226034309855592319
  }
 ]
