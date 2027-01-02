@@ -1,33 +1,5 @@
 [
  {
-  "id": "2026-12-31-0115-0",
-  "image": "pool-2026-12-31-0115-0.jpg",
-  "headline": "U . S . strikes Cuba , destroys drone , missile program , Naval shipyard",
-  "url": "http://www.thailandnews.net/news/279529240/u-s-strikes-cuba-destroys-drone-missile-program-naval-shipyard",
-  "outlet": "thailandnews.net",
-  "t": "2026-12-31T06:15:24+00:00",
-  "vista": 8.0,
-  "hash": 11434621861598654464
- },
- {
-  "id": "2027-01-01",
-  "image": "pool-2027-01-01.jpg",
-  "headline": "Scientists Reveal 5 Potential Survival Strategies for Life on Mars",
-  "url": "https://www.newsweek.com/scientists-reveal-5-potential-survival-strategies-for-life-on-mars-12902469",
-  "outlet": "newsweek.com",
-  "t": "2026-12-31T14:27:48+00:00",
-  "hash": 8831505464376
- },
- {
-  "id": "2027-01-01-b",
-  "image": "pool-2027-01-01-b.jpg",
-  "headline": "IAF evacuates 195 civilians across avalanche - hit Kashmir , Ladakh",
-  "url": "http://www.pakistantelegraph.com/news/279534149/iaf-evacuates-195-civilians-across-avalanche-hit-kashmir-ladakh",
-  "outlet": "pakistantelegraph.com",
-  "t": "2026-12-31T14:27:48+00:00",
-  "hash": 18431131590823248120
- },
- {
   "id": "2027-01-01-c",
   "image": "pool-2027-01-01-c.jpg",
   "headline": "New Year Eve : Karachi AIG warns of attempted murder charges over aerial firing",
@@ -172,5 +144,32 @@
   "t": "2027-01-02T06:06:13+00:00",
   "vista": 7.0,
   "hash": 17941495455947358976
+ },
+ {
+  "id": "2027-01-03",
+  "image": "pool-2027-01-03.jpg",
+  "headline": "HP : Mother desperately calls for son as search continues for 5 missing labourers in Chamba",
+  "url": "https://www.tribuneindia.com/news/himachal/hp-mother-desperately-calls-for-son-as-search-continues-for-5-missing-labourers-in-chamba/",
+  "outlet": "tribuneindia.com",
+  "t": "2027-01-02T13:36:35+00:00",
+  "hash": 18146061986943919099
+ },
+ {
+  "id": "2027-01-03-b",
+  "image": "pool-2027-01-03-b.jpg",
+  "headline": "Two explosions reported at Erbil International Airport",
+  "url": "https://www.azernews.az/region/270285.html",
+  "outlet": "azernews.az",
+  "t": "2027-01-02T13:36:35+00:00",
+  "hash": 15546094192922367
+ },
+ {
+  "id": "2027-01-03-c",
+  "image": "pool-2027-01-03-c.jpg",
+  "headline": "Addis Ababa Weighs Fossil - Fuel Phase - Out Ahead Of COP32",
+  "url": "https://www.thereporterethiopia.com/54420/",
+  "outlet": "thereporterethiopia.com",
+  "t": "2027-01-02T13:36:35+00:00",
+  "hash": 1152921507841966079
  }
 ]

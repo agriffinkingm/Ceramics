@@ -754,5 +754,12 @@
   "url": "https://www.sentinelassam.com/breakingnews/meghalaya-coal-mine-blast-death-toll-rises-to-13-as-rescue-enters-day-9",
   "outlet": "sentinelassam.com",
   "method": "crop"
+ },
+ {
+  "id": "2027-01-03",
+  "headline": "HP : Mother desperately calls for son as search continues for 5 missing labourers in Chamba",
+  "url": "https://www.tribuneindia.com/news/himachal/hp-mother-desperately-calls-for-son-as-search-continues-for-5-missing-labourers-in-chamba/",
+  "outlet": "tribuneindia.com",
+  "method": "outpaint"
  }
 ]
