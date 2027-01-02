@@ -1,15 +1,5 @@
 [
  {
-  "id": "2026-12-30-1040-1",
-  "image": "pool-2026-12-30-1040-1.jpg",
-  "headline": "Messina is the most affected province . Cyclones and fires in Sicily : 19 extreme events in 2026",
-  "url": "https://www.odnako.org/messina-is-the-most-affected-province-cyclones-and-fires-in-sicily-19-extreme-events-in-2026/",
-  "outlet": "odnako.org",
-  "t": "2026-12-30T15:40:10+00:00",
-  "vista": 8.0,
-  "hash": 289238658580351
- },
- {
   "id": "2026-12-31-0115-0",
   "image": "pool-2026-12-31-0115-0.jpg",
   "headline": "U . S . strikes Cuba , destroys drone , missile program , Naval shipyard",
@@ -172,5 +162,15 @@
   "t": "2027-01-01T19:54:26+00:00",
   "vista": 8.0,
   "hash": 504403162560462599
+ },
+ {
+  "id": "2027-01-02-0106-0",
+  "image": "pool-2027-01-02-0106-0.jpg",
+  "headline": "Saudi Arabia reserves right to respond after shooting down 5 Iranian ballistic missiles",
+  "url": "https://www.moneycontrol.com/world/saudi-arabia-reserves-right-to-respond-after-shooting-down-5-iranian-ballistic-missiles-article-14115230.html",
+  "outlet": "moneycontrol.com",
+  "t": "2027-01-02T06:06:13+00:00",
+  "vista": 7.0,
+  "hash": 17941495455947358976
  }
 ]
